@@ -1176,6 +1176,10 @@ function loadState(){
 }
 
 let state = loadState();
+// Mês em que o app está trabalhando (YYYY-MM). Vem do mês importado, NÃO da data de hoje.
+function mesLocalAtual(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
+function mesKey(){ return state.mesProg || mesLocalAtual(); }
+let _lastSaveErrToast=0;
 function save(){
   // Empilha estado atual para desfazer
   _undoStack.push(JSON.stringify(state));
@@ -1923,6 +1927,7 @@ function renderPeople(){
    Se falhar, oferece entrada manual de URL ou dados.
 ════════════════════════════════════════ */
 let importedWeeks=null;
+let _importYM=null;
 
 // ── URL do seu Cloudflare Worker ──────────────────────────────────────────
 // Após criar o Worker em dash.cloudflare.com, substitua o valor abaixo
@@ -2040,6 +2045,7 @@ async function searchApostila(){
 
     const successful = weeks.filter(w=>w.ok && (w.songs.length||w.fsm.length||w.nvc.length));
     importedWeeks = weeks;
+    _importYM = year+'-'+String(month).padStart(2,'0');
     showImPreview(weeks);
 
     if(successful.length > 0){
@@ -2267,6 +2273,7 @@ function showManualEntry(month, year){
 }
 
 function applyManualEntry(month, year){
+  _importYM = year+'-'+String(month).padStart(2,'0');
   const mondays=getMondaysOfMonth(month,year);
   importedWeeks = mondays.map((m,i)=>({
     ok:true, dateLabel:m.label,
@@ -2291,8 +2298,9 @@ function applyManualEntry(month, year){
   setImStatus('Dados manuais prontos. Clique em "Aplicar".','ok');
 }
 
-function applyApostila(){
+async function applyApostila(){
   if(!importedWeeks?.length) return;
+  if(_importYM) await trocarMesProg(_importYM);
   let applied=0;
   importedWeeks.forEach((wk,i)=>{
     if(!wk.ok||i>=5) return;
@@ -2469,7 +2477,7 @@ async function doPrint(){
     const url = URL.createObjectURL(docxBlob);
     const a = document.createElement('a');
     a.href = url;
-    const mes = new Date().toISOString().slice(0,7);
+    const mes = mesKey();
     a.download = `S-140-${esc(state.congregacao||'Congregacao')}-${mes}.docx`;
     document.body.appendChild(a);
     a.click();
@@ -4879,14 +4887,16 @@ async function loadStateFromFirestore(){
       state.events      = c.events||[];
       state.campoLocais = c.campoLocais||[];
       state.campoDias   = c.campoDias||[];
+      if(c.campoDatasPontuais) state.campoDatasPontuais = c.campoDatasPontuais;
+      if(c.ultimoMes) state.mesProg = c.ultimoMes;
     }
 
     // Pessoas
     const pessoasSnap = await getDocs(collection(fbDb, base+'/pessoas'));
     state.people = pessoasSnap.docs.map(d=>({id:d.id,...d.data()}));
 
-    // Programação (mês atual)
-    const mesAtual = new Date().toISOString().slice(0,7); // ex: 2026-06
+    // Programação (mês em trabalho)
+    const mesAtual = mesKey(); // ex: 2026-11
     const progDoc  = await getDoc(doc(fbDb, base+`/programacao/${mesAtual}`));
     if(progDoc.exists()){
       const p = progDoc.data();
@@ -4922,17 +4932,18 @@ async function saveToFirestore(){
   if(!currentCongId || !window._fb || !isAdminUser) return;
   const {fbDb, doc, setDoc} = window._fb;
   const base = `congregacoes/${currentCongId}`;
-  const mesAtual = new Date().toISOString().slice(0,7);
+  const mesAtual = mesKey();
 
   try {
-    // Config
+    // Config (NÃO grava 'admins' aqui: a lista é gerenciada só pelas funções de admin)
     await setDoc(doc(fbDb, base+'/config/config'), {
       nome:        state.congregacao||'',
       startTime:   state.startTime||'19:00',
-      admins:      state._admins || [currentUser?.email],
       events:      state.events||[],
       campoLocais: state.campoLocais||[],
       campoDias:   state.campoDias||[],
+      campoDatasPontuais: state.campoDatasPontuais||[],
+      ultimoMes:   mesAtual,
     }, {merge:true});
 
     // Pessoas
@@ -4965,6 +4976,35 @@ async function saveToFirestore(){
 
   } catch(e){
     console.warn('[Cronos] Erro ao salvar no Firestore:', e);
+    if(Date.now()-_lastSaveErrToast>30000){
+      _lastSaveErrToast=Date.now();
+      toast('⚠ Não foi possível salvar no banco ('+(e.code||e.message||'erro')+'). Suas alterações estão só neste navegador.',true);
+    }
+  }
+}
+
+// Troca o mês de trabalho: grava o mês atual na chave antiga e carrega (ou zera) o novo
+async function trocarMesProg(ym){
+  if(!ym || ym===mesKey()) return;
+  try { await saveToFirestore(); } catch(e){}
+  state.mesProg = ym;
+  state.weeks = Array.from({length:5},()=>emptyWeek());
+  state.historico = [];
+  state.mecanicas = emptyMecanicas();
+  state.limpeza = Array(5).fill(null).map(()=>({grupo:null}));
+  state.campoDesignacoes = {};
+  state.campoHistorico = [];
+  if(currentCongId && window._fb){
+    try {
+      const {fbDb, doc, getDoc} = window._fb;
+      const base = `congregacoes/${currentCongId}`;
+      const pd = await getDoc(doc(fbDb, base+`/programacao/${ym}`));
+      if(pd.exists()){ const d=pd.data(); if(d.weeks) state.weeks=d.weeks; state.historico=d.historico||[]; }
+      const md = await getDoc(doc(fbDb, base+`/mecanicas/${ym}`));
+      if(md.exists()){ const d=md.data(); state.mecanicas=d.mecanicas||state.mecanicas; if(d.grupos) state.grupos=d.grupos; state.limpeza=d.limpeza||state.limpeza; }
+      const cd = await getDoc(doc(fbDb, base+`/campo/${ym}`));
+      if(cd.exists()){ const d=cd.data(); state.campoDesignacoes=d.designacoes||{}; state.campoHistorico=d.historico||[]; }
+    } catch(e){ console.warn('[Cronos] trocarMesProg: erro ao carregar mês', ym, e); }
   }
 }
 
@@ -5010,7 +5050,7 @@ function onUserLoaded(){
 function startRealtimeSync(){
   if(!currentCongId || !window._fb) return;
   const {fbDb, doc, onSnapshot} = window._fb;
-  const mesAtual = new Date().toISOString().slice(0,7);
+  const mesAtual = mesKey();
 
   // Ouve programação
   onSnapshot(
