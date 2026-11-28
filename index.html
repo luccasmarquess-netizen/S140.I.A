@@ -2078,22 +2078,36 @@ async function searchApostila(){
 async function fetchWeekPage(month, year, dayStart, dayEnd){
   const mName = MONTHS_PT[month];
   const lastDayOfMonth = new Date(year, month, 0).getDate();
+  const slug = bimestreSlug(month, year);
+  const base = 'Programação-da-Reunião-Vida-e-Ministério-para-';
+  const mk = ws => `https://www.jw.org/pt/biblioteca/jw-apostila-do-mes/${slug}/${base}${ws}/`;
 
-  let weekSlug;
+  // Candidatos de URL, do mais provável ao menos provável
+  const candidatos = [];
   if(dayEnd > lastDayOfMonth){
-    // Semana cruza mês — bimestre usa o mês ATUAL (onde a semana começa)
-    const nextMonth = month === 12 ? 1 : month + 1;
-    const nextYear  = month === 12 ? year + 1 : year;
+    // Semana cruza o mês (o bimestre é o do mês onde a semana COMEÇA)
+    const cruzaAno  = month === 12;
+    const nextMonth = cruzaAno ? 1 : month + 1;
+    const nextYear  = cruzaAno ? year + 1 : year;
     const nextMName = MONTHS_PT[nextMonth];
     const dayEndNext = dayEnd - lastDayOfMonth;
-    weekSlug = `Programação-da-Reunião-Vida-e-Ministério-para-${dayStart}-de-${mName}-${dayEndNext}-de-${nextMName}-de-${nextYear}`;
+    // O jw.org escreve "1º" quando a semana termina no dia 1
+    const fins = dayEndNext === 1 ? ['1º','1'] : [String(dayEndNext)];
+    for(const f of fins){
+      // Cruzando o ano, o ano aparece nas duas datas: 28-de-dezembro-de-2026-3-de-janeiro-de-2027
+      if(cruzaAno) candidatos.push(`${dayStart}-de-${mName}-de-${year}-${f}-de-${nextMName}-de-${nextYear}`);
+      candidatos.push(`${dayStart}-de-${mName}-${f}-de-${nextMName}-de-${nextYear}`);
+    }
   } else {
-    weekSlug = `Programação-da-Reunião-Vida-e-Ministério-para-${dayStart}-${dayEnd}-de-${mName}-de-${year}`;
+    candidatos.push(`${dayStart}-${dayEnd}-de-${mName}-de-${year}`);
   }
 
-  const slug = bimestreSlug(month, year);
-  const url = `https://www.jw.org/pt/biblioteca/jw-apostila-do-mes/${slug}/${weekSlug}/`;
-  return await fetchViaWorker(url);
+  let ultimoErro;
+  for(const c of candidatos){
+    try { return await fetchViaWorker(mk(c)); }
+    catch(e){ ultimoErro = e; }
+  }
+  throw ultimoErro;
 }
 
 // Busca o índice do bimestre e extrai as URLs das semanas do mês alvo
