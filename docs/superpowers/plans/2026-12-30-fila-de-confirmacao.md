@@ -22,12 +22,12 @@ O bot nunca grava em `programacao`. O telefone fica só em `contatos/{pessoaId}`
 
 ## Tarefas
 
-- [ ] 1. `index.html`: `segundaDaSemana` respeita o nome do mês. Teste: semana de 30/11 guardada em 2026-12.
-- [ ] 2. `firestore.rules`: `confirmacoes` só para administrador. Teste no emulador oficial (`testes/regras.mjs`).
-- [ ] 3. `index.html`: `porNaFila`, `tirarDaFila`, `atualizarFila`, `decidirResposta`, situações no bloco de avisos. Testes em `testes/testes.py`.
-- [ ] 4. `bot/logica.js`: `classificar`, `ajustarTel`, `chaveTel`, `acharPendente`, `lerMensagem`. Testes em `bot/teste.mjs`.
-- [ ] 5. `bot/fluxo.js` e `bot/fila.js`: listar, enviar, receber. Testes com o emulador e WhatsApp falso.
-- [ ] 6. `bot/levar-telefones.js`: copia `contatos.json`; sem `--gravar` só mostra.
+- [x] 1. `index.html`: `segundaDaSemana` respeita o nome do mês. Teste: semana de 30/11 guardada em 2026-12.
+- [x] 2. `firestore.rules`: `confirmacoes` só para administrador. Teste no emulador oficial (`testes/regras.mjs`).
+- [x] 3. `index.html`: `porNaFila`, `tirarDaFila`, `atualizarFila`, `decidirResposta`, situações no bloco de avisos. Testes em `testes/testes.py`.
+- [x] 4. `bot/logica.js`: `classificar`, `ajustarTel`, `chaveTel`, `acharPendente`, `lerMensagem`. Testes em `bot/teste.mjs`.
+- [x] 5. `bot/fluxo.js` e `bot/fila.js`: listar, enviar, receber. Testes com o emulador e WhatsApp falso.
+- [x] 6. `bot/levar-telefones.js`: copia `contatos.json`; sem `--gravar` só mostra.
 
 ## Casos que mais podem dar errado
 

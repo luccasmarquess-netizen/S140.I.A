@@ -21,7 +21,9 @@ App web que programa a reunião do meio de semana (folha S-140), as mecânicas, 
 | `index.html` | O app inteiro: HTML, CSS, JavaScript e o modelo Word em base64 (`TEMPLATE_B64`). Edite direto; não há etapa de build |
 | `sw.js`, `manifest.json`, `icon-*.png` | Instalação como app. O `sw.js` busca a página sempre da rede |
 | `firestore.rules` | Cópia das regras do banco. **Um push não as publica**: é preciso colar no Firebase, em Firestore, Regras |
-| `testes/testes.py` | 84 testes num navegador real, com banco simulado |
+| `testes/testes.py` | 94 testes num navegador real, com banco simulado |
+| `testes/regras.mjs` | Regras do banco no emulador oficial do Firestore (comando no topo do arquivo) |
+| `bot/` | Bot de confirmação por WhatsApp. Roda no PC do Luccas, não no site |
 | `testes/fotos.py` | Capturas de cada tela, em computador e celular, temas claro e escuro, em `/tmp/cronos` |
 | `testes/apoio/` | Firebase falso e bibliotecas usadas pelos testes |
 | `worker/worker.js` | Cópia do proxy do Cloudflare que busca a apostila no jw.org. Não foi comparada com a versão publicada |
@@ -32,11 +34,11 @@ O `index.html` tem linhas enormes de base64. Procure com `grep -n` e corte a sa�
 
 ```
 pip install playwright && playwright install chromium
-python3 testes/testes.py     # termina com "84 ok 0 falhas"
+python3 testes/testes.py     # termina com "94 ok 0 falhas"
 python3 testes/fotos.py      # depois, abra as imagens e olhe
 ```
 
-As imitações não substituem o Firebase de verdade. As regras do banco só foram imitadas, nunca rodadas no emulador oficial. Com acesso à internet, vale rodar o emulador do Firestore.
+As imitações não substituem o Firebase de verdade. As regras de leitura e gravação das coleções principais rodam no emulador com `testes/regras.mjs`; convites e membros só foram imitados. O `firebase-tools` atual pede Java 25; com Java 21, use `firebase-tools@14`.
 
 ## Banco (Firestore, projeto `s140-497817`)
 
@@ -50,6 +52,7 @@ Tudo fica em `congregacoes/{congId}/`:
 | `mecanicas/{AAAA-MM}` | mecânicas, grupos e limpeza, avisos |
 | `campo/{AAAA-MM}` | dirigentes por saída |
 | `contatos/{id}` | telefones. Só administradores leem |
+| `confirmacoes/{segunda}_{pessoaId}` | fila do bot e respostas. Só administradores |
 | `convites/{token}`, `membros/{uid}` | acesso de quem só vê as próprias partes |
 
 Fora dela há `usuarios/{uid}`, com a congregação de cada conta.
@@ -69,6 +72,16 @@ Uma versão antiga perdia dados. Hoje:
 - Campo novo salvo no banco precisa entrar em `PARTES`, em `doBanco`, `ler` e `por`. Sem isso ele não é gravado.
 - Pessoas têm um documento cada. Telefones ficam fora do `state` e do backup, de propósito.
 - `redesenhar()` espera quando o painel de escolha está aberto.
+
+## Bot de confirmação (`bot/`)
+
+O Cronos põe a pessoa em `confirmacoes` com o texto pronto (`porNaFila`, `atualizarFila`, `situacaoBot`). O bot envia e devolve `sim`, `nao` ou `rever`.
+
+- `logica.js` decide (sem banco nem WhatsApp), `fluxo.js` envia e recebe, `fila.js` é o comando, `levar-telefones.js` copia o `contatos.json` para `contatos`.
+- Sem `--enviar`, o `fila.js` só mostra. Rode `npm test` em `bot/` com o emulador ligado.
+- O bot nunca grava em `programacao`. Resposta que não é claramente SIM ou NÃO vira `rever`.
+- `enviando` parado significa que o bot caiu no meio: não reenviar sem conferir.
+- Nunca grave no repositório `config.json`, `contatos.json`, `respostas.json` nem `sessao/`.
 
 ## Mapa do código
 

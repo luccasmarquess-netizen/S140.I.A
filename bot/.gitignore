@@ -1,0 +1,6 @@
+node_modules/
+sessao/
+config.json
+contatos*.json
+respostas.json
+*.log
