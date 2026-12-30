@@ -453,6 +453,115 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:none;padding:
   .modal-bg{padding:0;align-items:flex-end}.modal{max-width:none!important;width:100%!important;border-radius:14px 14px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))!important;max-height:94vh}
   .tipo-semana select{width:100%;min-width:0}
 }
+/* ═══ TELAS NOVAS ═══ */
+body:not([data-view="schedule"]) #hero{display:none}
+body[data-view="mecanicas"] #hero,body[data-view="people"] #hero,body[data-view="settings"] #hero,body[data-view="escala"] #hero{display:block}
+body[data-view="people"] .mes-bar,body[data-view="settings"] .mes-bar{display:none}
+body[data-view="people"] #hero,body[data-view="settings"] #hero{padding-top:20px}
+.hero-acoes:empty{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-o{background:var(--f-n)!important}.c-t{background:var(--f-t)!important}.c-f{background:var(--f-f)!important}.c-v{background:var(--f-v)!important}.c-m{background:var(--f-s)!important}
+.e-s{background:var(--f-s)}.e-f{background:var(--f-f)}.e-v{background:var(--f-v)}
+.tira{display:flex;gap:4px}.tira i{flex:1;height:18px;border-radius:3px;background:var(--line)}.tira i.foco{outline:2px solid var(--ink);outline-offset:1px}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--ink2);margin:20px 0 0}.legenda span{display:inline-flex;align-items:center;gap:6px}.legenda i{width:13px;height:13px;border-radius:3px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px}
+.filtros button,.dias button{min-height:44px;border:1px solid var(--borda);border-radius:6px;background:transparent;color:var(--ink);font-size:15px;font-weight:500;padding:0 12px;cursor:pointer}
+.filtros button[aria-pressed=true]{border-color:var(--accent);background:var(--tint);color:var(--accent);font-weight:700}
+.vazio-msg{padding:22px 0;font-size:16px;color:var(--ink2)}
+.link-perigo{border:0;background:transparent;color:var(--err);font-size:15px;font-weight:600;min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.tirar{border:0;background:transparent;color:var(--err);font-size:15px;font-weight:600;min-height:44px;padding:0 6px;cursor:pointer}
+.nota-ruim{margin:14px 0 0;padding:11px 14px;border-radius:6px;background:color-mix(in srgb,var(--err) 12%,var(--surface));color:var(--err);font-size:15px;line-height:1.45}
+.ruim{color:var(--err)!important}
+.pessoa{width:100%;min-height:64px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 0;display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:left;cursor:pointer}
+.pessoa:hover,.pessoa.sel{background:var(--tint)}
+.pessoa>span:first-child{min-width:0}.pessoa b{font-size:17px;font-weight:600;overflow-wrap:anywhere}.pessoa em{font-style:normal;font-size:15px;color:var(--ink2)}.pessoa small{display:block;font-size:15px;line-height:1.35;color:var(--ink2)}
+/* painel de escolha */
+#painel{position:fixed;top:0;right:0;bottom:0;width:560px;z-index:2000;background:var(--surface);color:var(--ink);border-left:1px solid var(--line);box-shadow:-10px 0 30px rgba(8,28,23,.18);overflow-y:auto;overscroll-behavior:contain}
+#painel header{position:sticky;top:0;z-index:1;background:var(--head);color:#fff;padding:16px 24px 18px;display:flex;justify-content:space-between;gap:12px}
+#painel h2{margin:0 0 5px;font-size:29px;line-height:1.08;font-weight:800;letter-spacing:-.03em;overflow-wrap:anywhere}#painel header p{margin:0;font-size:16px;color:#dbe8e4}
+#painel-fechar{flex:none;width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:32px;line-height:1;cursor:pointer;margin-right:-10px}
+.painel-atual{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 24px;background:var(--tint);font-size:16px}
+.painel-topo{padding:16px 24px 0}.painel-topo input{width:100%;min-height:48px;font-size:17px;margin-bottom:10px}
+#painel h3{margin:0;padding:20px 24px 8px;font-size:18px;font-weight:700}#painel-lista ul{margin:0;padding:0;list-style:none}
+#painel .pessoa{padding:9px 24px;display:grid;grid-template-columns:minmax(0,1fr) 172px;gap:16px}#painel .pessoa em{margin-left:8px}
+.painel-datas{float:right;width:172px;margin:24px 24px 0 0;display:flex;font-size:13px;color:var(--ink2)}.painel-datas span:first-child{flex:4}.painel-datas b{flex:1;color:var(--ink);white-space:nowrap}.painel-datas span:last-child{flex:2;text-align:right}
+#painel .legenda{padding:0 24px 28px}#painel .vazio-msg{padding:22px 24px}
+.alvo .picker-trigger,.mc.alvo button{outline:3px solid var(--accent);outline-offset:1px}
+@media(min-width:901px){
+  body.com-painel main{padding-right:592px}
+  body.com-painel #view-schedule.active{grid-template-columns:0 minmax(0,1fr);gap:0}body.com-painel .week-tabs{display:none}
+  body.com-painel .mec-grade{grid-template-columns:minmax(0,1fr)}body.com-painel .mec-grade aside{display:none}
+}
+@media(min-width:901px) and (max-width:1250px){#painel{width:460px}body.com-painel main{padding-right:484px}#painel .pessoa{grid-template-columns:minmax(0,1fr) 120px}.painel-datas{width:120px}}
+/* mecânicas */
+.mec-grade{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:0 36px}
+.mec-grade aside{border-left:1px solid var(--line);padding-left:28px}.mec-grade aside h3{margin:0 0 8px;font-size:19px;font-weight:700}
+.mlin{display:grid;grid-template-columns:132px repeat(var(--vagas),minmax(0,1fr));gap:0 8px;align-items:center;padding:5px 0}
+.mtopo{padding:0 0 10px;font-size:15px}.mtopo b{padding-left:10px}.mlin-r{font-size:15px;color:var(--ink2)}
+.msem{border-top:1px solid var(--line);padding:12px 0 10px}.msem h3{margin:0 0 2px;font-size:19px;font-weight:700;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.msem h3 span{font-size:15px;font-weight:600;color:var(--ink2)}.msem h3 .falta,.msem-tabs .falta{color:var(--accent)}
+.mc-f,.msem-tabs{display:none}
+.mc{min-width:0}.mc button{width:100%;min-height:46px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--ink);font-size:16px;font-weight:600;text-align:left;padding:4px 9px;cursor:pointer;overflow-wrap:anywhere}
+.mc button:hover{background:var(--tint)}.mc .vaga{border:2px dashed var(--accent);color:var(--accent);font-weight:700}
+.mc .conf{background:color-mix(in srgb,var(--err) 13%,var(--surface));color:var(--err)}.mc small{display:block;font-size:13px;font-weight:500;line-height:1.3}
+.vezes{margin:0;padding:0;list-style:none}.vezes li{display:grid;grid-template-columns:minmax(0,1fr) 90px 20px;gap:10px;align-items:center;padding:7px 0;font-size:15px}.vezes i{height:10px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent)) 0/calc(var(--q)*100%) 100% no-repeat,var(--line)}.vezes b{text-align:right}
+.conflitos{margin-top:18px;padding:12px 14px;border-radius:6px;background:color-mix(in srgb,var(--err) 12%,var(--surface));color:var(--err);font-size:15px;line-height:1.45}.conflitos p{margin:6px 0 0}
+#mecanicas-container .avisos{margin-top:16px}
+/* pessoas */
+#view-people.active{display:grid;grid-template-columns:400px minmax(0,1fr);margin:-24px -32px -60px;min-height:70vh}
+.ppl-lado{border-right:1px solid var(--line)}.ppl-lado .topo-lista{padding:18px 16px 14px}.ppl-lado input{width:100%;min-height:48px;font-size:17px;margin-bottom:10px}.ppl-lado .filtros{gap:6px;flex-wrap:nowrap}.ppl-lado .filtros button{flex:1;padding:0 4px}
+#ppl-lista{margin:0;padding:0;list-style:none}#ppl-lista .pessoa{padding:9px 16px}#ppl-lista .vazio-msg{padding:20px 16px}
+#ppl-ficha{padding:26px 36px 50px;min-width:0}.voltar{display:none}
+.ficha-topo{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}.ficha-topo h2{margin:0;font-size:33px!important;overflow-wrap:anywhere}.ficha-topo p{margin:4px 0 0;font-size:16px;color:var(--ink2)}.ficha-acoes{display:flex;gap:10px}
+#ppl-ficha section{margin-top:28px;min-width:0}#ppl-ficha h3,.cfg-sec h3{margin:0 0 8px;font-size:20px;font-weight:700}#ppl-ficha section>p{font-size:15px;line-height:1.45;color:var(--ink2);margin:0 0 10px}
+.habs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 26px}.habs h4{margin:0 0 4px;font-size:16px;font-weight:700}
+.caixa{display:flex;align-items:center;gap:12px;min-height:44px;font-size:16px;cursor:pointer}.caixa input{accent-color:var(--accent)}
+.ficha-duas{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.linhas{margin:0 0 12px;padding:0;list-style:none}.linhas li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:9px 0;font-size:16px;min-height:44px}.linhas small{display:block;font-size:14px;color:var(--ink2)}
+.ficha-duas section:first-child .linhas li{justify-content:flex-start}.ficha-duas section:first-child .linhas li>span:first-child{flex:0 0 56px;color:var(--ink2)}.linhas li i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px}
+.aus-nova{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.aus-nova label,.campo-f{font-size:15px;font-weight:600;display:block}.aus-nova input,.campo-f select,.campo-f input{width:100%;margin-top:5px;min-height:46px;font-size:16px}#ppl-ficha select{width:100%;min-height:46px;font-size:16px}.campo-f{margin-bottom:12px}
+/* configurações */
+#view-settings.active{display:grid;grid-template-columns:240px minmax(0,820px);gap:0 40px;margin:-24px 0 0 -32px}
+.cfg-nav{border-right:1px solid var(--line);padding:18px 0;min-height:60vh}.cfg-nav button{display:block;width:100%;min-height:50px;border:0;background:transparent;color:var(--ink);text-align:left;padding:0 20px 0 32px;font-size:16px;font-weight:500;cursor:pointer}.cfg-nav button:hover{background:var(--tint)}.cfg-nav button.active{background:var(--tint);font-weight:700}
+.cfg-sec{padding:26px 0 40px}.cfg-sec[hidden]{display:none}.cfg-sec h2{margin:0 0 16px}.cfg-sec h3{margin-top:30px}.cfg-sec p{font-size:15px;line-height:1.5;color:var(--ink2);margin:0 0 12px;max-width:62ch}
+.cfg-duas{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:14px}
+.dias{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:6px 0 16px}.dias button{font-size:16px;font-weight:600;min-height:48px;padding:0 4px}.dias button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--no-accent);font-weight:700}
+.rot{font-size:15px;font-weight:600}
+.funcoes{margin:0 0 14px;padding:0;list-style:none}.funcoes li{display:grid;grid-template-columns:34px minmax(0,1fr) 140px;gap:10px;align-items:center;border-top:1px solid var(--line);padding:8px 0}.funcoes input[type=text],.funcoes select{min-height:46px;font-size:16px;width:100%}
+.ano{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:3px}.ano i{height:32px;background:var(--line);border-radius:3px}.ano b{position:absolute;top:0;height:32px;width:max(9px,1.92%);border-radius:3px}.ano-m{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;font-size:14px;color:var(--ink2);margin:5px 0 16px}
+.datas li{display:grid;grid-template-columns:12px 160px minmax(0,1fr) auto}.linhas.datas li i{width:12px;height:22px;margin:0}
+.ev-nova{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;margin-top:16px}.ev-nova .campo-f{margin:0}
+.acesso li{display:grid;grid-template-columns:minmax(0,1fr) 190px 128px}.acesso li>span:first-child{overflow-wrap:anywhere}.acesso li>:last-child{justify-self:end}
+.dar{display:grid;grid-template-columns:minmax(0,1fr) 230px auto;gap:12px;align-items:end}.dar .campo-f{margin:0}
+#acesso-link{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:8px}
+/* escala */
+.escala-topo{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:20px}.escala-topo input{min-height:46px;width:260px;font-size:16px}
+#escala-container ul{margin:0;padding:0;list-style:none}#escala-container h3{margin:24px 0 8px;font-size:19px;font-weight:700}#escala-container h3 span{color:var(--ink2);font-weight:500;margin-left:6px}
+.elin{display:grid;grid-template-columns:240px 160px repeat(var(--sem),minmax(0,1fr));gap:0 16px;align-items:center;border-top:1px solid var(--line);padding:8px 0;min-height:60px}.etopo{border:0;min-height:0;padding:0;font-size:15px}
+.enome{border:0;background:transparent;color:var(--ink);text-align:left;padding:4px 0;min-height:44px;cursor:pointer}.enome b{font-size:16px;font-weight:600}.enome em{font-style:normal;font-size:14px;color:var(--ink2)}.enome small{display:block;font-size:14px;color:var(--ink2)}
+.ec{width:100%;min-height:44px;border:0;border-radius:6px;background:var(--tint);color:var(--ink);font-size:14px;font-weight:600;line-height:1.25;text-align:left;padding:6px 9px;display:flex;align-items:center;gap:8px;cursor:pointer;margin:2px 0;overflow-wrap:anywhere}.ec i{flex:none;width:10px;height:10px;border-radius:2px}.ec em{display:none}
+@media(max-width:1250px) and (min-width:901px){.elin{grid-template-columns:180px 100px repeat(var(--sem),minmax(0,1fr));gap:0 10px}.mec-grade{grid-template-columns:minmax(0,1fr)}.mec-grade aside{border:0;padding:24px 0 0;max-width:420px}#view-people.active{grid-template-columns:330px minmax(0,1fr)}.habs{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){
+  body[data-view="people"] #hero,body[data-view="settings"] #hero{padding-top:8px}
+  #painel{width:auto;left:0;border:0;padding-bottom:env(safe-area-inset-bottom)}body.com-painel{overflow:hidden}
+  #painel header{padding:12px 16px 16px}#painel h2{font-size:26px}.painel-topo{padding:14px 16px 0}.painel-atual{padding:10px 16px}#painel h3{padding:18px 16px 8px}
+  #painel .pessoa{padding:9px 16px;grid-template-columns:minmax(0,1fr) 104px;gap:12px}#painel .pessoa em{margin-left:6px}.tira{gap:3px}.painel-datas{width:104px;margin-right:16px;font-size:12px}.painel-datas span:last-child{display:none}#painel .legenda,#painel .vazio-msg{padding-left:16px;padding-right:16px}
+  .mec-grade{display:block}.mec-grade aside{border:0;border-top:1px solid var(--line);padding:20px 0 0;margin-top:20px}
+  .msem-tabs{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px;scrollbar-width:none}.msem-tabs button{flex:0 0 112px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);text-align:left;padding:9px 11px;font-size:16px}.msem-tabs .active{border-color:var(--accent);background:var(--tint)}.msem-tabs small{display:block;font-size:14px;color:var(--ink2)}
+  .msem{display:none;border:0;padding:0}.msem.on{display:block}.msem h3{font-size:16px}
+  .mlin{display:block;padding:12px 0 6px}.mlin-r{display:block;font-size:20px;font-weight:700;color:var(--ink);margin-bottom:6px}
+  .mc{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;border-top:1px solid var(--line);padding:5px 0}.mc-f{display:block;font-size:16px;color:var(--ink2)}.mc button{min-height:48px;font-size:17px}
+  #view-people.active{display:block;margin:-14px -16px 0}.ppl-lado{border:0}#ppl-ficha{display:none;padding:10px 16px 20px}
+  .ficha-aberta #ppl-ficha{display:block}.ficha-aberta .ppl-lado{display:none}.ficha-aberta[data-view="people"] #hero{display:none}
+  .voltar{display:flex;align-items:center;min-height:44px;border:0;background:transparent;color:var(--accent);font-size:16px;font-weight:700;padding:0}.ficha-topo h2{font-size:29px!important}.ficha-acoes{width:100%}.ficha-acoes .btn{flex:1}
+  .habs{grid-template-columns:minmax(0,1fr)}.ficha-duas{grid-template-columns:minmax(0,1fr)}
+  #view-settings.active{display:block;margin:0}.cfg-nav{display:flex;gap:8px;overflow-x:auto;min-height:0;border:0;padding:0;margin:0 -16px;padding:0 16px;scrollbar-width:none}.cfg-nav button{width:auto;flex:none;padding:0 14px;min-height:44px;border:1px solid var(--borda);border-radius:6px}.cfg-nav button.active{border-color:var(--accent);color:var(--accent)}
+  .cfg-sec{padding:20px 0 30px}.cfg-duas{grid-template-columns:minmax(0,1fr) 110px}.funcoes li{grid-template-columns:30px minmax(0,1fr) 122px;gap:8px}
+  .datas li{grid-template-columns:12px minmax(0,1fr) auto}.datas li b{grid-column:2}.datas li span{grid-column:2;grid-row:2}.datas li button{grid-column:3;grid-row:1/span 2}.linhas.datas li i{grid-row:1/span 2;height:40px}
+  .ev-nova,.dar{grid-template-columns:minmax(0,1fr)}.acesso li{grid-template-columns:minmax(0,1fr) auto}.acesso li>span:nth-child(2){grid-row:2;color:var(--ink2);font-size:15px}.acesso li>:last-child{grid-row:1/span 2;grid-column:2}
+  .escala-topo input{width:100%}#escala-filtros{width:100%}.elin{grid-template-columns:minmax(0,1fr) 104px;gap:4px 12px}.elin>div{grid-column:1/-1}.elin>div:empty{display:none}.ec{font-size:15px}.ec em{display:block;font-style:normal;font-weight:500;font-size:14px;color:var(--ink2)}
+  .mlin.mtopo,.elin.etopo{display:none}.filtros{gap:6px;flex-wrap:nowrap}.filtros button{flex:1;padding:0 4px}
+  body.por-area nav.tabs{display:flex}body.por-area nav.tabs button{flex:1}
+}
 </style>
 </head>
 <body data-view="schedule">
@@ -513,7 +622,6 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:none;padding:
     <button data-view="people" onclick="switchView('people')"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20c0-3.500 2.700-5.500 6-5.500s6 2 6 5.500M16 5a3 3 0 0 1 0 6M18 15c1.900.700 3 2.300 3 5"/></svg>Pessoas</button>
     <button data-view="escala" onclick="switchView('escala')" class="so-pc">Escala</button>
     <button data-view="settings" onclick="switchView('settings')" class="so-pc">Configurações</button>
-    <button data-view="admin" onclick="switchView('admin')" class="so-pc" id="tab-admin" style="display:none">Admin</button>
     <button type="button" class="so-cel" onclick="event.stopPropagation();document.getElementById('menu-mais').open=!document.getElementById('menu-mais').open"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg>Mais</button>
     </nav>
     <span id="save-status" role="status"></span>
@@ -523,7 +631,6 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:none;padding:
         <button type="button" class="so-cel so-admin" onclick="switchView('escala')">Escala do mês</button>
         <button type="button" class="so-cel so-admin" onclick="switchView('limpeza')">Limpeza</button>
         <button type="button" class="so-cel so-admin" onclick="switchView('settings')">Configurações</button>
-        <button type="button" class="so-cel so-admin" id="menu-admin" onclick="switchView('admin')">Administração</button>
         <hr class="so-cel so-admin">
         <button type="button" class="so-admin" onclick="undo()">Desfazer a última ação</button>
         <button type="button" class="so-admin" onclick="openBusca()">Buscar partes de uma pessoa</button>
@@ -565,63 +672,19 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:none;padding:
 
 <!-- ══ PEOPLE ══ -->
 <section class="view" id="view-people">
-  <div class="toolbar">
-    <input type="text" id="ppl-search" placeholder="Buscar..." oninput="renderPeople()">
-    <select id="ppl-filter" onchange="renderPeople()">
-      <option value="">Todos</option>
-      <option value="elder">Anciãos</option>
-      <option value="servant">Servos</option>
-      <option value="publisher">Publicadores</option>
-      <option value="female">Publicadoras</option>
-    </select>
-    <div style="flex:1"></div>
-    <button class="btn ghost" onclick="document.getElementById('import-people-file').click()">Importar .txt</button>
-    <input type="file" id="import-people-file" accept=".txt" style="display:none" onchange="importPeopleTxt(event)">
-    <button class="btn ghost" onclick="showTxtFormat()">Formato</button>
-    <button class="btn" onclick="openPersonModal()">+ Adicionar</button>
-  </div>
-  <table class="t">
-    <thead><tr>
-      <th>Nome</th><th>Função</th><th>Leitura</th><th>Discurso</th><th>Habilitações</th><th style="width:70px"></th>
-    </tr></thead>
-    <tbody id="ppl-tbody"></tbody>
-  </table>
+  <div class="ppl-lado"><div class="topo-lista"><input type="search" id="ppl-search" aria-label="Buscar pessoa" placeholder="Buscar pessoa" oninput="renderPeople()"><div id="ppl-filtros"></div></div><ul id="ppl-lista"></ul></div>
+  <div id="ppl-ficha"></div>
+  <input type="file" id="import-people-file" accept=".txt" style="display:none" onchange="importPeopleTxt(event)">
 </section>
 
 <!-- ══ ESCALA ══ -->
 <section class="view" id="view-escala">
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
-    <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:22px">Relatório de Escala</h2>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <select id="escala-filter" onchange="renderEscala()" style="padding:7px 10px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:15px;border-radius:2px">
-        <option value="">Todas as funções</option>
-        <option value="elder">Anciãos</option>
-        <option value="servant">Servos ministeriais</option>
-        <option value="publisher">Publicadores</option>
-        <option value="female">Publicadoras</option>
-      </select>
-      <label style="display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer">
-        <input type="checkbox" id="escala-sem-desig" onchange="renderEscala()">
-        Sem designação
-      </label>
-    </div>
-  </div>
-  <div id="escala-sem-desig-banner" style="display:none;margin-bottom:16px"></div>
+  <div class="escala-topo"><input type="search" id="escala-busca" aria-label="Buscar pessoa" placeholder="Buscar pessoa" oninput="renderEscala()"><div id="escala-filtros"></div></div>
   <div id="escala-container"></div>
 </section>
 
 <!-- ══ MECÂNICAS ══ -->
-<section class="view" id="view-mecanicas">
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
-    <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:22px">Mecânicas</h2>
-    <div style="display:flex;gap:8px">
-      <button class="btn ghost sm" onclick="printMecanicas()">Imprimir</button>
-      <button class="btn sm" onclick="sugerirMecanicas()">Sugerir designações</button>
-      <button class="icon-btn danger" onclick="limparMecanicasTudo()" title="Limpar todas as designações de mecânica e limpeza das 5 semanas">Limpar tudo</button>
-    </div>
-  </div>
-  <div id="mecanicas-container"></div>
-</section>
+<section class="view" id="view-mecanicas"><div id="mecanicas-container"></div></section>
 
 <!-- ══ CAMPO ══ -->
 <section class="view" id="view-campo">
@@ -659,123 +722,44 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:none;padding:
   <div id="limpeza-container"></div>
 </section>
 
-<!-- ══ ADMIN ══ -->
-<section class="view" id="view-admin">
-  <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:22px;margin-bottom:20px">Painel de Administração</h2>
-
-  <!-- Info da congregação -->
-  <div class="settings-card">
-    <h3>Congregação</h3>
-    <div id="admin-cong-info" style="font-size:15px;color:var(--ink2);margin-bottom:12px"></div>
-    <div style="display:grid;grid-template-columns:1fr auto;gap:8px">
-      <input type="text" id="admin-cong-nome" placeholder="Nome da congregação">
-      <button class="btn" onclick="adminSalvarNome()">Salvar</button>
-    </div>
-  </div>
-
-  <!-- Administradores -->
-  <div class="settings-card">
-    <h3>Administradores</h3>
-    <p style="font-size:15px;color:var(--ink2);margin-bottom:12px">
-      Administradores têm acesso completo ao app — programação, mecânicas, campo e configurações.
-    </p>
-    <div id="admin-admins-list" style="margin-bottom:12px"></div>
-    <div style="display:grid;grid-template-columns:1fr auto;gap:8px">
-      <input type="email" id="admin-new-admin" placeholder="email@gmail.com do novo administrador">
-      <button class="btn" onclick="adminAddAdmin()">+ Adicionar</button>
-    </div>
-  </div>
-
-  <!-- Publicadores cadastrados com email -->
-  <div class="settings-card">
-    <h3>Publicadores com acesso</h3>
-    <p style="font-size:15px;color:var(--ink2);margin-bottom:12px">
-      Quem entrou pelo link de convite. Só consegue ver, não altera nada.
-    </p>
-    <div id="admin-pub-list"></div>
-    <div style="margin-top:10px;font-size:14px;color:var(--muted)">
-      Para dar acesso, toque no 🔗 ao lado do nome em <strong>Pessoas</strong> e mande o link.
-    </div>
-  </div>
-
-  <!-- ID da congregação -->
-  <div class="settings-card">
-    <h3>ID da congregação</h3>
-    <p style="font-size:15px;color:var(--ink2);margin-bottom:8px">
-      Não divulgue este código. Para outra pessoa administrar, adicione o e-mail dela abaixo e mande o link de entrada.
-    </p>
-    <div id="admin-cong-id" style="font-family:monospace;font-size:15px;background:var(--line);padding:8px 12px;border-radius:2px;user-select:all"></div>
-  </div>
-</section>
-
-<!-- ══ SETTINGS ══ -->
+<!-- ══ CONFIGURAÇÕES ══ -->
 <section class="view" id="view-settings">
-  <div class="settings-card">
-    <h3>Congregação</h3>
-    <div class="form-row"><label>Nome da congregação</label>
-      <input type="text" id="cfg-cong" placeholder="Ex: Congregação Centro" oninput="saveCfg()">
-    </div>
+  <nav class="cfg-nav" aria-label="Configurações"><button type="button" data-sec="reuniao" onclick="abrirCfg('reuniao')">Reunião</button><button type="button" data-sec="mecanicas" onclick="abrirCfg('mecanicas')">Mecânicas</button><button type="button" data-sec="datas" onclick="abrirCfg('datas')">Datas especiais</button><button type="button" data-sec="acesso" onclick="abrirCfg('acesso')">Quem tem acesso</button><button type="button" data-sec="dados" onclick="abrirCfg('dados')">Dados e backup</button></nav>
+  <div>
+  <div class="cfg-sec" data-sec="reuniao">
+    <h2>Reunião</h2>
+    <div class="cfg-duas"><label class="campo-f">Congregação<input type="text" id="cfg-cong" oninput="saveCfg()"></label><label class="campo-f">Começa às<input type="text" id="cfg-start" inputmode="numeric" placeholder="19:30" oninput="saveCfg()"></label></div>
+    <div class="rot">Dia da reunião do meio de semana</div><div class="dias" id="cfg-dias" role="group" aria-label="Dia da reunião"></div><input type="hidden" id="cfg-dia">
+    <div class="rot">Dia na semana da visita do superintendente</div><div class="dias" id="cfg-visita" role="group" aria-label="Dia na semana da visita"></div>
+    <p>Com o dia certo, os avisos saem com a data e as ausências ficam exatas.</p>
+    <h3>Descanso entre as partes</h3>
+    <label class="campo-f">Na sugestão automática, deixar pelo menos<select id="cfg-descanso" onchange="saveCfg()"><option value="0">Sem descanso mínimo</option><option value="1">1 semana livre</option><option value="2">2 semanas livres</option><option value="3">3 semanas livres</option><option value="4">4 semanas livres</option></select></label>
+    <p>Orações não contam. Se ninguém tiver descansado o bastante, o Cronos sugere mesmo assim e avisa.</p>
   </div>
-  <div class="settings-card">
-    <h3>Horários</h3>
-    <div class="form-row">
-      <label>Mecânicas — grupo único por semana</label>
-      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:4px">
-        <input type="checkbox" id="cfg-mec-unico" onchange="saveCfg()">
-        <span style="font-size:15px;color:var(--ink2)">Usar o mesmo grupo de mecânicas para Meio de Semana e Fim de Semana</span>
-      </label>
-    </div>
-    <div class="form-row"><label>Horário de início da reunião</label>
-      <input type="text" id="cfg-start" placeholder="19:00" oninput="saveCfg()">
-    </div>
-    <div class="form-row"><label>Dia da reunião do meio de semana</label>
-      <select id="cfg-dia" onchange="saveCfg()">
-        <option value="">Não informado</option><option value="1">Segunda</option><option value="2">Terça</option><option value="3">Quarta</option><option value="4">Quinta</option><option value="5">Sexta</option><option value="6">Sábado</option><option value="0">Domingo</option>
-      </select>
-      <div style="font-size:14px;color:var(--ink2);margin-top:4px">Com o dia certo, os avisos saem com a data e as ausências ficam exatas.</div>
-    </div>
-    <p style="font-size:14px;color:var(--muted);margin-top:6px">
-      Os horários são calculados sozinhos pelas durações, com o minuto de conselho depois de cada estudante. Se você digitar um horário, a semana passa a usar os seus; "Recalcular horários" volta ao automático.
-    </p>
+  <div class="cfg-sec" data-sec="mecanicas" hidden>
+    <h2>Mecânicas</h2><p>Marque as funções que vocês usam, com o nome e o número de pessoas em cada reunião.</p>
+    <ul class="funcoes" id="cfg-funcoes"></ul>
+    <label class="caixa"><input type="checkbox" id="cfg-mec-unico" onchange="saveCfg()"><span>Mesma equipe no meio e no fim de semana</span></label>
   </div>
-  <div class="settings-card">
-    <h3>Eventos especiais</h3>
-    <p style="font-size:15px;color:var(--ink2);margin-bottom:14px">
-      Assembleias de Circuito, Congressos e outros eventos de fim de semana cancelam a reunião do
-      meio de semana daquela semana. Cadastre abaixo informando qualquer dia do evento — o app
-      identifica a semana automaticamente. No documento gerado, aparece o nome do evento no lugar da programação.
-    </p>
-    <div id="events-list" style="margin-bottom:12px"></div>
-    <div style="display:grid;grid-template-columns:1fr 160px 1fr auto;gap:8px;align-items:end">
-      <div>
-        <label style="display:block;font-size:14px;color:var(--muted);margin-bottom:4px">Nome do evento</label>
-        <input type="text" id="ev-name" placeholder="Ex: Assembleia de Circuito">
-      </div>
-      <div>
-        <label style="display:block;font-size:14px;color:var(--muted);margin-bottom:4px">Tipo</label>
-        <select id="ev-type">
-          <option value="cancel">Sem reunião (Assembleia/Congresso)</option>
-          <option value="visit">Visita do Superintendente</option>
-          <option value="celebracao">Celebração em dia de semana (sem reunião)</option>
-        </select>
-      </div>
-      <div>
-        <label style="display:block;font-size:14px;color:var(--muted);margin-bottom:4px">Data do evento (qualquer dia da semana)</label>
-        <input type="date" id="ev-date">
-      </div>
-      <button class="btn" onclick="addEvent()" style="align-self:end">+ Adicionar</button>
-    </div>
+  <div class="cfg-sec" data-sec="datas" hidden>
+    <h2 id="cfg-ano-t">Datas especiais</h2><div id="cfg-ano"></div><div id="events-list"></div>
+    <h3>Adicionar data</h3>
+    <div class="ev-nova"><label class="campo-f">O que é<select id="ev-type"><option value="visit">Visita do superintendente</option><option value="cancel">Assembleia ou congresso</option><option value="celebracao">Celebração em dia de semana</option></select></label>
+    <label class="campo-f">Qualquer dia da semana do evento<input type="date" id="ev-date"></label><label class="campo-f">Nome, se quiser outro<input type="text" id="ev-name"></label><button type="button" class="btn" onclick="addEvent()">Adicionar data</button></div>
   </div>
-
-  <div class="settings-card">
-    <h3>Campo — Dias e locais padrão</h3>
-    <p style="font-size:15px;color:var(--ink2);margin-bottom:12px">Configure na aba Campo usando o botão Configurar.</p>
+  <div class="cfg-sec" data-sec="acesso" hidden>
+    <h2>Quem altera</h2><div id="admin-admins-list"></div>
+    <h3>Dar acesso a alguém</h3>
+    <div class="dar"><label class="campo-f">E-mail do Google<input type="email" id="admin-new-admin" placeholder="nome@gmail.com"></label><label class="campo-f">Pode alterar<select id="acesso-tipo"><option value="tudo">Tudo</option><option value="mecanicas">Só mecânicas e limpeza</option><option value="campo">Só campo</option></select></label><button type="button" class="btn" onclick="darAcesso()">Dar acesso</button></div>
+    <div id="acesso-link" hidden><p>Mande este link para a pessoa. Ela entra com o e-mail que você adicionou.</p><button type="button" class="btn ghost" onclick="_conviteUrl=linkAdmin();copiarConvite()">Copiar link de entrada</button></div>
+    <h3>Veem as próprias partes</h3><div id="admin-pub-list"></div>
+    <p>Para dar este acesso, abra a ficha em Pessoas e toque em Mandar convite.</p>
   </div>
-
-  <div class="settings-card">
-    <h3>Zona de risco</h3>
-    <p style="font-size:15px;color:var(--ink2);margin-bottom:12px">Apaga todos os dados deste navegador.</p>
-    <button class="btn danger" onclick="resetAll()">Apagar tudo</button>
+  <div class="cfg-sec" data-sec="dados" hidden>
+    <h2>Dados e backup</h2><p>O backup guarda as pessoas, as configurações e o mês aberto. Telefones não entram nele.</p>
+    <button type="button" class="btn" onclick="exportData()">Baixar backup</button> <button type="button" class="btn ghost" onclick="document.getElementById('imp-file').click()">Restaurar backup</button>
+    <h3>Limpar este aparelho</h3><p>Apaga a cópia guardada neste navegador. O que está no banco continua lá.</p><button type="button" class="btn danger" onclick="resetAll()">Limpar este aparelho</button>
+  </div>
   </div>
 </section>
 
@@ -823,33 +807,10 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:none;padding:
   <h2 id="pm-title">Adicionar pessoa</h2>
   <div class="form-row"><label>Nome</label><input type="text" id="pm-name"></div>
   <div class="form-row"><label>E-mail Google <span style="font-size:14px;color:var(--muted)">(para login do publicador)</span></label><input type="email" id="pm-email" placeholder="email@gmail.com"></div>
-  <div class="form-row"><label>Função</label>
-    <select id="pm-role" onchange="renderRestrictTags()">
-      <option value="elder">Ancião</option>
-      <option value="servant">Servo ministerial</option>
-      <option value="publisher">Publicador (homem)</option>
-      <option value="female">Publicadora (mulher)</option>
-    </select>
+  <div class="form-row"><label for="pm-role">Função</label>
+    <select id="pm-role"><option value="elder">Ancião</option><option value="servant">Servo ministerial</option><option value="publisher">Publicador</option><option value="female">Publicadora</option></select>
   </div>
-  <div class="form-row"><label>Habilidades</label>
-    <div class="checkbox-group">
-      <label><input type="checkbox" id="pm-reading"> Faz leitura</label>
-      <label><input type="checkbox" id="pm-talks"> Dá discursos</label>
-    </div>
-  </div>
-  <div class="form-row">
-    <label>Ausências (viagem, férias, trabalho)</label>
-    <div id="pm-ausencias"></div>
-    <div class="aus-add">
-      <label>Do dia<input type="date" id="pm-aus-de"></label>
-      <label>Até o dia<input type="date" id="pm-aus-ate"></label>
-      <button type="button" class="btn ghost" onclick="addAusencia()">Adicionar</button>
-    </div>
-  </div>
-  <div class="form-row">
-    <label>Habilitações — marque o que a pessoa pode fazer</label>
-    <div class="restrict-list" id="pm-restrict"></div>
-  </div>
+  <div class="form-row"><label for="pm-tel">WhatsApp</label><input type="tel" id="pm-tel" placeholder="17 99999-0000"><div id="pm-tel-nota" style="font-size:14px;color:var(--ink2);margin-top:4px"></div></div>
   <div class="actions">
     <button class="btn ghost" onclick="closePersonModal()">Cancelar</button>
     <button class="btn" onclick="savePersonModal()">Salvar</button>
@@ -1240,11 +1201,11 @@ const PARTS = [
   // Tesouros
   {tag:'H_TESOURO',        label:'Horário Tesouros',        type:'time',   section:'Tesouros da Palavra de Deus'},
   {tag:'TESOURO_TEMA',     label:'Tema Tesouros (10 min)',  type:'text',   section:'Tesouros da Palavra de Deus'},
-  {tag:'TESOURO_NOME',     label:'Designado',               type:'person', elig:'eldersServants', talkRequired:true, restrict:'tesouros', section:'Tesouros da Palavra de Deus'},
+  {tag:'TESOURO_NOME',     label:'Designado',               type:'person', elig:'eldersServants', restrict:'tesouros', section:'Tesouros da Palavra de Deus'},
   {tag:'H_JOIAS',          label:'Horário Joias',           type:'time',   section:'Tesouros da Palavra de Deus'},
-  {tag:'JOIAS_NOME',       label:'Joias espirituais',       type:'person', elig:'eldersServants', talkRequired:true, restrict:'joias',    section:'Tesouros da Palavra de Deus'},
+  {tag:'JOIAS_NOME',       label:'Joias espirituais',       type:'person', elig:'eldersServants', restrict:'joias',    section:'Tesouros da Palavra de Deus'},
   {tag:'H_LEITURA',        label:'Horário Leitura',         type:'time',   section:'Tesouros da Palavra de Deus'},
-  {tag:'LEITURA_SP',       label:'Leitura da Bíblia (4 min)',type:'person',elig:'allMen', readingRequired:true, restrict:'leitura', section:'Tesouros da Palavra de Deus'},
+  {tag:'LEITURA_SP',       label:'Leitura da Bíblia (4 min)',type:'person',elig:'allMen', restrict:'leitura', section:'Tesouros da Palavra de Deus'},
   // FSM
   {tag:'H_FSM1',           label:'Horário FSM 1',           type:'time',   section:'Faça Seu Melhor no Ministério'},
   {tag:'FSM1_TEMA',        label:'Tema FSM 1',              type:'text',   section:'Faça Seu Melhor no Ministério'},
@@ -1275,7 +1236,7 @@ const PARTS = [
   {tag:'NVC2_NOME',        label:'Designado NVC 2',         type:'person', elig:'eldersServants', restrict:'nvc', section:'Nossa Vida Cristã'},
   {tag:'H_EBC',            label:'Horário EBC',             type:'time',   section:'Nossa Vida Cristã'},
   {tag:'EBC_DIRIGENTE',     label:'EBC — Dirigente',         type:'person', elig:'eldersServants', restrict:'ebc-dir', section:'Nossa Vida Cristã'},
-  {tag:'EBC_LEITOR',        label:'EBC — Leitor',            type:'person', elig:'allMen', readingRequired:true, restrict:'ebc-lei', section:'Nossa Vida Cristã'},
+  {tag:'EBC_LEITOR',        label:'EBC — Leitor',            type:'person', elig:'allMen', restrict:'ebc-lei', section:'Nossa Vida Cristã'},
   {tag:'H_COMENT_FINAIS',  label:'Horário com. finais',     type:'time',   dur:3, section:'Nossa Vida Cristã'},
   {tag:'H_CANTICO3',       label:'Horário',                 type:'time',   section:'Nossa Vida Cristã'},
   {tag:'N_CANTICO3',       label:'Nº cântico final',        type:'text',   section:'Nossa Vida Cristã'},
@@ -1361,9 +1322,10 @@ function regraAviso(p,tag,n,pairKey){
   if(pairKey==='b'){
     const est=state.people.find(x=>x.id===w[tag]?.a);
     if(est && est.id===p.id) return 'É a mesma pessoa do estudante';
-    if(est && (est.role==='female')!==mulher)
-      return /^(iniciando conversas|explicando suas cren)/i.test(String(w[`FSM${m[1]}_TEMA`]||'').trim())
-        ? 'Do outro sexo, só se for da família' : 'Nesta parte o ajudante é do mesmo sexo';
+    if(est && (est.role==='female')!==mulher){
+      if(!/^(iniciando conversas|explicando suas cren)/i.test(String(w[`FSM${m[1]}_TEMA`]||'').trim())) return 'Nesta parte o ajudante é do mesmo sexo';
+      return mesmaFamilia(p,est) ? '' : 'Do outro sexo, só se for da família';
+    }
   }
   return '';
 }
@@ -1570,12 +1532,12 @@ function juntar(base,meu,outro){
 let _redesenharDepois=false;
 function redesenhar(){
   // Com uma lista de nomes aberta, espera fechar para não atrapalhar a escolha
-  if(document.querySelector('.picker.open')){ _redesenharDepois=true; return; }
+  if(_painel){ _redesenharDepois=true; return; }
   _redesenharDepois=false;
   const a=document.activeElement, id=a?.id, ini=a?.selectionStart, fim=a?.selectionEnd;
   renderSchedule(); updateHeaderCong();
   const v=document.querySelector('nav.tabs button.active')?.dataset.view;
-  if(v && v!=='schedule' && v!=='admin' && v!=='settings'){ const y=window.scrollY; switchView(v); window.scrollTo(0,y); }
+  if(v && v!=='schedule' && v!=='settings'){ const y=window.scrollY; switchView(v); window.scrollTo(0,y); }
   if(id){ const el=document.getElementById(id); if(el && el!==document.activeElement){ el.focus({preventScroll:true}); try{ el.setSelectionRange(ini,fim); }catch(e){} } }
 }
 
@@ -1598,8 +1560,7 @@ function eligible(part, weekIdx, comAusentes=false){
   const allowed = ELIG[part.elig]||ELIG.any;
   return state.people.filter(p=>{
     if(!allowed.includes(p.role)) return false;
-    if(part.readingRequired && !p.reading) return false;
-    if(part.talkRequired && !p.talks) return false;
+    if(p.pausada) return false;
     if(!comAusentes && ausente(p,weekIdx)) return false;
     return true;
   });
@@ -1683,25 +1644,21 @@ function recalcTimes(){
    VIEWS
 ════════════════════════════════════════ */
 function switchView(name){
+  if(name==='admin'){ _cfgSec='acesso'; name='settings'; }
+  if(_areas && !telasDaArea().includes(name)) return;
+  fecharPainel();
+  if(name!=='people') document.body.classList.remove('ficha-aberta');
   document.body.dataset.view=name; window.scrollTo(0,0);
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.getElementById('view-'+name).classList.add('active');
   document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
   if(name==='people') renderPeople();
-  if(name==='settings'){
-    document.getElementById('cfg-cong').value=state.congregacao||'';
-    document.getElementById('cfg-start').value=state.startTime||'19:00';
-    document.getElementById('cfg-dia').value=state.diaReuniao??'';
-    if(document.getElementById('cfg-mec-unico')) document.getElementById('cfg-mec-unico').checked=state.mecUnico||false;
-    renderEventsList();
-  }
-  if(name==='admin') renderAdminPanel();
+  if(name==='settings') renderCfg();
   if(name==='escala')    renderEscala();
   if(name==='mecanicas') renderMecanicas();
   if(name==='limpeza')   renderLimpeza();
-  if(name==='campo'){
-    renderCampo();
-  }
+  if(name==='campo')     renderCampo();
+  renderHero();
 }
 function toggleTheme(){
   const isDark = document.documentElement.getAttribute('data-theme')==='dark';
@@ -1720,13 +1677,6 @@ function applyTheme(){
   if(btn) btn.textContent = theme==='dark' ? 'Tema claro' : 'Tema escuro';
 }
 
-function saveCfg(){
-  state.congregacao=document.getElementById('cfg-cong').value.trim();
-  state.startTime=document.getElementById('cfg-start').value.trim();
-  state.diaReuniao=document.getElementById('cfg-dia').value;
-  save();
-  updateHeaderCong();
-}
 function updateHeaderCong(){
   const el=document.getElementById('header-cong');
   if(!el) return;
@@ -1983,84 +1933,11 @@ function renderPicker(n, part, currentId, pairKey, warnCls=''){
     <button type="button" class="picker-trigger${warnCls}" onclick="togglePicker('${id}',${n},'${part.tag}',${pairKey?`'${pairKey}'`:'null'})">
       <span class="${labelCls}">${badge} ${esc(person?.name||ph)}</span>
     </button>
-    <div class="picker-dropdown"></div>
-    ${aviso?`<div class="aviso-regra">⚠ ${esc(aviso)}</div>`:''}
+        ${aviso?`<div class="aviso-regra">⚠ ${esc(aviso)}</div>`:''}
   </div>`;
 }
 
-function togglePicker(id,n,tag,pairKey){
-  const el=document.getElementById(id);
-  const wasOpen=el.classList.contains('open');
-  document.querySelectorAll('.picker.open').forEach(p=>p.classList.remove('open'));
-  if(wasOpen) return;
-  el.classList.add('open');
-  fillPicker(el,n,tag,pairKey);
-}
 
-function fillPicker(pickerEl,n,tag,pairKey){
-  const part=PARTS.find(p=>p.tag===tag);
-  const pool=eligible(part,n,true).filter(p=>{
-    const abilities = p.restrict||[];
-    const partAbilities = abilities.filter(a=>a!=='mecanicas'&&a!=='campo');
-
-    if(!habilitado(p,part,n)) return false;
-    return true;
-  });
-  const hist=historicoCompleto(), vez=new Map(pool.map(p=>[p.id,vezDaPessoa(p.id,tag,n,hist)-(pairKey&&duplaTexto(p.id,tag,n,pairKey)?15:0)]));
-  pool.sort((a,b)=>vez.get(b.id)-vez.get(a.id)||a.name.localeCompare(b.name,'pt-BR'));
-
-  const w=state.weeks[n];
-  const currentId=pairKey ? w[tag][pairKey] : w[tag];
-  const groups={elder:[],servant:[],publisher:[],female:[]};
-  const restricted=[];
-  for(const p of pool){ if(avisoPessoa(p,tag,n,pairKey)) restricted.push(p); else groups[p.role].push(p); }
-
-  const dd=pickerEl.querySelector('.picker-dropdown');
-  let html=`<div class="picker-search"><input type="text" placeholder="Buscar..." oninput="filterPicker(this,'${pickerEl.id}')"><button type="button" class="picker-fechar" onclick="fecharListas()">Fechar</button></div>`;
-
-  const order=[['elder','Anciãos'],['servant','Servos ministeriais'],['publisher','Publicadores'],['female','Publicadoras']];
-  let any=false;
-  for(const [role,label] of order){
-    if(!groups[role].length) continue;
-    any=true;
-    html+=`<div class="picker-group-label">${label}</div>`;
-    for(const p of groups[role]){
-      const cnt=countDesignations(p.id);
-      const sel=p.id===currentId?' selected':'';
-      // Detecta conflito: mesma pessoa na mesma semana/seção
-      const conflict = detectConflict(p.id, tag, n, pairKey);
-      const conflictIcon = conflict ? ` <span title="${conflict}" style="color:var(--warn);cursor:help">⚠</span>` : '';
-      // Última vez que fez esta parte
-      const lastLabel = ultimaVezTexto(p.id, tag, n, hist);
-      const monthCount = (hist[p.id]||[]).filter(x=>x.weekIdx>=0).length;
-      const countLabel = monthCount>0 ? `${monthCount}×` : 'novo';
-      const countColor = monthCount===0 ? 'var(--ok)' : monthCount<=2 ? 'var(--muted)' : 'var(--warn)';
-      html+=`<div class="picker-item${sel}${conflict?' restricted':''}" data-name="${esc(semAcento(p.name))}"
-        onclick="selectPerson(${n},'${tag}','${p.id}',${pairKey?`'${pairKey}'`:'null'})">
-        <span>${esc(p.name)}${conflictIcon}</span>
-        <span class="meta">
-          <span class="hist" style="color:${countColor};font-weight:500" title="${monthCount} designação(ões) este mês">${countLabel}</span>
-          ${lastLabel?`<span class="hist">${lastLabel}</span>`:''}
-          ${pairKey&&duplaTexto(p.id,tag,n,pairKey)?`<span class="hist" style="color:var(--warn)">${duplaTexto(p.id,tag,n,pairKey)}</span>`:''}
-          <span class="tag ${ROLES[p.role].cls}">${ROLES[p.role].short}</span>
-        </span>
-      </div>`;
-    }
-  }
-  if(restricted.length){
-    html+=`<div class="picker-group-label" style="color:var(--warn)">Com aviso</div>`;
-    for(const p of restricted){
-      html+=`<div class="picker-item restricted" data-name="${esc(semAcento(p.name))}"
-        onclick="selectPerson(${n},'${tag}','${p.id}',${pairKey?`'${pairKey}'`:'null'})">
-        <span>${esc(p.name)}<br><small>${esc(avisoPessoa(p,tag,n,pairKey))}</small></span>
-        <span class="meta"><span class="tag ${ROLES[p.role].cls}">${ROLES[p.role].short}</span></span>
-      </div>`;
-    }
-  }
-  if(!any&&!restricted.length) html+=`<div class="picker-empty">Nenhuma pessoa elegível.</div>`;
-  if(currentId) html+=`<div class="picker-clear" onclick="selectPerson(${n},'${tag}',null,${pairKey?`'${pairKey}'`:'null'})">✕ Limpar</div>`;
-  dd.innerHTML=html;
-}
 
 // Detecta conflito: pessoa já designada na mesma semana e seção
 function detectConflict(personId, tag, weekIdx, pairKey){
@@ -2095,19 +1972,13 @@ function lastAssigned(personId, tag, currentWeek){
   return null;
 }
 
-function filterPicker(inp,pickerId){
-  const q=semAcento(inp.value);
-  document.getElementById(pickerId).querySelectorAll('.picker-item').forEach(item=>{
-    item.style.display=(!q||item.dataset.name.includes(q))?'':'none';
-  });
-}
 
 function selectPerson(n,tag,id,pairKey){
   const w=state.weeks[n];
   if(pairKey) w[tag][pairKey]=id;
   else w[tag]=id;
   save();
-  document.querySelectorAll('.picker.open').forEach(p=>p.classList.remove('open'));
+  fecharPainel();
   renderSchedule();
 }
 
@@ -2125,90 +1996,15 @@ function setF(n,tag,val){
   if(n===activeWeek) renderHero();
 }
 
-document.addEventListener('click',e=>{
-  if(!e.target.closest('.picker')){ document.querySelectorAll('.picker.open').forEach(p=>p.classList.remove('open')); if(_redesenharDepois) redesenhar(); }
-});
 
 /* ════════════════════════════════════════
    PEOPLE
 ════════════════════════════════════════ */
 let editingId=null;
-let tempRestrict=[];
 
-function openPersonModal(id=null){
-  editingId=id;
-  const p=id ? state.people.find(x=>x.id===id) : null;
-  document.getElementById('pm-title').textContent=id?'Editar pessoa':'Adicionar pessoa';
-  document.getElementById('pm-name').value=p?.name||'';
-  if(document.getElementById('pm-email')) document.getElementById('pm-email').value=p?.email||'';
-  document.getElementById('pm-role').value=p?.role||'publisher';
-  document.getElementById('pm-reading').checked=p?.reading??true;
-  document.getElementById('pm-talks').checked=p?.talks??false;
-  tempAusencias=copia(p?.ausencias||[]);
-  document.getElementById('pm-aus-de').value=document.getElementById('pm-aus-ate').value='';
-  tempRestrict=[...(p?.restrict||[])];
-  renderAusencias();
-  renderRestrictTags();
-  document.getElementById('person-modal-bg').classList.add('open');
-  setTimeout(()=>document.getElementById('pm-name').focus(),80);
-}
 function closePersonModal(){document.getElementById('person-modal-bg').classList.remove('open');editingId=null;}
 
-function renderRestrictTags(){
-  const c=document.getElementById('pm-restrict');
-  const role = document.getElementById('pm-role')?.value||'publisher';
-  const isFemale = role==='female';
 
-  // Publicadoras só podem fazer FSM
-  // Homens podem fazer tudo
-  const visible = isFemale
-    ? RESTRICT_PARTS.filter(r=>r.key==='fsm'||r.key==='mecanicas'===false) // só FSM
-    : RESTRICT_PARTS; // tudo
-
-  // Para publicadoras: mostra só FSM e uma nota explicativa
-  if(isFemale){
-    c.innerHTML = `
-      <div style="font-size:14px;color:var(--muted);margin-bottom:6px;font-style:italic">
-        Publicadoras participam do Faça Seu Melhor e podem dirigir o campo.
-      </div>
-      <div class="restrict-tag${tempRestrict.includes('fsm')?' on':''}" onclick="toggleRestrict('fsm')">Faça Seu Melhor (estudante/ajudante)</div>
-      <div class="restrict-tag${tempRestrict.includes('campo')?' on':''}" onclick="toggleRestrict('campo')">Dirigente de campo</div>
-    `;
-    return;
-  }
-
-  c.innerHTML = visible.map(r=>
-    `<div class="restrict-tag${tempRestrict.includes(r.key)?' on':''}" onclick="toggleRestrict('${r.key}')">${r.label}</div>`
-  ).join('');
-}
-function toggleRestrict(key){
-  const idx=tempRestrict.indexOf(key);
-  if(idx>=0) tempRestrict.splice(idx,1); else tempRestrict.push(key);
-  renderRestrictTags();
-}
-
-function savePersonModal(){
-  const name=document.getElementById('pm-name').value.trim();
-  if(!name){toast('Informe um nome',true);return;}
-  if(document.getElementById('pm-aus-de').value && !addAusencia()) return; // datas digitadas sem tocar em Adicionar
-  const data={
-    name,
-    email:(document.getElementById('pm-email')?.value||'').trim().toLowerCase(),
-    role:document.getElementById('pm-role').value,
-    reading:document.getElementById('pm-reading').checked,
-    talks:document.getElementById('pm-talks').checked,
-    unavail:[],
-    ausencias:[...tempAusencias],
-    restrict:[...tempRestrict],
-  };
-  if(editingId){
-    const p=state.people.find(x=>x.id===editingId);
-    Object.assign(p,data);
-  } else {
-    state.people.push({id:'p'+Date.now().toString(36),...data});
-  }
-  save();closePersonModal();renderPeople();renderSchedule();toast('Salvo');
-}
 
 function deletePerson(id){
   const p=state.people.find(x=>x.id===id);
@@ -2221,39 +2017,11 @@ function deletePerson(id){
     }
   }
   for(const sem of Object.values(state.mecanicas||{})) for(const r of Object.values(sem||{})) for(const f in (r||{})) if(r[f]===id) r[f]=null;
+  if(_tel[id]) salvarTel(id,'');
+  document.body.classList.remove('ficha-aberta');
   save();renderPeople();renderSchedule();toast('Removida');
 }
 
-function renderPeople(){
-  const s=(document.getElementById('ppl-search')?.value||'').toLowerCase();
-  const f=document.getElementById('ppl-filter')?.value||'';
-  let list=[...state.people];
-  if(f) list=list.filter(p=>p.role===f);
-  if(s) list=list.filter(p=>semAcento(p.name).includes(semAcento(s)));
-  list.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
-  const tb=document.getElementById('ppl-tbody');
-  if(!list.length){tb.innerHTML='<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted)">Nenhuma pessoa encontrada.</td></tr>';return;}
-  tb.innerHTML=list.map(p=>{
-    const unavailStr=(p.ausencias||[]).filter(a=>a.ate>=hojeISO()).map(a=>diaMes(a.de)+' a '+diaMes(a.ate)).join(', ')||'—';
-    const abilitiesStr=p.restrict?.length ? p.restrict.map(r=>RESTRICT_PARTS.find(x=>x.key===r)?.label||r).join(', ') : '⚠ Nenhuma habilitação';
-    return `<tr>
-      <td><strong>${esc(p.name)}</strong></td>
-      <td><span class="tag ${ROLES[p.role].cls}">${ROLES[p.role].label}</span></td>
-      <td>${p.reading?'✓':'—'}</td>
-      <td>${p.talks?'✓':'—'}</td>
-      <td style="font-size:14px;color:var(--muted)">
-        ${p.email?`<span style="color:var(--elder)">${esc(p.email)}</span><br>`:''}
-        ${unavailStr!=='—'?`<span style="color:var(--warn)">Ausente: ${unavailStr}</span><br>`:''}
-        ${abilitiesStr}
-      </td>
-      <td style="text-align:right;white-space:nowrap">
-        <button class="icon-btn" onclick="openPersonModal('${p.id}')" title="Editar">✎</button>
-        <button class="icon-btn" onclick="gerarConvite('${p.id}')" title="Gerar link de convite" style="color:var(--elder)">🔗</button>
-        <button class="icon-btn danger" onclick="deletePerson('${p.id}')" title="Remover">×</button>
-      </td>
-    </tr>`;
-  }).join('');
-}
 
 /* ════════════════════════════════════════
    IMPORTAÇÃO DA APOSTILA (jw.org/pt)
@@ -2892,14 +2660,14 @@ function importData(ev){
       if(!confirm(`Restaurar este backup?\n\nEle troca as pessoas e a programação de ${mes} no banco, para todos.`)) return;
       await trocarMesProg(mes);
       d.weeks=normalizarSemanas(d.weeks);
-      state={...state,...d,mesProg:mes}; _permiteExcluir=true;
+      state={...state,...d,mesProg:mes}; _permiteExcluir=true; migrarPessoas();
       save();renderSchedule();renderPeople();toast('Dados importados');
     } catch(err){toast('Erro: '+err.message,true);}
   };
   r.readAsText(f);ev.target.value='';
 }
 function resetAll(){
-  if(!confirm('Apagar TUDO?\nIsso não pode ser desfeito.')) return;
+  if(!confirm('Limpar a cópia deste aparelho? O que está no banco continua lá.')) return;
   localStorage.removeItem(STORAGE_KEY);
   location.reload();
 }
@@ -2923,49 +2691,7 @@ function toast(msg,err=false){
    EVENTOS ESPECIAIS
 ════════════════════════════════════════ */
 
-function renderEventsList(){
-  const el = document.getElementById('events-list');
-  if(!el) return;
-  const events = state.events||[];
-  if(!events.length){
-    el.innerHTML='<p style="font-size:15px;color:var(--ink2)">Nenhum evento cadastrado.</p>';
-    return;
-  }
-  el.innerHTML = events.map((ev,i)=>{
-    const typeLabel = ev.type==='visit'
-      ? '<span style="font-size:14px;background:#e6eef3;color:var(--elder);padding:2px 7px;border-radius:8px;font-weight:500">Visita SC</span>'
-      : '<span style="font-size:14px;background:#f0ece1;color:var(--publisher);padding:2px 7px;border-radius:8px;font-weight:500">Sem reunião</span>';
-    return `
-    <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--tint);border:1px solid var(--line);border-radius:2px;margin-bottom:6px">
-      <span style="font-size:15px;flex:1"><strong>${esc(ev.name)}</strong> — ${esc(ev.date)}</span>
-      ${typeLabel}
-      <button class="icon-btn danger" onclick="removeEvent(${i})">×</button>
-    </div>`;
-  }).join('');
-}
 
-function addEvent(){
-  const name = document.getElementById('ev-name').value.trim();
-  const date = document.getElementById('ev-date').value;
-  if(!name||!date){ toast('Informe nome e data do evento',true); return; }
-  if(!state.events) state.events=[];
-  // Normaliza para segunda-feira da semana
-  const d = new Date(date+'T12:00:00');
-  const day = d.getDay();
-  const diff = day===0 ? -6 : 1-day; // ajusta para segunda
-  d.setDate(d.getDate()+diff);
-  const monday = d.toISOString().slice(0,10);
-  const evType = document.getElementById('ev-type').value;
-  state.events = state.events.filter(e=>e.date!==monday); // uma situação por semana
-  state.events.push({name, date:monday, type:evType});
-  state.events.sort((a,b)=>a.date.localeCompare(b.date));
-  aplicarEventos();
-  save();
-  renderEventsList(); renderSchedule();
-  document.getElementById('ev-name').value='';
-  document.getElementById('ev-date').value='';
-  toast('Evento adicionado');
-}
 
 function removeEvent(idx){
   state.events.splice(idx,1);
@@ -3243,66 +2969,11 @@ function renderCampoPicker(key, field, currentId){
       onclick="toggleCampoPicker('${id}','${key}','${field}')">
       <span>${badge}${esc(label)}</span>
     </button>
-    <div class="picker-dropdown"></div>
-  </div>`;
-}
-
-function toggleCampoPicker(id, key, field){
-  const el = document.getElementById(id);
-  const wasOpen = el.classList.contains('open');
-  document.querySelectorAll('.picker.open').forEach(p=>p.classList.remove('open'));
-  if(wasOpen) return;
-  el.classList.add('open');
-  fillCampoPicker(el, key, field);
-}
-
-function fillCampoPicker(pickerEl, key, field){
-  // Busca o dia configurado para esta saída
-  const keyParts = key.split('-'); // formato: YYYY-MM-DD-Periodo
-  const dow = keyParts.length>=4 ? new Date(keyParts.slice(0,3).join('-')+'T12:00:00').getDay() : -1;
-  const periodo = keyParts.slice(3).join('-')||'';
-
-  // Encontra configuração do dia
-  const diaConfig = state.campoDias?.find(d=>d.dia===dow && d.periodo===periodo);
-  const dirigentesPermitidos = diaConfig?.dirigentes||[];
-
-  // Pool: habilitados para campo, filtrados por dia se configurado
-  const pool = state.people.filter(p=>{
-    if(!(p.restrict||[]).includes('campo')) return false;
-    if(dirigentesPermitidos.length>0 && !dirigentesPermitidos.includes(p.id)) return false;
-    return true;
-  }).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
-  const horaDia=getCampoDays(+mesKey().slice(5),+mesKey().slice(0,4)).find(d=>d.key===key)?.hora||'', avisoDe=p=>avisoCampo(p,key.slice(0,10),horaDia);
-  const currentId = state.campoDesignacoes[key]?.[field]||null;
-
-  let h = `<div class="picker-search"><input type="text" placeholder="Buscar..." oninput="filterPicker(this,'${pickerEl.id}')"><button type="button" class="picker-fechar" onclick="fecharListas()">Fechar</button></div>`;
-  const groups={elder:[],servant:[],publisher:[]};
-  for(const p of pool){ const g=p.role==='elder'?'elder':p.role==='servant'?'servant':'publisher'; groups[g].push(p); }
-  const order=[['elder','Anciãos'],['servant','Servos'],['publisher','Publicadores']];
-  for(const [role,label] of order){
-    if(!groups[role].length) continue;
-    h+=`<div class="picker-group-label">${label}</div>`;
-    for(const p of groups[role]){
-      const sel=p.id===currentId?' selected':'';
-      h+=`<div class="picker-item${sel}" data-name="${esc(semAcento(p.name))}"
-        onclick="selectCampo('${key}','${field}','${p.id}')">
-        <span>${esc(p.name)}${avisoDe(p)?`<br><small style="color:var(--err)">⚠ ${esc(avisoDe(p))}</small>`:''}</span>
-        <span class="tag ${ROLES[p.role].cls}">${ROLES[p.role].short}</span>
       </div>`;
-    }
-  }
-  if(currentId) h+=`<div class="picker-clear" onclick="selectCampo('${key}','${field}',null)">✕ Limpar</div>`;
-  pickerEl.querySelector('.picker-dropdown').innerHTML = h;
 }
 
-function selectCampo(key, field, id){
-  if(!state.campoDesignacoes) state.campoDesignacoes={};
-  if(!state.campoDesignacoes[key]) state.campoDesignacoes[key]={dirigente:null,local:''};
-  state.campoDesignacoes[key][field]=id;
-  save();
-  document.querySelectorAll('.picker.open').forEach(p=>p.classList.remove('open'));
-  renderCampo();
-}
+
+
 
 function setCampoLocal(key, val){
   if(!state.campoDesignacoes) state.campoDesignacoes={};
@@ -3321,7 +2992,7 @@ function sugerirCampo(){
 
   // Para sugestão, usa pool geral; filtro por dia é aplicado por saída
   const poolGeral=state.people.filter(p=>{
-    return (p.restrict||[]).includes('campo');
+    return !p.pausada&&(p.restrict||[]).includes('campo');
   });
   if(!poolGeral.length){toast('Nenhum dirigente de campo habilitado. Habilite em Pessoas → Dirigente de campo',true);return;}
 
@@ -3515,373 +3186,24 @@ function editDiaDirigentes(diaIdx){
    MECÂNICAS
 ════════════════════════════════════════ */
 
-const MECANICA_FUNCOES = [
-  {key:'audio',     label:'Áudio',      elig:'allMen'},
-  {key:'video',     label:'Vídeo',      elig:'allMen'},
-  {key:'microfone', label:'Microfone',  elig:'allMen'},
-  {key:'palco',     label:'Palco',      elig:'allMen'},
-  {key:'indicador', label:'Indicador',  elig:'allMen'},
-];
 
 const REUNIOES = [
   {key:'mds', label:'Meio de Semana'},
   {key:'fds', label:'Fim de Semana'},
 ];
 
-function limparMecanicasTudo(){
-  if(!confirm('Limpar TODAS as designações de mecânica e limpeza das 5 semanas? Esta ação não pode ser desfeita.')) return;
-  state.mecanicas = emptyMecanicas();
-  state.limpeza = Array(5).fill(null).map(()=>({grupo:null}));
-  save();
-  renderMecanicas();
-  if(typeof renderLimpeza==='function') renderLimpeza();
-  toast('Designações de mecânica e limpeza apagadas');
-}
 
-function emptyMecanicas(){
-  const m = {};
-  for(let n=0; n<5; n++){
-    m[n] = {};
-    for(const r of REUNIOES){
-      m[n][r.key] = {};
-      for(const f of MECANICA_FUNCOES){
-        m[n][r.key][f.key] = null;
-      }
-    }
-  }
-  return m;
-}
 
 // Retorna pessoas elegíveis para uma função específica de mecânica
-function eligibleMecanica(weekIdx=null, funcao=null){
-  // Mapa função → chave de habilitação
-  const mecMap = {audio:'mec-audio',video:'mec-audio',palco:'mec-palco',microfone:'mec-mic',indicador:'mec-ind'};
-  const requiredKey = funcao ? mecMap[funcao] : null;
-
-  return state.people.filter(p=>{
-    if(p.role==='female') return false;
-    const abilities = p.restrict||[];
-    // Opt-in estrito: deve ter a habilitação da função específica
-    // OU se não especificou função, deve ter pelo menos uma hab. de mecânica
-    if(requiredKey){
-      if(!abilities.includes(requiredKey)) return false;
-    } else {
-      const hasMec = abilities.some(a=>a.startsWith('mec-'));
-      if(!hasMec) return false;
-    }
-    return true;
-  });
-}
-
-function renderMecanicas(){
-  const container = document.getElementById('mecanicas-container');
-  if(!container) return;
-  if(!state.mecanicas) state.mecanicas = emptyMecanicas();
-
-  const weeks = state.weeks;
-  let html = '';
-
-  for(let n=0; n<5; n++){
-    const w = weeks[n];
-    const dataLabel = w.DATA || `Semana ${n+1}`;
-    if(w._eventoTipo==='cancel'){
-      html += `<div style="background:var(--surface);border:1px solid var(--line);padding:16px;margin-bottom:12px;opacity:.5">
-        <strong style="font-size:15px">${esc(dataLabel)}</strong>
-        <span style="color:var(--muted);font-size:14px;margin-left:10px">— ${esc(w._evento||'Evento')}</span>
-      </div>`;
-      continue;
-    }
-
-    html += `<div style="background:var(--surface);border:1px solid var(--line);padding:20px;margin-bottom:12px">
-      <div style="font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:15px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--line)">${esc(dataLabel)}</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">`;
-
-    if(state.mecUnico){
-      // Uma única coluna: usa mds como referência
-      html += `<div style="grid-column:1/-1">
-        <div style="font-size:14px;color:var(--accent);font-weight:600;margin-bottom:8px">Meio de Semana e Fim de Semana (mesmo grupo)</div>`;
-      for(const f of MECANICA_FUNCOES){
-        const val = state.mecanicas[n]?.mds?.[f.key]||null;
-        html += `<div style="display:grid;grid-template-columns:90px 1fr;gap:8px;margin-bottom:6px;align-items:center">
-          <span style="font-size:14px;color:var(--ink2)">${f.label}</span>
-          ${renderMecPicker(n, 'mds', f.key, val)}
-        </div>`;
-      }
-      html += `</div>`;
-    } else {
-      for(const r of REUNIOES){
-        html += `<div>
-          <div style="font-size:14px;color:var(--accent);font-weight:600;margin-bottom:8px">${r.label}</div>`;
-        for(const f of MECANICA_FUNCOES){
-          const val = state.mecanicas[n]?.[r.key]?.[f.key]||null;
-          html += `<div style="display:grid;grid-template-columns:90px 1fr;gap:8px;margin-bottom:6px;align-items:center">
-            <span style="font-size:14px;color:var(--ink2)">${f.label}</span>
-            ${renderMecPicker(n, r.key, f.key, val)}
-          </div>`;
-        }
-        html += `</div>`;
-      }
-    }
-    html += `</div></div>`;
-  }
-
-  container.innerHTML = html || '<p style="color:var(--muted)">Importe a apostila para ver as semanas.</p>';
-}
-
-function renderMecPicker(weekIdx, reuniao, funcao, currentId){
-  const id = `mec-${weekIdx}-${reuniao}-${funcao}`;
-  const person = currentId ? state.people.find(p=>p.id===currentId) : null;
-  const label = person ? person.name : 'Escolher nome';
-  const cls = person ? '' : 'empty';
-  const badge = person ? `<span class="tag ${ROLES[person.role].cls}" style="margin-right:4px">${ROLES[person.role].short}</span>` : '';
-  const aviso = person ? avisoMecanica(person, weekIdx, reuniao, funcao) : '';
-  return `<div class="picker" id="${id}">
-    <button type="button" class="picker-trigger ${cls}"
-      onclick="toggleMecPicker('${id}',${weekIdx},'${reuniao}','${funcao}')">
-      <span>${badge}${esc(label)}</span>
-    </button>
-    <div class="picker-dropdown"></div>
-    ${aviso?`<div class="aviso-regra">⚠ ${esc(aviso)}</div>`:''}
-  </div>`;
-}
-
-function toggleMecPicker(id, weekIdx, reuniao, funcao){
-  const el = document.getElementById(id);
-  const wasOpen = el.classList.contains('open');
-  document.querySelectorAll('.picker.open').forEach(p=>p.classList.remove('open'));
-  if(wasOpen) return;
-  el.classList.add('open');
-  fillMecPicker(el, weekIdx, reuniao, funcao);
-}
-
-function fillMecPicker(pickerEl, weekIdx, reuniao, funcao){
-  const pool = eligibleMecanica(weekIdx, funcao), avisoDe=p=>avisoMecanica(p,weekIdx,reuniao,funcao);
-  pool.sort((a,b)=>{
-    const x=avisoDe(a)?1:0, y=avisoDe(b)?1:0; if(x!==y) return x-y;
-    const ca = countMecMonth(a.id), cb = countMecMonth(b.id);
-    if(ca!==cb) return ca-cb;
-    return a.name.localeCompare(b.name,'pt-BR');
-  });
-
-  const currentId = state.mecanicas[weekIdx]?.[reuniao]?.[funcao]||null;
-  const groups = {elder:[],servant:[],publisher:[]};
-  for(const p of pool){
-    const g = p.role==='elder'?'elder':p.role==='servant'?'servant':'publisher';
-    groups[g].push(p);
-  }
-
-  let html = `<div class="picker-search"><input type="text" placeholder="Buscar..." oninput="filterPicker(this,'${pickerEl.id}')"><button type="button" class="picker-fechar" onclick="fecharListas()">Fechar</button></div>`;
-  const order = [['elder','Anciãos'],['servant','Servos'],['publisher','Publicadores']];
-  for(const [role,label] of order){
-    if(!groups[role].length) continue;
-    html += `<div class="picker-group-label">${label}</div>`;
-    for(const p of groups[role]){
-      const cnt = countMecMonth(p.id);
-      const sel = p.id===currentId?' selected':'';
-      html += `<div class="picker-item${sel}" data-name="${esc(semAcento(p.name))}"
-        onclick="selectMec(${weekIdx},'${reuniao}','${funcao}','${p.id}')">
-        <span>${esc(p.name)}${avisoDe(p)?`<br><small style="color:var(--err)">⚠ ${esc(avisoDe(p))}</small>`:''}</span>
-        <span class="meta">
-          <span class="hist" style="color:${cnt===0?'var(--ok)':cnt<=3?'var(--muted)':'var(--warn)'}">${cnt>0?cnt+'×':'novo'}</span>
-          <span class="tag ${ROLES[p.role].cls}">${ROLES[p.role].short}</span>
-        </span>
-      </div>`;
-    }
-  }
-  if(currentId) html += `<div class="picker-clear" onclick="selectMec(${weekIdx},'${reuniao}','${funcao}',null)">✕ Limpar</div>`;
-  if(!pool.length) html += '<div class="picker-empty">Ninguém habilitado para esta função. Marque em Pessoas.</div>';
-  pickerEl.querySelector('.picker-dropdown').innerHTML = html;
-}
-
-function selectMec(weekIdx, reuniao, funcao, id){
-  if(!state.mecanicas[weekIdx]) state.mecanicas[weekIdx]={};
-  if(!state.mecanicas[weekIdx][reuniao]) state.mecanicas[weekIdx][reuniao]={};
-  state.mecanicas[weekIdx][reuniao][funcao] = id;
-  // Se mecUnico: replica no outro período
-  if(state.mecUnico){
-    const outro = reuniao==='mds'?'fds':'mds';
-    if(!state.mecanicas[weekIdx][outro]) state.mecanicas[weekIdx][outro]={};
-    state.mecanicas[weekIdx][outro][funcao] = id;
-  }
-  save();
-  document.querySelectorAll('.picker.open').forEach(p=>p.classList.remove('open'));
-  renderMecanicas();
-}
-
-function countMecMonth(personId){
-  let n=0;
-  for(let w=0;w<5;w++){
-    for(const r of REUNIOES){
-      for(const f of MECANICA_FUNCOES){
-        if(state.mecanicas[w]?.[r.key]?.[f.key]===personId) n++;
-      }
-    }
-  }
-  return n;
-}
-
-function sugerirMecanicas(){
-  if(!state.mecanicas) state.mecanicas = emptyMecanicas();
-  let total = 0, semNinguem = 0;
-
-  for(let n=0; n<5; n++){
-    const w = state.weeks[n];
-    if(w._eventoTipo==='cancel') continue;
-    if(!w.DATA) continue;
-    for(const r of REUNIOES){
-      if(r.key==='mds' && semReuniao(w)) continue; // Celebração: só o fim de semana
-      // Quem já foi designado nesta reunião/semana
-      const usedThisSession = new Set();
-      for(const f of MECANICA_FUNCOES){
-        if(state.mecanicas[n]?.[r.key]?.[f.key]) continue; // já preenchido
-        // Escolhe quem fez menos no mês e não está nesta sessão
-        const weekPool = eligibleMecanica(n, f.key).filter(p=>!avisoMecanica(p,n,r.key,f.key));
-        const sorted = [...weekPool].sort((a,b)=>{
-          const ca=countMecMonth(a.id), cb=countMecMonth(b.id);
-          if(ca!==cb) return ca-cb;
-          return Math.random()-.5;
-        });
-        const chosen = sorted.find(p=>!usedThisSession.has(p.id));
-        if(!chosen) semNinguem++;
-        if(chosen){
-          if(!state.mecanicas[n]) state.mecanicas[n]={};
-          if(!state.mecanicas[n][r.key]) state.mecanicas[n][r.key]={};
-          state.mecanicas[n][r.key][f.key] = chosen.id;
-          usedThisSession.add(chosen.id);
-          total++;
-        }
-      }
-    }
-  }
-  save(); renderMecanicas();
-  toast(`${total} designação(ões) de mecânicas sugerida(s)${semNinguem?`. ${semNinguem} ficaram vazias: ninguém livre`:''}`);
-}
 
 
-function printMecanicas(){
-  const area = document.getElementById('mec-print-area');
-  if(!area) return;
 
-  // Descobre o período das semanas
-  const datas = state.weeks.map(w=>w.DATA||'').filter(Boolean);
-  const periodo = datas.length ? datas[0].split(' de ')[1]||'' : '';
-  const ano = mesKey().slice(0,4);
 
-  let html2 = `<div class="mec-print-page">
-    <div class="mec-print-title">Designação Mecânica — ${esc(periodo)} ${ano}</div>`;
 
-  for(let n=0; n<5; n++){
-    const w = state.weeks[n];
-    const dataLabel = w.DATA || `Semana ${n+1}`;
-    if(!w.DATA && !state.mecanicas[n]) continue;
 
-    html2 += `<div class="mec-week-block">
-      <div class="mec-week-header">${esc(dataLabel)}</div>`;
 
-    if(semReuniao(w)){
-      html2 += `<div class="mec-evento">— ${esc(w._evento||'Evento especial')} —</div>`;
-    } else {
-      // Funções da reunião (só uma linha — meio de semana e fim de semana juntos)
-      html2 += `<table class="mec-table">
-        <tr>
-          <th>Áudio e Vídeo</th>
-          <th>Microfone volante</th>
-          <th>Palco</th>
-          <th>Indicador</th>
-        </tr>`;
 
-      // Linha meio de semana
-      const mds = state.mecanicas[n]?.mds||{};
-      const fds = state.mecanicas[n]?.fds||{};
-      const pn2 = id => personName(id)||'—';
 
-      html2 += `<tr>
-        <td>${pn2(mds.audio||fds.audio)}</td>
-        <td>${pn2(mds.microfone||fds.microfone)}</td>
-        <td>${pn2(mds.palco||fds.palco)}</td>
-        <td>${pn2(mds.indicador||fds.indicador)}</td>
-      </tr>`;
-
-      // Se MDS e FDS são diferentes, mostra as duas linhas
-      const mdsStr = [mds.audio,mds.microfone,mds.palco,mds.indicador].join();
-      const fdsStr = [fds.audio,fds.microfone,fds.palco,fds.indicador].join();
-      if(mdsStr !== fdsStr && fdsStr.replace(/,/g,'')){
-        html2 += `<tr style="background:#f0f0f0">
-          <td style="font-size:8pt;color:#888" colspan="4">Fim de semana:</td>
-        </tr>
-        <tr>
-          <td>${pn2(fds.audio)}</td>
-          <td>${pn2(fds.microfone)}</td>
-          <td>${pn2(fds.palco)}</td>
-          <td>${pn2(fds.indicador)}</td>
-        </tr>`;
-      }
-
-      html2 += `</table>`;
-
-      // Limpeza
-      const grupoIdx = state.limpeza?.[n]?.grupo;
-      const grupo = grupoIdx!=null ? state.grupos[grupoIdx] : null;
-      if(grupo){
-        const membros = grupo.membros?.length ? grupo.membros.join(', ') : '—';
-        html2 += `<table class="mec-table" style="margin-top:2pt">
-          <tr>
-            <td class="mec-limpeza-label" style="width:80pt">Limpeza</td>
-            <td class="mec-limpeza-val">(${esc(grupo.nome)}) ${esc(membros)}</td>
-          </tr>
-        </table>`;
-      }
-    }
-
-    html2 += `</div>`;
-  }
-
-  html2 += `</div>`;
-  const cong2 = esc(state.congregacao||'Congregação');
-  const MESES3=['','Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-  const now2 = new Date();
-  let tituloMes = MESES3[+mesKey().slice(5)] + ' ' + mesKey().slice(0,4);
-  const primeiraData = state.weeks.map(w=>w.DATA||'').find(Boolean)||'';
-  // DATA formato: "1 a 7 de junho" ou "29 de junho a 5 de julho"
-  const matchMes = primeiraData.match(/de\s+([a-záàãâéêíóôõúç]+)/i);
-  if(matchMes){
-    const nomeMes = matchMes[1].charAt(0).toUpperCase()+matchMes[1].slice(1).toLowerCase();
-    const idx = MESES3.findIndex(m=>m.toLowerCase()===nomeMes.toLowerCase());
-    if(idx>0) tituloMes = MESES3[idx] + ' ' + mesKey().slice(0,4);
-  }
-  const w2 = window.open('','_blank','width=850,height=700');
-  w2.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8">
-  <title>Mecânicas</title>
-  <style>
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:Arial,sans-serif;font-size:10pt;color:#111}
-    .page{padding:10mm 12mm}
-    .header{text-align:center;margin-bottom:12pt;border-bottom:2px solid #111;padding-bottom:6pt}
-    .header h1{font-size:14pt;font-weight:bold;text-transform:uppercase;letter-spacing:.05em}
-    .header h2{font-size:10pt;font-weight:normal;color:#444;margin-top:3pt}
-    .week{margin-bottom:10pt;break-inside:avoid}
-    .week-title{background:#111;color:#fff;padding:4pt 8pt;font-size:11pt;font-weight:bold}
-    table{width:100%;border-collapse:collapse;margin-top:2pt}
-    th{background:#444;color:#fff;padding:4pt 7pt;font-size:9pt;text-align:left;border:1px solid #666}
-    td{padding:4pt 7pt;border:1px solid #ccc;font-size:10pt}
-    tr:nth-child(even) td{background:#f5f5f5}
-    .limpeza-row td{background:#e8e8e8;font-style:italic;font-size:9pt}
-    .evento-row td{text-align:center;color:#666;font-style:italic;padding:8pt}
-    .footer{margin-top:10pt;font-size:8pt;color:#888;text-align:center;border-top:1px solid #ccc;padding-top:5pt}
-    @media print{@page{margin:8mm}}
-  </style>
-  </head><body><div class="page">
-  <div class="header">
-    <h1>Designação Mecânica — ${tituloMes}</h1>
-    <h2>${cong2}</h2>
-  </div>
-  ${html2}
-  <div class="footer">Cronos · Programador de Reunião · ${cong2}</div>
-  </div></body></html>`);
-  w2.document.close();
-  w2.focus();
-  setTimeout(()=>{ w2.print(); w2.close(); }, 600);
-}
 
 /* ════════════════════════════════════════
    LIMPEZA
@@ -4057,8 +3379,7 @@ function parsePeopleTxt(text){
       id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2,5),
       name,
       role,
-      reading: role !== 'female', // homens têm leitura por padrão
-      talks: role === 'elder',    // só anciãos têm discursos por padrão
+      _hab: 2,
       unavail: [],
       restrict: [],
     });
@@ -4077,7 +3398,7 @@ function importPeopleTxt(ev){
 
     if(!people.length && errors.length){
       toast('Nenhuma pessoa importada. Verifique o formato.', true);
-      if(errors.length) alert('Erros encontrados:\n\n' + errors.join('\n'));
+      if(errors.length) alert('Uma pessoa por linha, no formato: Nome, função\nFunções: ancião, servo, publicador ou publicadora.\n\n' + errors.join('\n'));
       return;
     }
 
@@ -4103,136 +3424,15 @@ function importPeopleTxt(ev){
 
     let msg2 = `✓ ${added} pessoa(s) importada(s)`;
     if(skipped) msg2 += ` · ${skipped} duplicata(s) ignorada(s)`;
-    toast(msg2);
+    toast(msg2+'. Marque o que cada um pode fazer.');
   };
   reader.readAsText(file, 'UTF-8');
 }
 
-function showTxtFormat(){
-  alert(
-`Formato do arquivo .txt:
-
-Uma pessoa por linha, no formato:
-  Nome, Função
-
-Funções aceitas:
-  ancião        (ou: anciao, elder, presbítero)
-  servo         (ou: servo ministerial, sm, diácono)
-  publicador    (ou: pub, irmão)
-  publicadora   (ou: irma, irmã, mulher)
-
-Separador: vírgula (,) ou ponto-e-vírgula (;)
-Linhas começando com # são ignoradas (comentários)
-
-Exemplo:
-  # Anciãos
-  Osvaldo Marques, ancião
-  Frank, ancião
-  Marcos, ancião
-
-  # Servos
-  Luccas Marques, servo
-
-  # Publicadores
-  Paulo Vitor, publicador
-  Daniel, publicador
-
-  # Publicadoras
-  Andressa Marques, publicadora
-  Mariele Marques, publicadora`
-  );
-}
 
 /* ════════════════════════════════════════
    RELATÓRIO DE ESCALA
 ════════════════════════════════════════ */
-function renderEscala(){
-  const container = document.getElementById('escala-container');
-  if(!container) return;
-  const filter = document.getElementById('escala-filter')?.value||'';
-
-  // Monta dados: para cada pessoa, lista suas designações por semana e parte
-  let people = [...state.people];
-  if(filter) people = people.filter(p=>p.role===filter);
-  people.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
-
-  // Partes que aparecem no relatório (person e pair)
-  const reportParts = PARTS.filter(p=>p.type==='person'||p.type==='pair');
-
-  // Para cada semana, constrói mapa personId→[tags]
-  const weekMaps = state.weeks.map(w=>{
-    const m = {};
-    for(const part of partesDaSemana(w)){
-      if(part.type==='person' && w[part.tag]){
-        if(!m[w[part.tag]]) m[w[part.tag]]=[];
-        m[w[part.tag]].push(part.label);
-      }
-      if(part.type==='pair'){
-        const v = w[part.tag];
-        if(v?.a){ if(!m[v.a]) m[v.a]=[]; m[v.a].push(part.label+' (est.)'); }
-        if(v?.b && formaParte(w,part.tag)==='dupla'){ if(!m[v.b]) m[v.b]=[]; m[v.b].push(part.label+' (aj.)'); }
-      }
-    }
-    return m;
-  });
-
-  // Semanas com data
-  const weekLabels = state.weeks.map((w,i)=>w.DATA||`Semana ${i+1}`);
-
-  if(!people.length){
-    container.innerHTML='<p style="color:var(--muted);font-size:15px">Nenhuma pessoa encontrada.</p>';
-    return;
-  }
-
-  // Calcula total de designações por pessoa
-  const totals = {};
-  for(const p of people){
-    totals[p.id] = weekMaps.reduce((acc,m)=>acc+(m[p.id]?.length||0),0);
-  }
-
-  // Tabela
-  let html = `
-  <div style="overflow-x:auto">
-  <table class="t" style="min-width:700px">
-    <thead><tr>
-      <th style="min-width:160px">Pessoa</th>
-      <th style="min-width:60px;text-align:center">Total</th>
-      ${weekLabels.map((l,i)=>`<th style="min-width:120px;font-size:14px">${esc(l)}</th>`).join('')}
-    </tr></thead>
-    <tbody>`;
-
-  for(const p of people){
-    const total = totals[p.id];
-    const totalColor = total===0?'var(--ok)':total<=3?'var(--ink2)':total<=6?'var(--warn)':'var(--err)';
-    html += `<tr>
-      <td>
-        <strong>${esc(p.name)}</strong>
-        <span class="tag ${ROLES[p.role].cls}" style="margin-left:6px">${ROLES[p.role].short}</span>
-      </td>
-      <td style="text-align:center;font-weight:600;color:${totalColor}">${total||'—'}</td>
-      ${weekMaps.map((m,wi)=>{
-        const parts = m[p.id]||[];
-        const w = state.weeks[wi];
-        if(semReuniao(w)) return `<td style="background:var(--line);font-size:14px;color:var(--muted);text-align:center">—</td>`;
-        if(!parts.length) return `<td style="color:var(--line);text-align:center">·</td>`;
-        const bgColor = parts.length===1?'#ebf0e7':'#fff3e6';
-        const txtColor = parts.length===1?'var(--servant)':'var(--warn)';
-        return `<td style="background:${bgColor};font-size:14px;color:${txtColor};padding:4px 8px">
-          ${parts.map(pt=>esc(pt)).join('<br>')}
-        </td>`;
-      }).join('')}
-    </tr>`;
-  }
-
-  html += `</tbody></table></div>
-  <p style="font-size:14px;color:var(--muted);margin-top:12px">
-    Verde = 1 parte · Laranja = 2+ partes na semana · Total em vermelho = 7+ designações no mês
-  </p>
-
-`;
-
-  container.innerHTML = html;
-}
 
 /* ════════════════════════════════════════
    SUGESTÃO AUTOMÁTICA DE DESIGNAÇÕES
@@ -4341,11 +3541,12 @@ function countMonth(personId, monthHist){
 }
 
 // Escolhe a melhor pessoa para uma parte
+let _semDescanso=0;
 function choosePerson(tag, weekIdx, currentAssignments, monthHist, excludeIds=[], pairKey=null){
   const part = PARTS.find(p=>p.tag===tag);
   if(!part) return null;
 
-  const pool = eligible(part, weekIdx).filter(p=>{
+  let pool = eligible(part, weekIdx).filter(p=>{
     if(excludeIds.includes(p.id)) return false;
     if(!habilitado(p,part,weekIdx)) return false;
     // As instruções da reunião valem sempre na sugestão automática
@@ -4356,6 +3557,10 @@ function choosePerson(tag, weekIdx, currentAssignments, monthHist, excludeIds=[]
   });
 
   if(!pool.length) return null;
+  if(state.descanso>0 && !tag.startsWith('ORACAO')){
+    const livre=pool.filter(p=>!(monthHist[p.id]||[]).some(h=>!h.tag.startsWith('ORACAO')&&h.weekIdx!==weekIdx&&Math.abs(h.weekIdx-weekIdx)<=state.descanso));
+    if(livre.length) pool=livre; else _semDescanso++;
+  }
 
   // Quem está há mais tempo sem esta parte vem primeiro; quem está nas mecânicas da noite, por último
   const nota=new Map(pool.map(p=>[p.id,vezDaPessoa(p.id,tag,weekIdx,monthHist)-(!tag.startsWith('ORACAO')&&funcaoMecanica(p.id,weekIdx)?20:0)
@@ -4400,7 +3605,7 @@ function sugerirDesignacoes(){
   // O que já está preenchido também conta, para não repetir a pessoa na mesma seção
   state.weeks.forEach((w,n)=>{ currentAssignments[n]=[]; for(const p of partesDaSemana(w)) for(const id of idsDaParte(w,p)) currentAssignments[n].push({personId:id,tag:p.tag}); });
 
-  let totalSugeridos = 0;
+  let totalSugeridos = 0; _semDescanso=0;
 
   for(let n=0; n<5; n++){
     const w = state.weeks[n];
@@ -4453,7 +3658,7 @@ function sugerirDesignacoes(){
   save();
   renderSchedule();
   if(totalSugeridos>0){
-    toast(`${totalSugeridos} designação(ões) sugerida(s) — revise e ajuste conforme necessário`);
+    toast(`${totalSugeridos===1?'1 nome sugerido':totalSugeridos+' nomes sugeridos'}. ${_semDescanso?`Em ${_semDescanso}, ninguém tinha o descanso mínimo.`:'Confira antes de avisar.'}`);
   } else {
     toast('Todos os campos já estão preenchidos', false);
   }
@@ -4508,7 +3713,7 @@ function renderBusca(){
       }
       // Mecânicas
       for(const r of [{key:'mds',label:'MdS'},{key:'fds',label:'FdS'}]){
-        for(const f of MECANICA_FUNCOES){
+        for(const f of vagasMec()){
           if(state.mecanicas[n]?.[r.key]?.[f.key]===person.id)
             designacoes.push({semana:weekLabel,parte:`${f.label} (${r.label})`,section:'Mecânicas'});
         }
@@ -4827,20 +4032,24 @@ async function mudarMes(n){
 }
 
 /* ── Meses anteriores: servem ao rodízio, não aparecem na tela ── */
-let _passado={partes:[],campo:{}}, _proximo=null, _docsPassados=[];
+let _passado={partes:[],campo:{},mec:[]}, _proximo=null, _docsPassados=[];
 function montarPassado(docs){
   const seg0=primeiraSegunda(), partes=new Map(), campo={};
   const semanas=(lista,ref)=>{ for(const w0 of (lista||[])){
     if(!w0?.DATA) continue;
     const seg=dataDaSemana(w0.DATA,ref); if(!seg||seg>=seg0) continue;
     const w=normalizarSemanas([w0])[0];
-    for(const p of partesDaSemana(w)) for(const id of idsDaParte(w,p)) partes.set(seg+p.tag+id,{id,tag:p.tag,section:p.section,seg,par:idsDaParte(w,p).find(x=>x!==id)||null});
+    for(const p of partesDaSemana(w)) for(const id of idsDaParte(w,p)) partes.set(seg+p.tag+id,{id,tag:p.tag,section:p.section,seg,par:idsDaParte(w,p).find(x=>x!==id)||null,rot:rotuloParte(w,p)});
   }};
   const saidas=o=>{ for(const k in (o||{})) if(!campo[k]?.dirigente) campo[k]=o[k]; };
   for(const d of docs){ semanas(d.prog.weeks,d.mes); for(const a of d.prog.historico) semanas(a.weeks,d.mes); saidas(d.campo.designacoes); for(const a of d.campo.historico) saidas(a.designacoes); }
   for(const a of (state.historico||[])) semanas(a.weeks,mesKey());
   for(const a of (state.campoHistorico||[])) saidas(a.designacoes);
-  _passado={partes:[...partes.values()],campo};
+  const mec=[]; for(const d of docs) (d.prog.weeks||[]).forEach((w,n)=>{
+    const seg=w?.DATA&&dataDaSemana(w.DATA,d.mes); if(!seg||seg>=seg0) return;
+    const vistos=new Set(); for(const r of ['mds','fds']) for(const v of vagasMec()){ const id=d.mec?.mecanicas?.[n]?.[r]?.[v.key]; if(id&&!vistos.has(id+v.func)){ vistos.add(id+v.func); mec.push({id,seg,rot:v.nome}); } }
+  });
+  _passado={partes:[...partes.values()],campo,mec};
   // Saídas deste mês que ficaram guardadas dentro de outro mês voltam para o lugar
   if(!state.campoDesignacoes) state.campoDesignacoes={};
   for(const k in campo) if(k.startsWith(mesKey()+'-') && !state.campoDesignacoes[k]) state.campoDesignacoes[k]=copia(campo[k]);
@@ -4849,7 +4058,7 @@ async function carregarPassado(mes){
   const docs=[];
   for(let i=1;i<=3;i++){
     const m=mesMais(mes,-i);
-    try{ const [p,c]=await Promise.all(['prog','campo'].map(k=>window._fb.getDoc(refParte(k,m)))); docs.push({mes:m,prog:PARTES.prog.doBanco(p.exists()?copia(p.data()):{}),campo:PARTES.campo.doBanco(c.exists()?copia(c.data()):{})}); }
+    try{ const [p,c,me]=await Promise.all(['prog','campo','mec'].map(k=>window._fb.getDoc(refParte(k,m)))); docs.push({mes:m,prog:PARTES.prog.doBanco(p.exists()?copia(p.data()):{}),campo:PARTES.campo.doBanco(c.exists()?copia(c.data()):{}),mec:PARTES.mec.doBanco(me.exists()?copia(me.data()):{})}); }
     catch(e){ console.warn('[Cronos] mês anterior',m,e.code||e); }
   }
   if(mesKey()===mes){ _docsPassados=docs; montarPassado(docs); }
@@ -4888,41 +4097,33 @@ function duplaTexto(id,tag,n,pairKey){ const i=ultimaDupla(id,colegaAtual(n,tag,
 
 /* ── Ausências por data ── */
 // Dias da reunião da semana n: a data certa quando o dia está nas Configurações; senão, segunda a sexta
+// Na visita do superintendente a reunião pode mudar de dia
+const diaDaSemana=w=>w?._eventoTipo==='visit'?diaVisita():state.diaReuniao;
 function diasDaReuniao(n,r='mds'){
   const s=segundaDaSemana(n); if(!s) return null;
   if(r==='fds') return [maisDias(s,5),maisDias(s,6)];
-  const d=state.diaReuniao;
+  const d=diaDaSemana(state.weeks[n]);
   if(d===undefined||d===''||d===null) return [s,maisDias(s,4)];
   const x=maisDias(s,(+d+6)%7); return [x,x];
 }
 function ausenteEm(p,ini,fim){ const a=(p.ausencias||[]).find(a=>a.de<=fim&&a.ate>=ini); return a?`Ausente de ${diaMes(a.de)} a ${diaMes(a.ate)}`:''; }
-function ausente(p,n,r){ const d=diasDaReuniao(n,r); return d?ausenteEm(p,d[0],d[1]):''; }
+function ausente(p,n,r){ if(p.pausada) return 'Em pausa'; const so=p.reunioes; if(so&&so!==(r||'mds')) return so==='fds'?'Só participa no fim de semana':'Só participa no meio de semana'; const d=diasDaReuniao(n,r); return d?ausenteEm(p,d[0],d[1]):''; }
 
-let tempAusencias=[];
-function renderAusencias(){
-  const e=document.getElementById('pm-ausencias'); if(!e) return;
-  e.innerHTML=tempAusencias.map((a,i)=>`<div class="ausencia"><span>${diaMes(a.de)}/${a.de.slice(0,4)} a ${diaMes(a.ate)}/${a.ate.slice(0,4)}</span><button type="button" class="icon-btn danger" aria-label="Tirar ausência" onclick="tempAusencias.splice(${i},1);renderAusencias()">×</button></div>`).join('')||'<div style="font-size:15px;color:var(--muted)">Nenhuma ausência marcada.</div>';
-}
-function addAusencia(){
-  const de=document.getElementById('pm-aus-de').value, ate=document.getElementById('pm-aus-ate').value||de;
-  if(!de){ toast('Informe o primeiro dia da ausência',true); return false; }
-  if(ate<de){ toast('O último dia vem antes do primeiro',true); return false; }
-  tempAusencias.push({de,ate}); tempAusencias.sort((a,b)=>a.de.localeCompare(b.de));
-  document.getElementById('pm-aus-de').value=document.getElementById('pm-aus-ate').value='';
-  renderAusencias(); return true;
-}
 
 // Cadastro antigo: "S1 a S5" vira datas do mês aberto; a habilitação do estudo é separada em dirigir e ler
 function migrarPessoas(){
   const seg0=primeiraSegunda();
   for(const p of state.people){
     if(p.unavail?.length){ p.ausencias=[...(p.ausencias||[]),...[...p.unavail].sort().map(i=>({de:maisDias(seg0,i*7),ate:maisDias(seg0,i*7+6)}))]; p.unavail=[]; }
+    if((p.restrict||[]).includes('mecanicas')){ const r=p.restrict.filter(x=>x!=='mecanicas'); p.restrict=r.some(x=>x.startsWith('mec-'))?r:[...r,'mec-audio','mec-palco','mec-mic','mec-ind']; }
+    // "Faz leitura" e "Dá discursos" saíram: quem não aparecia nas listas por causa deles continua sem aparecer
+    if(p._hab!==2){ p.restrict=(p.restrict||[]).filter(r=>!(r==='leitura'&&!p.reading)&&!((r==='tesouros'||r==='joias')&&!p.talks)); p._hab=2; }
     if((p.restrict||[]).includes('ebc')) p.restrict=[...p.restrict.filter(r=>r!=='ebc'),...(p.role==='elder'||p.role==='servant'?['ebc-dir']:[]),'ebc-lei'];
   }
 }
 
 /* ── Conflitos ── */
-function funcaoMecanica(id,n,r='mds',fora=null){ const m=state.mecanicas?.[n]?.[r]||{}; const f=MECANICA_FUNCOES.find(f=>f.key!==fora&&m[f.key]===id); return f?f.label:''; }
+function funcaoMecanica(id,n,r='mds',fora=null){ const m=state.mecanicas?.[n]?.[r]||{}; const f=vagasMec().find(f=>f.key!==fora&&m[f.key]===id); return f?f.label:''; }
 function avisoPessoa(p,tag,n,pairKey){
   const r=regraAviso(p,tag,n,pairKey)||ausente(p,n); if(r) return r;
   const m=!tag.startsWith('ORACAO')&&funcaoMecanica(p.id,n); return m?`Também está em ${m} nesta reunião`:'';
@@ -4934,7 +4135,7 @@ function avisoMecanica(p,n,r,f){
   const x=r==='mds'?partesPesadas(p.id,n):[]; return x.length?`Já tem parte: ${x.join(', ')}`:'';
 }
 function avisoCampo(p,data,hora){
-  const a=ausenteEm(p,data,data); if(a) return a;
+  const a=p.pausada?'Em pausa':ausenteEm(p,data,data); if(a) return a;
   const n=[0,1,2,3,4].find(i=>{ const d=diasDaReuniao(i); return d&&d[0]===d[1]&&d[0]===data; });
   if(n===undefined||semReuniao(state.weeks[n])) return '';
   const h=parseTime(hora), i=parseTime(state.startTime||'19:00');
@@ -4989,7 +4190,7 @@ function situacaoAviso(w,id,campo='_avisado'){ const a=w[campo]?.[id]; return !a
 // Da segunda-feira até o dia da reunião, o bloco vira lembrete
 function horaDeLembrar(w,seg){
   if(!w?.DATA||!seg||semReuniao(w)) return false;
-  const d=state.diaReuniao, fim=d===undefined||d===''||d===null?maisDias(seg,4):maisDias(seg,(+d+6)%7);
+  const d=diaDaSemana(w), fim=d===undefined||d===''||d===null?maisDias(seg,4):maisDias(seg,(+d+6)%7);
   return seg<=hojeISO() && hojeISO()<=fim;
 }
 const pessoasDaSemana=w=>[...new Set(partesDaSemana(w).flatMap(p=>idsDaParte(w,p)))].filter(id=>personName(id));
@@ -5000,7 +4201,7 @@ function marcarAviso(n,id,sim,lembrete=false){
   _avisosAbertos=true; save(); renderSchedule();
 }
 function avisarPessoa(n,id,lembrete=false){
-  window.open('https://wa.me/?text='+encodeURIComponent(textoAviso(n,id,lembrete)),'_blank');
+  abrirZap(id,textoAviso(n,id,lembrete));
   marcarAviso(n,id,true,lembrete);
 }
 // Cartão no topo na semana da reunião, mesmo com outro mês aberto
@@ -5092,6 +4293,8 @@ function situacaoSemana(i){
 }
 function renderHero(){
   const e=document.getElementById('hero'); if(!e) return;
+  const v=heroDaTela(document.body.dataset.view);
+  if(v){ e.innerHTML=`<div class="hero-linha"><div><h2>${esc(v[0])}</h2><p>${esc(v[1])}</p></div><div class="hero-acoes">${v[2]}</div></div>`; return; }
   const w=state.weeks[activeWeek], vazia=!w.DATA&&!w.PRESIDENTE, n=vazia?0:faltasDaSemana(activeWeek).length;
   const t=vazia?'Semana vazia':semReuniao(w)?'Sem reunião':n?(n===1?'Falta 1 parte':`Faltam ${n} partes`):'Semana pronta';
   const sub=vazia?'Importe a apostila para começar':(w.DATA?`Semana de ${w.DATA}`:`Semana ${activeWeek+1}`)+(w._evento?`. ${w._evento}`:'');
@@ -5114,7 +4317,7 @@ function abrirFalta(n,tag){
     if(el.classList.contains('picker')) el.querySelector('button').click(); else el.focus();
   },0);
 }
-function fecharListas(){ document.querySelectorAll('.picker.open').forEach(p=>p.classList.remove('open')); if(_redesenharDepois) redesenhar(); }
+function fecharListas(){ fecharPainel(); if(_redesenharDepois) redesenhar(); }
 function fecharMenu(){ document.getElementById('menu-mais')?.removeAttribute('open'); }
 document.addEventListener('click',e=>{ const m=document.getElementById('menu-mais'); if(m?.open && (!m.contains(e.target)||e.target.closest('.menu-lista button'))) m.removeAttribute('open'); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ fecharListas(); fecharMenu(); } });
@@ -5154,11 +4357,11 @@ async function loadUserCongregacao(user){
     for(const id of [pedido, meu.congId?null:localStorage.getItem('cronos-congId')]){
       if(!id || id===meu.congId) continue;
       let cd=null; try{ cd=await getDoc(doc(fbDb,`congregacoes/${id}/config/config`)); }catch(e){ if(!semPermissao(e)) throw e; } // sem permissão = não está na lista
-      if(cd?.exists() && (cd.data().admins||[]).some(a=>String(a).toLowerCase()===email)){
+      if(cd?.exists() && ((cd.data().admins||[]).some(a=>String(a).toLowerCase()===email) || areasDe(cd.data(),email).length)){
         await setDoc(userRef,{congId:id,isAdmin:true,email:user.email},{merge:true});
         meu.congId=id; meu.isAdmin=true; break;
       }
-      if(id===pedido) toast('Este e-mail ainda não está na lista de administradores dessa congregação.',true);
+      if(id===pedido) toast('Este e-mail ainda não está na lista de acesso dessa congregação.',true);
     }
     sessionStorage.removeItem('pendingCong');
     if(meu.congId){
@@ -5229,17 +4432,17 @@ let _permiteExcluir=false, _tGrava=null, _filaGrava=Promise.resolve(true), _ouvi
 
 const PARTES={
   config:{ caminho:()=>'config/config',
-    doBanco:d=>({nome:d.nome||'',startTime:d.startTime||'19:00',diaReuniao:d.diaReuniao??'',events:d.events||[],campoLocais:d.campoLocais||[],campoDias:d.campoDias||[],campoDatasPontuais:d.campoDatasPontuais||[]}),
-    ler:()=>({nome:state.congregacao||'',startTime:state.startTime||'19:00',diaReuniao:state.diaReuniao??'',events:state.events||[],campoLocais:state.campoLocais||[],campoDias:state.campoDias||[],campoDatasPontuais:state.campoDatasPontuais||[]}),
-    por:p=>{ state.congregacao=p.nome; state.startTime=p.startTime; state.diaReuniao=p.diaReuniao; state.events=p.events; state.campoLocais=p.campoLocais; state.campoDias=p.campoDias; state.campoDatasPontuais=p.campoDatasPontuais; } },
+    doBanco:d=>({nome:d.nome||'',startTime:d.startTime||'19:00',diaReuniao:d.diaReuniao??'',mecUnico:d.mecUnico??null,mecFuncoes:d.mecFuncoes||null,diaVisita:d.diaVisita||'2',descanso:d.descanso||0,events:d.events||[],campoLocais:d.campoLocais||[],campoDias:d.campoDias||[],campoDatasPontuais:d.campoDatasPontuais||[]}),
+    ler:()=>({nome:state.congregacao||'',startTime:state.startTime||'19:00',diaReuniao:state.diaReuniao??'',mecUnico:state.mecUnico??null,mecFuncoes:state.mecFuncoes||null,diaVisita:diaVisita(),descanso:state.descanso||0,events:state.events||[],campoLocais:state.campoLocais||[],campoDias:state.campoDias||[],campoDatasPontuais:state.campoDatasPontuais||[]}),
+    por:p=>{ state.congregacao=p.nome; state.startTime=p.startTime; state.diaReuniao=p.diaReuniao; state.mecUnico=p.mecUnico??(state.mecUnico||null); state.mecFuncoes=p.mecFuncoes; state.diaVisita=p.diaVisita; state.descanso=p.descanso; state.events=p.events; state.campoLocais=p.campoLocais; state.campoDias=p.campoDias; state.campoDatasPontuais=p.campoDatasPontuais; } },
   prog:{ caminho:m=>'programacao/'+m,
     doBanco:d=>({weeks:normalizarSemanas(d.weeks),historico:d.historico||[]}),
     ler:()=>({weeks:state.weeks,historico:state.historico||[]}),
     por:p=>{ state.weeks=p.weeks; state.historico=p.historico; } },
   mec:{ caminho:m=>'mecanicas/'+m,
-    doBanco:d=>({mecanicas:d.mecanicas||emptyMecanicas(),grupos:d.grupos||[],limpeza:d.limpeza||Array.from({length:5},()=>({grupo:null}))}),
-    ler:()=>({mecanicas:state.mecanicas||emptyMecanicas(),grupos:state.grupos||[],limpeza:state.limpeza||[]}),
-    por:p=>{ state.mecanicas=p.mecanicas; state.grupos=p.grupos; state.limpeza=p.limpeza; } },
+    doBanco:d=>({mecanicas:d.mecanicas||emptyMecanicas(),grupos:d.grupos||[],limpeza:d.limpeza||Array.from({length:5},()=>({grupo:null})),avisos:d.avisos||{}}),
+    ler:()=>({mecanicas:state.mecanicas||emptyMecanicas(),grupos:state.grupos||[],limpeza:state.limpeza||[],avisos:state.mecAvisos||{}}),
+    por:p=>{ state.mecanicas=p.mecanicas; state.grupos=p.grupos; state.limpeza=p.limpeza; state.mecAvisos=p.avisos; } },
   campo:{ caminho:m=>'campo/'+m,
     doBanco:d=>({designacoes:d.designacoes||{},historico:d.historico||[]}),
     ler:()=>({designacoes:state.campoDesignacoes||{},historico:state.campoHistorico||[]}),
@@ -5268,7 +4471,9 @@ async function loadStateFromFirestore(){
     const cd=await getDoc(refParte('config'));
     if(!cd.exists()) throw new Error('congregação sem configuração');
     const c=cd.data(), config=PARTES.config.doBanco(copia(c));
-    if(isAdminUser && (c.admins||[]).length && !c.admins.some(a=>String(a).toLowerCase()===(currentUser?.email||'').toLowerCase())) isAdminUser=false; // saiu da lista de administradores
+    const ehAdmin=!(c.admins||[]).length || c.admins.some(a=>String(a).toLowerCase()===(currentUser?.email||'').toLowerCase()), areas=areasDe(c,currentUser?.email);
+    _areas=isAdminUser && !ehAdmin && areas.length ? areas : null;
+    if(isAdminUser && !ehAdmin && !_areas) isAdminUser=false; // saiu da lista
     const ps=await getDocs(collection(fbDb,`congregacoes/${currentCongId}/pessoas`));
     const pessoas=Object.fromEntries(ps.docs.map(d=>[d.id,pessoaDoBanco(d)]));
     const pend=isAdminUser?lerPendencia():null;
@@ -5283,14 +4488,14 @@ async function loadStateFromFirestore(){
       // Mês que nunca chegou ao banco: aproveita o que estiver neste aparelho
       meu[k]=copia(!m[k].existe && guardado ? guardado[k] : m[k].v);
     }
-    if(pend) for(const k in meu) meu[k]=juntar(pend.base[k],pend.meu[k],meu[k]); // o que não deu tempo de gravar da última vez
+    if(pend) for(const k in meu) if(k==='pessoas'?!_areas:podeParte(k)) meu[k]=juntar(pend.base[k],pend.meu[k],meu[k]); // o que não deu tempo de gravar da última vez
     for(const k of ['config',...DO_MES]) PARTES[k].por(copia(meu[k]));
     state.people=Object.values(copia(meu.pessoas));
     state.mesProg=mes; state._cong=currentCongId;
     _carregado={cong:currentCongId,mes}; _soLeitura=false;
     document.getElementById('bloqueio')?.remove();
     aplicarEventos();
-    if(isAdminUser){ await carregarPassado(mes); migrarPessoas(); acertarLocais(); }
+    if(isAdminUser){ await carregarTelefones(); await carregarPassado(mes); migrarPessoas(); acertarLocais(); }
     else try{ const pm=mesMais(mes,1), d=await getDoc(refParte('prog',pm)); _proximo={mes:pm,weeks:d.exists()?PARTES.prog.doBanco(copia(d.data())).weeks:[]}; }catch(e){ _proximo=null; }
     _undoStack.length=0; _ultimo=JSON.stringify(state); gravarLocal();
     if(isAdminUser){ if(mudou()) agendarGravacao(); else mostrarStatus('Tudo salvo'); }
@@ -5308,7 +4513,7 @@ async function loadStateFromFirestore(){
 }
 
 const podeGravar=()=>!!(isAdminUser && window._fb && _base && _carregado && _carregado.cong===currentCongId && _carregado.mes===mesKey());
-function mudou(){ return ['config',...DO_MES].some(k=>!igual(PARTES[k].ler(),_base[k])) || !igual(pessoasObj(),_base.pessoas); }
+function mudou(){ return ['config',...DO_MES].some(k=>podeParte(k)&&!igual(PARTES[k].ler(),_base[k])) || (!_areas&&!igual(pessoasObj(),_base.pessoas)); }
 function agendarGravacao(ms=600){
   if(!podeGravar()) return;
   _sujo=true; mostrarStatus('Salvando…');
@@ -5335,6 +4540,7 @@ async function gravarAgora(){
   let outraPessoa=false;
   try{
     for(const k of ['config',...DO_MES]){
+      if(!podeParte(k)) continue;
       const meu=copia(PARTES[k].ler());
       if(igual(meu,_base[k])) continue;
       const final=await gravarDoc(refParte(k,mes),_base[k],meu,PARTES[k].doBanco,f=>({...f,updatedAt:new Date().toISOString()}),[...Object.keys(meu),'updatedAt']);
@@ -5342,7 +4548,7 @@ async function gravarAgora(){
       const agora=copia(PARTES[k].ler()), novo=copia(juntar(meu,agora,final)); // inclui o que foi digitado durante a gravação
       if(!igual(novo,agora)){ PARTES[k].por(novo); outraPessoa=true; }
     }
-    const {fbDb,doc,deleteDoc}=window._fb, meus=copia(pessoasObj());
+    const {fbDb,doc,deleteDoc}=window._fb, meus=copia(_areas?_base.pessoas:pessoasObj());
     const refP=id=>doc(fbDb,`congregacoes/${currentCongId}/pessoas/${id}`);
     for(const id in meus){
       if(igual(meus[id],_base.pessoas[id])) continue;
@@ -5383,12 +4589,12 @@ async function trocarMesProg(ym){
     await carregarPassado(ym); acertarLocais();
     if(!m.mec.existe) state.grupos=grupos; // mês novo começa com os mesmos grupos de limpeza
     const {setDoc}=window._fb;
-    setDoc(refParte('config'),{ultimoMes:ym},{merge:true}).catch(e=>console.warn('[Cronos] ultimoMes:',e));
+    if(!_areas) setDoc(refParte('config'),{ultimoMes:ym},{merge:true}).catch(e=>console.warn('[Cronos] ultimoMes:',e));
     startRealtimeSync();
   } else {
     state.mesProg=ym;
     PARTES.prog.por(PARTES.prog.doBanco({})); PARTES.campo.por(PARTES.campo.doBanco({}));
-    state.mecanicas=emptyMecanicas(); state.limpeza=Array.from({length:5},()=>({grupo:null}));
+    state.mecanicas=emptyMecanicas(); state.mecAvisos={}; state.limpeza=Array.from({length:5},()=>({grupo:null}));
   }
   aplicarEventos();
   _undoStack.length=0; _ultimo=JSON.stringify(state); gravarLocal();
@@ -5429,25 +4635,12 @@ function updateUserInfo(user){
 }
 
 function onUserLoaded(){
-  _firebaseLoaded = true; // Firebase terminou de carregar
+  _firebaseLoaded = true;
   updateHeaderCong();
   updateUserInfo({name: currentUser?.displayName, pic: currentUser?.photoURL});
-  if(isAdminUser){
-    const tabAdmin = document.getElementById('tab-admin');
-    if(tabAdmin) tabAdmin.style.display='';
-    renderSchedule();
-    renderPeople();
-    checkFirstAccess();
-    // Admin também ouve mudanças em tempo real
-    startRealtimeSync();
-  } else {
-    const tabAdmin = document.getElementById('tab-admin');
-    if(tabAdmin) tabAdmin.style.display='none';
-    document.getElementById('menu-admin').style.display='none';
-    showPublicadorView();
-    // Publicador ouve mudanças em tempo real
-    startRealtimeSync();
-  }
+  if(isAdminUser){ renderSchedule(); aplicarAreas(); if(document.body.dataset.view!=='schedule') switchView(document.body.dataset.view); checkFirstAccess(); }
+  else showPublicadorView();
+  startRealtimeSync();
 }
 
 // ── TELA DO PUBLICADOR ──────────────────────────────
@@ -5479,7 +4672,7 @@ function buildPublicadorHTML(){
       if(!seg || seg<hojeSeg || (!m.atual && situacaoAviso(w,person.id)!=='ok')) return;
       const itens = designacoesDaPessoa(w,person.id).map(d=>({parte:d.rotulo+(d.papel?' — '+d.papel:''), hora:d.hora, secao:d.secao,
         extra:[d.min&&d.min+' min', d.colega&&(d.papel==='Ajudante'?'Estudante: ':'Ajudante: ')+d.colega, d.trecho&&'Trecho: '+d.trecho, d.cena&&'Cena: '+d.cena, d.licao&&'Lição: '+d.licao].filter(Boolean)}));
-      if(m.atual) for(const r of [{key:'mds',label:'Meio de semana'},{key:'fds',label:'Fim de semana'}]) for(const f of MECANICA_FUNCOES)
+      if(m.atual) for(const r of [{key:'mds',label:'Meio de semana'},{key:'fds',label:'Fim de semana'}]) for(const f of vagasMec())
         if(state.mecanicas[n]?.[r.key]?.[f.key]===person.id) itens.push({parte:`${f.label} — ${r.label}`, hora:'', secao:'Mecânicas', extra:[]});
       if(itens.length) semanas.push({label:w.DATA, itens});
     });
@@ -5570,7 +4763,7 @@ function renderPublicadorDesignacoes(){
 /* ════════════════════════════════════════
    SISTEMA DE CONVITES
 ════════════════════════════════════════ */
-let _conviteUrl = '';
+let _conviteUrl = '', _conviteId = null;
 
 function openConvite(){ document.getElementById('convite-bg').classList.add('open'); }
 function closeConvite(){ document.getElementById('convite-bg').classList.remove('open'); }
@@ -5582,6 +4775,7 @@ async function gerarConvite(pessoaId){
   const pessoa = state.people.find(p=>p.id===pessoaId);
   if(!pessoa){ toast('Pessoa não encontrada',true); return; }
 
+  _conviteId = pessoaId;
   // Mostra modal
   document.getElementById('convite-pessoa').textContent = `Convite para: ${pessoa.name}`;
   document.getElementById('convite-loading').style.display='block';
@@ -5648,10 +4842,10 @@ function compartilharConvite(){
 }
 
 function whatsappConvite(){
-  const texto = encodeURIComponent(
+  const texto = (
     `Olá! Você foi convidado para acessar o *Cronos* — Programador de Reunião da ${state.congregacao||'Congregação'}.\n\nClique no link para ver suas designações:\n${_conviteUrl}`
   );
-  window.open(`https://wa.me/?text=${texto}`, '_blank');
+  abrirZap(_conviteId, texto);
 }
 
 // Verifica se há um convite na URL ao carregar
@@ -5673,53 +4867,6 @@ async function verificarConviteURL(){
 // Processa convite pendente após login
 
 
-/* ════════════════════════════════════════
-   PAINEL DE ADMINISTRAÇÃO
-════════════════════════════════════════ */
-async function renderAdminPanel(){
-  if(!isAdminUser || !currentCongId || !window._fb) return;
-  const {fbDb, doc, getDoc} = window._fb;
-
-  // Carrega config atualizada
-  const configDoc = await getDoc(doc(fbDb, `congregacoes/${currentCongId}/config/config`));
-  const config = configDoc.exists() ? configDoc.data() : {};
-  const admins = config.admins||[];
-
-  // Info da congregação
-  const infoEl = document.getElementById('admin-cong-info');
-  if(infoEl) infoEl.innerHTML = `
-    <span style="color:var(--muted)">ID:</span> <code style="font-size:14px">${currentCongId}</code>
-    <span style="margin-left:12px;color:var(--muted)">Nome atual:</span> <strong>${esc(config.nome||'—')}</strong>`;
-
-  const nomeEl = document.getElementById('admin-cong-nome');
-  if(nomeEl) nomeEl.value = config.nome||'';
-
-  const idEl = document.getElementById('admin-cong-id');
-  if(idEl) idEl.textContent = currentCongId;
-
-  // Lista de admins
-  const adminsEl = document.getElementById('admin-admins-list');
-  if(adminsEl) adminsEl.innerHTML = admins.map((email,i)=>`
-    <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--tint);border:1px solid var(--line);border-radius:2px;margin-bottom:6px">
-      <span style="flex:1;font-size:15px">${esc(email)}
-        ${email===currentUser?.email?'<span style="color:var(--muted);font-size:14px">(você)</span>':''}
-      </span>
-      ${email!==currentUser?.email?`<button class="icon-btn danger" onclick="adminRemoveAdmin('${esc(email)}')">×</button>`:''}
-    </div>`).join('') || '<p style="font-size:15px;color:var(--muted)">Nenhum administrador.</p>';
-  if(adminsEl) adminsEl.innerHTML += `<div style="font-size:15px;line-height:1.5;margin-top:10px">Depois de adicionar o e-mail, mande este link para a pessoa entrar nesta congregação:<br>
-    <code style="word-break:break-all">${esc(linkAdmin())}</code>
-    <button class="btn ghost sm" onclick="_conviteUrl=linkAdmin();copiarConvite()">Copiar link</button></div>`;
-
-  // Quem tem acesso por convite
-  const pubEl = document.getElementById('admin-pub-list');
-  if(pubEl){
-    const vazio='<p style="font-size:15px;color:var(--ink2)">Ninguém entrou por convite ainda.</p>';
-    try{
-      const q=await window._fb.getDocs(window._fb.collection(fbDb,`congregacoes/${currentCongId}/membros`));
-      pubEl.innerHTML=q.docs.map(d=>{ const m=d.data(); return `<div class="ausencia"><span><b>${esc(personName(m.pessoaId)||'Pessoa removida')}</b><br><small>${esc(m.email)}</small></span><button class="btn ghost sm" onclick="tirarAcesso('${esc(d.id)}')">Tirar acesso</button></div>`; }).join('')||vazio;
-    }catch(e){ pubEl.innerHTML='<p style="font-size:15px;color:var(--err)">Não consegui ler a lista de acessos.</p>'; }
-  }
-}
 async function tirarAcesso(uid){
   if(!confirm('Tirar o acesso desta pessoa? Ela deixa de ver a programação.')) return;
   try{ await window._fb.deleteDoc(window._fb.doc(window._fb.fbDb,`congregacoes/${currentCongId}/membros/${uid}`)); toast('Acesso retirado'); }
@@ -5727,18 +4874,6 @@ async function tirarAcesso(uid){
   renderAdminPanel();
 }
 
-async function adminSalvarNome(){
-  const nome = document.getElementById('admin-cong-nome')?.value.trim();
-  if(!nome){ toast('Informe o nome',true); return; }
-  if(!window._fb || !currentCongId) return;
-  const {fbDb, doc, setDoc} = window._fb;
-  await setDoc(doc(fbDb,`congregacoes/${currentCongId}/config/config`),{nome},{merge:true});
-  state.congregacao = nome;
-  save();
-  updateHeaderCong();
-  toast('Nome atualizado');
-  renderAdminPanel();
-}
 
 async function adminAddAdmin(){
   const email = document.getElementById('admin-new-admin')?.value.trim().toLowerCase();
@@ -5768,6 +4903,497 @@ async function adminRemoveAdmin(email){
   await setDoc(configRef,{admins},{merge:true});
   toast(`${email} removido`);
   renderAdminPanel();
+}
+
+/* ════════════════════════════════════════
+   MECÂNICAS: funções e vagas
+════════════════════════════════════════ */
+const MEC_PADRAO=[
+  {key:'audio',nome:'Áudio e vídeo',hab:'mec-audio',qtd:1,usar:true},
+  {key:'video',nome:'Vídeo',hab:'mec-audio',qtd:1,usar:false},
+  {key:'microfone',nome:'Microfone',hab:'mec-mic',qtd:1,usar:true},
+  {key:'palco',nome:'Palco',hab:'mec-palco',qtd:1,usar:true},
+  {key:'indicador',nome:'Indicador',hab:'mec-ind',qtd:2,usar:true},
+];
+const funcoesMec=()=>(state.mecFuncoes?.length?state.mecFuncoes:MEC_PADRAO).filter(f=>f.usar);
+// Uma vaga por pessoa: indicador, indicador2, indicador3…
+function vagasMec(){ return funcoesMec().flatMap(f=>Array.from({length:f.qtd||1},(_,i)=>({key:i?f.key+(i+1):f.key,func:f.key,hab:f.hab,nome:f.nome,label:f.qtd>1?`${f.nome} ${i+1}`:f.nome}))); }
+// Linhas da semana na tabela. Com "mesma equipe", as duas reuniões viram uma linha só, a não ser que já estejam diferentes
+function linhasMec(n){
+  const w=state.weeks[n];
+  if(!w.DATA||w._eventoTipo==='cancel') return [];
+  if(semReuniao(w)) return [{r:'fds',rotulo:'Fim de semana'}];
+  const m=state.mecanicas?.[n]||{}, fds=vagasMec().map(v=>m.fds?.[v.key]||null), mds=vagasMec().map(v=>m.mds?.[v.key]||null);
+  if(state.mecUnico&&(!fds.some(Boolean)||igual(fds,mds))) return [{r:'mds',rotulo:'As duas reuniões',unico:true}];
+  return [{r:'mds',rotulo:'Meio de semana'},{r:'fds',rotulo:'Fim de semana'}];
+}
+const vagasAbertas=n=>linhasMec(n).flatMap(l=>vagasMec().filter(v=>!personName(state.mecanicas?.[n]?.[l.r]?.[v.key])).map(v=>({n,r:l.r,f:v.key})));
+function avisoLinha(p,n,l,f){ return avisoMecanica(p,n,l.r,f)||(l.unico?avisoMecanica(p,n,'fds',f):''); }
+const linhaMec=(n,r)=>linhasMec(n).find(l=>l.r===r)||{r};
+function limparMecanicasTudo(){
+  if(!confirm('Tirar todos os nomes das mecânicas e da limpeza deste mês?')) return;
+  state.mecanicas=emptyMecanicas(); state.limpeza=Array.from({length:5},()=>({grupo:null})); state.mecAvisos={};
+  save(); renderMecanicas(); if(typeof renderLimpeza==='function') renderLimpeza();
+  toast('Nomes tirados. "Desfazer" traz de volta.');
+}
+function emptyMecanicas(){ const m={}; for(let n=0;n<5;n++){ m[n]={}; for(const r of ['mds','fds']) m[n][r]={audio:null,video:null,microfone:null,palco:null,indicador:null}; } return m; }
+function eligibleMecanica(n=null,vaga=null){
+  const h=vaga?vagasMec().find(v=>v.key===vaga)?.hab:null;
+  return state.people.filter(p=>p.role!=='female'&&!p.pausada&&(h?(p.restrict||[]).includes(h):(p.restrict||[]).some(a=>a.startsWith('mec-'))));
+}
+// Vezes no mês; a mesma equipe nas duas reuniões conta uma vez
+function countMecMonth(id){ let t=0; for(let n=0;n<5;n++) for(const l of linhasMec(n)) for(const v of vagasMec()) if(state.mecanicas?.[n]?.[l.r]?.[v.key]===id) t++; return t; }
+function semanasMec(id){ const r=_passado.mec.filter(x=>x.id===id).map(x=>x.seg); for(let n=0;n<5;n++) for(const l of linhasMec(n)) if(vagasMec().some(v=>state.mecanicas?.[n]?.[l.r]?.[v.key]===id)) r.push(segundaDaSemana(n)); return r.filter(Boolean); }
+function porMec(n,r,f,id){
+  if(!state.mecanicas) state.mecanicas=emptyMecanicas();
+  const unico=linhaMec(n,r).unico, m=state.mecanicas[n]=state.mecanicas[n]||{};
+  for(const x of unico?['mds','fds']:[r]) (m[x]=m[x]||{})[f]=id;
+}
+function selectMec(n,r,f,id){ porMec(n,r,f,id); save(); fecharPainel(); renderMecanicas(); }
+function sugerirMecanicas(){
+  let total=0, vazias=0;
+  for(let n=0;n<5;n++) for(const l of linhasMec(n)) for(const v of vagasMec()){
+    if(personName(state.mecanicas?.[n]?.[l.r]?.[v.key])) continue;
+    const seg=segundaDaSemana(n);
+    const perto=id=>state.descanso&&semanasMec(id).some(s=>{ const d=Math.abs(semanasEntre(s,seg)); return d>0&&d<=state.descanso; })?1:0;
+    const ultima=id=>semanasMec(id).filter(s=>s<=seg).sort().pop()||'';
+    const pool=eligibleMecanica(n,v.key).filter(p=>!avisoLinha(p,n,l,v.key)).map(p=>({p,d:perto(p.id),c:countMecMonth(p.id),u:ultima(p.id)}));
+    pool.sort((a,b)=>a.d-b.d||a.c-b.c||a.u.localeCompare(b.u)||a.p.name.localeCompare(b.p.name,'pt-BR'));
+    if(!pool.length){ vazias++; continue; }
+    porMec(n,l.r,v.key,pool[0].p.id); total++;
+  }
+  save(); renderMecanicas();
+  toast(`${total===1?'1 nome sugerido':total+' nomes sugeridos'}${vazias?`. ${vazias} ${vazias===1?'vaga ficou vazia':'vagas ficaram vazias'}: ninguém livre`:''}`);
+}
+let _confMec=[];
+function renderMecanicas(){
+  const c=document.getElementById('mecanicas-container'); if(!c) return;
+  if(!state.mecanicas) state.mecanicas=emptyMecanicas();
+  const vs=vagasMec(), usadas=state.weeks.map((w,n)=>n).filter(n=>state.weeks[n].DATA);
+  _confMec=[];
+  if(!usadas.length){ c.innerHTML='<p class="vazio-msg">Este mês ainda não tem semanas. Importe a apostila na aba Reunião.</p>'; renderHero(); return; }
+  if(!usadas.includes(activeWeek)) activeWeek=usadas[0];
+  const cel=(n,l,v)=>{
+    const id=state.mecanicas[n]?.[l.r]?.[v.key], p=id&&state.people.find(x=>x.id===id), av=p?avisoLinha(p,n,l,v.key):'';
+    if(av) _confMec.push({n,p,v,av});
+    return `<div class="mc" id="mec-${n}-${l.r}-${v.key}"><span class="mc-f">${esc(v.label)}</span><button type="button" class="${!p?'vaga':av?'conf':''}" aria-label="${esc(v.label)}, ${esc(l.rotulo.toLowerCase())}, ${esc(state.weeks[n].DATA)}: ${esc(p?p.name:'escolher')}" onclick="abrirPainel({t:'mec',n:${n},r:'${l.r}',f:'${v.key}'})">${esc(p?p.name:'Escolher')}${av?`<small>${esc(av)}</small>`:''}</button></div>`;
+  };
+  const sem=n=>{
+    const w=state.weeks[n], ls=linhasMec(n), f=vagasAbertas(n).length;
+    const st=!ls.length?'Sem reunião':f?(f===1?'Falta 1':`Faltam ${f}`):'Completa';
+    return {n,st,f,html:`<section class="msem${n===activeWeek?' on':''}"><h3>${esc(rotuloCurto(w,n))}<span class="${f?'falta':''}">${w._evento?esc(w._evento)+'. ':''}${st}</span></h3>
+      ${ls.map(l=>`<div class="mlin"><span class="mlin-r">${l.rotulo}</span>${vs.map(v=>cel(n,l,v)).join('')}</div>`).join('')}</section>`};
+  };
+  const ss=usadas.map(sem);
+  const conta=state.people.map(p=>({p,c:countMecMonth(p.id)})).filter(x=>x.c||(!x.p.pausada&&x.p.role!=='female'&&(x.p.restrict||[]).some(a=>a.startsWith('mec-')))).sort((a,b)=>b.c-a.c||a.p.name.localeCompare(b.p.name,'pt-BR')), mx=Math.max(4,...conta.map(x=>x.c));
+  c.style.setProperty('--vagas',vs.length);
+  c.innerHTML=`<div class="mec-grade"><div>
+    <div class="msem-tabs" role="group" aria-label="Semanas do mês">${ss.map(s=>`<button type="button" class="${s.n===activeWeek?'active':''}" onclick="activeWeek=${s.n};renderMecanicas()"><b>${esc(rotuloCurto(state.weeks[s.n],s.n))}</b><small class="${s.f?'falta':''}">${s.st}</small></button>`).join('')}</div>
+    <div class="mlin mtopo"><span></span>${vs.map(v=>`<b>${esc(v.label)}</b>`).join('')}</div>${ss.map(s=>s.html).join('')}
+    ${blocoAvisosMec()}
+    <button type="button" class="link-perigo" onclick="limparMecanicasTudo()">Tirar todos os nomes do mês</button></div>
+    <aside><h3>Vezes no mês</h3>${conta.length?`<ul class="vezes">${conta.map(x=>`<li><span>${esc(x.p.name)}</span><i style="--q:${x.c/mx}"></i><b>${x.c}</b></li>`).join('')}</ul>`:'<p>Ninguém está habilitado. Marque na ficha de cada um, em Pessoas.</p>'}
+    ${_confMec.length?`<div class="conflitos"><b>${_confMec.length===1?'1 conflito':_confMec.length+' conflitos'}</b>${_confMec.map(x=>`<p>${esc(rotuloCurto(state.weeks[x.n],x.n))}: ${esc(x.p.name)} em ${esc(x.v.label)}. ${esc(x.av)}.</p>`).join('')}</div>`:''}</aside></div>`;
+  renderHero();
+}
+
+/* ── Avisar quem está nas mecânicas ── */
+let _avMecAberto=false;
+function tarefasMec(id,so=null){
+  const r=[]; for(let n=0;n<5;n++) if(so===null||so===n) for(const l of linhasMec(n)) for(const x of l.unico?['mds','fds']:[l.r]){
+    const fs=vagasMec().filter(v=>state.mecanicas?.[n]?.[l.r]?.[v.key]===id).map(v=>v.nome); if(!fs.length) continue;
+    const d=diasDaReuniao(n,x); r.push({n,r:x,func:fs.join(' e '),ate:d?d[1]:'',quando:x==='fds'?`fim de semana, ${diaMes(d[0])} e ${diaMes(d[1])}`:quandoTexto(n)});
+  } return r;
+}
+const semanaDeHoje=()=>state.weeks.findIndex((_,i)=>segundaDaSemana(i)===segundaDe(hojeISO()));
+const assinaMec=(id,so)=>tarefasMec(id,so).map(t=>[t.n,t.r,t.func].join('/')).join('|');
+function situacaoMec(id,so){ const a=state.mecAvisos?.[id]?.[so===null?'mes':'s'+so]; return !a?'':a===assinaMec(id,so)?'ok':'mudou'; }
+function marcarMec(id,so,sim){
+  state.mecAvisos={...(state.mecAvisos||{})}; const a={...(state.mecAvisos[id]||{})}, k=so===null?'mes':'s'+so;
+  if(sim) a[k]=assinaMec(id,so); else a[k]=null;
+  state.mecAvisos[id]=a; _avMecAberto=true; save(); renderMecanicas();
+}
+function textoMec(id,so){
+  const nome=personName(id).split(' ')[0], ts=tarefasMec(id,so).filter(t=>so===null||!t.ate||t.ate>=hojeISO()), l=ts.map(t=>`*${t.func}*, ${t.quando}`).join('\n');
+  return so===null?`Olá, ${nome}! Esta é a sua escala nas mecânicas em ${MES_NOME[+mesKey().slice(5)].toLowerCase()}:\n\n${l}\n\nPode confirmar, por favor?`:`Olá, ${nome}! Passando para lembrar das mecânicas desta semana:\n\n${l}\n\nSe tiver algum imprevisto, me avise.`;
+}
+function avisarMec(id,so){ abrirZap(id,textoMec(id,so)); marcarMec(id,so,true); }
+function blocoAvisosMec(){
+  const h=semanaDeHoje(), bloco=(so,tit,btn)=>{
+    const ids=state.people.filter(p=>tarefasMec(p.id,so).some(t=>so===null||!t.ate||t.ate>=hojeISO())).map(p=>p.id); if(!ids.length) return '';
+    const ok=ids.filter(id=>situacaoMec(id,so)==='ok').length;
+    return `<details class="avisos" ${_avMecAberto?'open':''} ontoggle="_avMecAberto=this.open"><summary><strong>${tit}</strong><span>${ok} de ${ids.length}</span></summary><p>O botão abre o WhatsApp com a mensagem pronta.</p><ul>${ids.map(id=>{ const s=situacaoMec(id,so); return `<li><label><input type="checkbox" ${s==='ok'?'checked':''} onchange="marcarMec('${id}',${so},this.checked)"><span><b>${esc(personName(id))}</b><small>${esc(tarefasMec(id,so).map(t=>`${t.func} (${t.r==='fds'?'fim de semana, ':''}${rotuloCurto(state.weeks[t.n],t.n)})`).join(', '))}</small>${s==='mudou'?'<small class="atrasado">Mudou depois do aviso. Avise de novo.</small>':''}</span></label><button type="button" class="btn sm" onclick="avisarMec('${id}',${so})">${btn}</button></li>`; }).join('')}</ul></details>`; };
+  return (h>=0?bloco(h,'Lembrar as mecânicas desta semana','Lembrar'):'')+bloco(null,'Avisar a escala do mês','Avisar');
+}
+
+/* ════════════════════════════════════════
+   LINHA DO TEMPO: o que cada pessoa fez e vai fazer
+════════════════════════════════════════ */
+const semanasEntre=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/6048e5);
+const corDaParte=(tag,sec)=>tag.startsWith('ORACAO')||tag==='PRESIDENTE'?'o':/Tesouros/.test(sec)?'t':/Ministério/.test(sec)?'f':'v';
+function linhaDoTempo(){
+  const m={}, poe=(id,x)=>{ if(id&&x.seg) (m[id]=m[id]||[]).push(x); };
+  for(const p of _passado.partes) poe(p.id,{seg:p.seg,cor:corDaParte(p.tag,p.section),rot:p.tag==='TESOURO_NOME'?'Tesouros':p.rot||p.tag,tag:p.tag});
+  for(const x of _passado.mec) poe(x.id,{seg:x.seg,cor:'m',rot:x.rot,mec:true});
+  state.weeks.forEach((w,n)=>{
+    const seg=segundaDaSemana(n); if(!seg) return;
+    for(const p of partesDaSemana(w)) for(const id of idsDaParte(w,p)) poe(id,{seg,n,tag:p.tag,par:p.type==='pair'?(w[p.tag].a===id?'a':'b'):null,cor:corDaParte(p.tag,p.section),rot:p.tag==='TESOURO_NOME'?'Tesouros':rotuloParte(w,p)});
+    for(const l of linhasMec(n)) for(const v of vagasMec()) poe(state.mecanicas?.[n]?.[l.r]?.[v.key],{seg,n,mec:true,r:l.r,f:v.key,cor:'m',rot:v.nome+(l.unico?'':l.r==='fds'?', fim de semana':', meio de semana')});
+  });
+  for(const id in m) m[id].sort((a,b)=>a.seg.localeCompare(b.seg));
+  return m;
+}
+// Um quadradinho por semana, de "ini" por "qtd" semanas
+function tira(l,ini,qtd,foco=null){
+  let h=''; for(let i=0;i<qtd;i++){ const s=maisDias(ini,i*7), a=(l||[]).filter(x=>x.seg===s), c=(a.find(x=>!x.mec&&x.cor!=='o')||a.find(x=>!x.mec)||a[0])?.cor||''; h+=`<i class="${c?'c-'+c:''}${s===foco?' foco':''}"></i>`; }
+  return `<span class="tira" aria-hidden="true">${h}</span>`;
+}
+const LEGENDA='<p class="legenda">'+[['o','Presidência e oração'],['t','Tesouros'],['f','Ministério'],['v','Vida cristã'],['m','Mecânicas']].map(([k,n])=>`<span><i class="c-${k}"></i>${n}</span>`).join('')+'</p>';
+const haSemanas=n=>n===0?'nesta semana':n===1?'há 1 semana':`há ${n} semanas`;
+const FILTROS=[['','Todos'],['elder','Anciãos'],['servant','Servos'],['publisher','Irmãos'],['female','Irmãs']];
+const botoesFiltro=(atual,f,lista=FILTROS)=>`<div class="filtros" role="group" aria-label="Filtrar">${lista.map(([k,n])=>`<button type="button" aria-pressed="${k===atual}" onclick="${f}('${k}')">${n}</button>`).join('')}</div>`;
+
+/* ════════════════════════════════════════
+   PAINEL PARA ESCOLHER QUEM FAZ
+════════════════════════════════════════ */
+let _painel=null, _painelBusca='', _painelFiltro='';
+const VERBO={ORACAO:'Orou',PRESIDENTE:'Presidiu',TESOURO_NOME:'Fez Tesouros',JOIAS_NOME:'Fez Joias',LEITURA_SP:'Leu',FSM:'Fez parte no ministério',NVC:'Fez parte em Vida Cristã',EBC_DIRIGENTE:'Dirigiu o estudo',EBC_LEITOR:'Leu no estudo'};
+function abrirPainel(x){
+  const novo=!_painel; _painel=x; _painelBusca=''; _painelFiltro='';
+  let e=document.getElementById('painel');
+  if(!e){ e=document.createElement('aside'); e.id='painel'; e.setAttribute('role','dialog'); document.body.appendChild(e); }
+  if(novo) _painelVolta=document.activeElement;
+  document.body.classList.add('com-painel'); renderPainel(); marcarAlvo(); e.scrollTop=0;
+  if(window.innerWidth>900) document.getElementById('painel-busca')?.focus({preventScroll:true}); else document.getElementById('painel-fechar')?.focus({preventScroll:true});
+}
+let _painelVolta=null;
+function fecharPainel(){ if(!_painel) return; _painel=null; document.getElementById('painel')?.remove(); document.body.classList.remove('com-painel'); document.querySelectorAll('.alvo').forEach(a=>a.classList.remove('alvo')); if(_painelVolta?.isConnected) _painelVolta.focus({preventScroll:true}); }
+function idDoAlvo(x){ return x.t==='parte'?`pk-${x.n}-${x.tag}`+(x.par?`-${x.par}`:''):x.t==='mec'?`mec-${x.n}-${x.r}-${x.f}`:`cp-${x.key}-${x.field}`; }
+function marcarAlvo(){
+  document.querySelectorAll('.alvo').forEach(a=>a.classList.remove('alvo')); if(!_painel) return;
+  const e=document.getElementById(idDoAlvo(_painel)); if(!e) return; e.classList.add('alvo');
+  const b=e.getBoundingClientRect(); if(b.top<80||b.bottom>window.innerHeight-60) e.scrollIntoView({block:'center'});
+}
+function dadosDoPainel(){
+  const x=_painel, tl=linhaDoTempo(), r={tl,itens:[]};
+  if(x.t==='parte'){
+    const w=state.weeks[x.n], part=PARTS.find(p=>p.tag===x.tag), seg=segundaDaSemana(x.n)||maisDias(primeiraSegunda(),x.n*7), g=grupoDaParte(x.tag), hist=historicoCompleto();
+    r.titulo=rotuloParte(w,part)+(x.par==='b'?': ajudante':x.par==='a'&&formaParte(w,x.tag)==='dupla'?': estudante':'');
+    r.sub=[w.DATA,horarios(w)[HORA_DA_PARTE[x.tag]]].filter(Boolean).join(', '); r.seg=seg; r.atual=x.par?w[x.tag]?.[x.par]:w[x.tag];
+    for(const p of eligible(part,x.n,true).filter(p=>habilitado(p,part,x.n))){
+      const l=(hist[p.id]||[]).filter(h=>grupoDaParte(h.tag)===g&&!(h.weekIdx===x.n&&h.tag===x.tag));
+      const ant=l.filter(h=>h.weekIdx<=x.n).reduce((m,h)=>Math.min(m,x.n-h.weekIdx),99), dep=l.filter(h=>h.weekIdx>x.n).reduce((m,h)=>Math.min(m,h.weekIdx-x.n),99);
+      const aqui=(tl[p.id]||[]).filter(a=>a.seg===seg&&!a.mec&&!(a.tag===x.tag)), dt=x.par?duplaTexto(p.id,x.tag,x.n,x.par):'', dup=dt&&'D'+dt.slice(1);
+      const perto=(tl[p.id]||[]).filter(a=>!a.mec&&a.seg!==seg&&Math.abs(semanasEntre(a.seg,seg))<=Math.max(1,state.descanso||0));
+      const motivo=[ant===99?'Não fez nos últimos 3 meses':`${VERBO[g]||'Fez'} ${haSemanas(ant)}`, dep<99?`Já marcado para ${diaMes(maisDias(seg,dep*7))}`:'', aqui.length?`Tem ${aqui[0].rot} nesta semana`:perto.length?`Tem ${perto[perto.length-1].rot} em ${diaMes(perto[perto.length-1].seg)}`:'', dup].filter(Boolean).join('. ');
+      r.itens.push({p,motivo,aviso:avisoPessoa(p,x.tag,x.n,x.par),livre:(!aqui.length||g==='ORACAO')&&!dup&&Math.min(ant,dep)>1,ord:-Math.min(ant,dep),des:(tl[p.id]||[]).length});
+    }
+  } else if(x.t==='mec'){
+    const v=vagasMec().find(v=>v.key===x.f), l=linhaMec(x.n,x.r), seg=segundaDaSemana(x.n);
+    r.titulo=v?.label||''; r.sub=`${l.rotulo}, ${state.weeks[x.n].DATA}`; r.seg=seg; r.atual=state.mecanicas?.[x.n]?.[x.r]?.[x.f];
+    for(const p of eligibleMecanica(x.n,x.f)){
+      const c=countMecMonth(p.id), u=semanasMec(p.id).filter(s=>s<seg).sort().pop();
+      r.itens.push({p,motivo:`${c===0?'Nenhuma vez':c===1?'1 vez':c+' vezes'} neste mês${u?`. Última na semana de ${diaMes(u)}`:''}`,aviso:avisoLinha(p,x.n,l,x.f),livre:true,ord:c,des:u||''});
+    }
+  } else {
+    const d=getCampoDays(+mesKey().slice(5),+mesKey().slice(0,4)).find(d=>d.key===x.key), data=x.key.slice(0,10), per=(state.campoDias||[]).find(c=>c.dia===d?.dow&&c.periodo===d?.periodo)?.dirigentes||[];
+    r.titulo='Dirigente de campo'; r.sub=[DIAS_SEMANA[new Date(data+'T12:00:00').getDay()],diaMes(data),d?.hora].filter(Boolean).join(', '); r.seg=segundaDe(data); r.atual=state.campoDesignacoes?.[x.key]?.[x.field];
+    const todas=Object.entries({..._passado.campo,...state.campoDesignacoes});
+    for(const p of state.people.filter(p=>!p.pausada&&(p.restrict||[]).includes('campo')&&(!per.length||per.includes(p.id)))){
+      const ds=todas.filter(([k,v])=>k!==x.key&&v?.dirigente===p.id).map(([k])=>k.slice(0,10)), c=ds.filter(s=>s.startsWith(mesKey())).length, u=ds.filter(s=>s<=data).sort().pop();
+      r.itens.push({p,motivo:`${c===0?'Nenhuma vez':c===1?'1 vez':c+' vezes'} neste mês${u?`. Última em ${diaMes(u)}`:''}`,aviso:avisoCampo(p,data,d?.hora||''),livre:true,ord:c,des:u||''});
+    }
+  }
+  r.itens.sort((a,b)=>a.ord-b.ord||(a.des>b.des?1:a.des<b.des?-1:0)||a.p.name.localeCompare(b.p.name,'pt-BR'));
+  return r;
+}
+let _painelDados=null;
+function renderPainel(){
+  const e=document.getElementById('painel'); if(!e||!_painel) return;
+  const d=_painelDados=dadosDoPainel(), at=personName(d.atual), tem=new Set(d.itens.map(i=>i.p.role));
+  e.setAttribute('aria-label',d.titulo);
+  e.innerHTML=`<header><div><h2>${esc(d.titulo)}</h2><p>${esc(d.sub)}</p></div><button type="button" id="painel-fechar" aria-label="Fechar" onclick="fecharListas()">×</button></header>
+    ${at?`<div class="painel-atual"><span>Escolhido: <b>${esc(at)}</b></span><button type="button" class="btn ghost sm" onclick="escolher(null)">Tirar</button></div>`:''}
+    <div class="painel-topo"><input type="search" id="painel-busca" aria-label="Buscar pessoa" placeholder="Buscar pessoa" oninput="_painelBusca=this.value;listaDoPainel()">
+    <div id="painel-filtros"></div></div><div id="painel-lista"></div>${LEGENDA}`;
+  _painelPapeis=FILTROS.filter(([k])=>!k||tem.has(k)); listaDoPainel();
+}
+let _painelPapeis=FILTROS;
+function filtrarPainel(k){ _painelFiltro=k; listaDoPainel(); }
+function listaDoPainel(){
+  const d=_painelDados, q=semAcento(_painelBusca.trim()), ini=maisDias(d.seg,-28);
+  document.getElementById('painel-filtros').innerHTML=_painelPapeis.length>2?botoesFiltro(_painelFiltro,'filtrarPainel',_painelPapeis):'';
+  const l=d.itens.filter(i=>(!_painelFiltro||i.p.role===_painelFiltro)&&(!q||semAcento(i.p.name).includes(q)));
+  const vez=q?[]:l.filter(i=>!i.aviso&&i.livre).slice(0,3), dem=l.filter(i=>!i.aviso&&!vez.includes(i)), imp=l.filter(i=>i.aviso);
+  const li=i=>`<li><button type="button" class="pessoa${i.p.id===d.atual?' sel':''}" aria-pressed="${i.p.id===d.atual}" onclick="escolher('${i.p.id}')"><span><b>${esc(i.p.name)}</b><em>${PAPEL[i.p.role]}</em><small class="${i.aviso?'ruim':''}">${esc(i.aviso||i.motivo)}</small></span>${tira(d.tl[i.p.id],ini,7,d.seg)}</button></li>`;
+  const g=(t,x)=>x.length?`<h3>${t}</h3><ul>${x.map(li).join('')}</ul>`:'';
+  document.getElementById('painel-lista').innerHTML=(l.length?`<p class="painel-datas"><span>${diaMes(ini)}</span><b>${diaMes(d.seg)}</b><span>${diaMes(maisDias(d.seg,14))}</span></p>`:'')+g('É a vez de',vez)+g(vez.length?'Os demais':'Podem fazer',dem)+g('Com impedimento',imp)
+    ||`<p class="vazio-msg">${d.itens.length?'Ninguém com esse nome ou filtro.':'Ninguém está habilitado para isto. Marque na ficha da pessoa, em Pessoas.'}</p>`;
+}
+const PAPEL={elder:'Ancião',servant:'Servo',publisher:'Publicador',female:'Publicadora'};
+// Preencheu uma vaga vazia: segue para a próxima. Trocou um nome: fecha.
+function escolher(id){
+  const x=_painel, vazia=!personName(_painelDados.atual); if(!x) return;
+  if(x.t==='parte'){ const w=state.weeks[x.n]; if(x.par){ if(!w[x.tag]) w[x.tag]={a:null,b:null}; w[x.tag][x.par]=id; } else w[x.tag]=id; }
+  else if(x.t==='mec') porMec(x.n,x.r,x.f,id);
+  else { const c=state.campoDesignacoes=state.campoDesignacoes||{}; c[x.key]={dirigente:null,local:'',...(c[x.key]||{}),[x.field]:id}; }
+  save();
+  const prox=id&&vazia?proximaVaga(x):null;
+  if(!prox) fecharPainel();
+  if(x.t==='parte') renderSchedule(); else if(x.t==='mec') renderMecanicas(); else renderCampo();
+  if(prox){ abrirPainel(prox); }
+  else if(id&&vazia) toast('Pronto, não falta mais ninguém aqui');
+  if(!_painel&&_redesenharDepois) redesenhar();
+}
+function proximaVaga(x){
+  if(x.t==='parte'){
+    const w=state.weeks[x.n], vs=partesDaSemana(w).flatMap(p=>p.type==='person'?[{t:'parte',n:x.n,tag:p.tag,par:null,v:!w[p.tag]&&!(p.tag==='ORACAO_FINAL'&&w._eventoTipo==='visit')}]:['a','b'].filter(k=>k==='a'||formaParte(w,p.tag)==='dupla').map(k=>({t:'parte',n:x.n,tag:p.tag,par:k,v:!w[p.tag]?.[k]})));
+    const i=vs.findIndex(v=>v.tag===x.tag&&v.par===(x.par||null)); return [...vs.slice(i+1),...vs.slice(0,i)].find(v=>v.v)||null;
+  }
+  if(x.t==='mec'){ const v=vagasAbertas(x.n)[0]; return v?{t:'mec',...v}:null; }
+  const ds=getCampoDays(+mesKey().slice(5),+mesKey().slice(0,4)), nao=diasSemCampo(), i=ds.findIndex(d=>d.key===x.key), p=ds.slice(i+1).find(d=>!state.campoDesignacoes?.[d.key]?.dirigente&&!nao.has(d.day));
+  return p?{t:'campo',key:p.key,field:x.field}:null;
+}
+function togglePicker(id,n,tag,par){ abrirPainel({t:'parte',n,tag,par:par||null}); }
+function toggleCampoPicker(id,key,field){ abrirPainel({t:'campo',key,field}); }
+
+/* ════════════════════════════════════════
+   PESSOAS: lista e ficha
+════════════════════════════════════════ */
+let _pplFiltro='', _fichaId=null;
+const HABS=[['Reunião',[['presidente','Presidir'],['oração','Oração'],['tesouros','Tesouros'],['joias','Joias espirituais'],['leitura','Leitura da Bíblia']]],
+  ['Ministério e vida cristã',[['fsm','Faça Seu Melhor'],['nvc','Nossa Vida Cristã'],['ebc-dir','Dirigir o estudo'],['ebc-lei','Ler no estudo']]],
+  ['Apoio',[['mec-audio','Áudio e vídeo'],['mec-palco','Palco'],['mec-mic','Microfone'],['mec-ind','Indicador'],['campo','Dirigir o campo']]]];
+function podeHab(p,k){
+  if(p.role==='female') return k==='fsm'||k==='campo';
+  return p.role!=='publisher'||!['presidente','tesouros','joias','nvc','ebc-dir'].includes(k);
+}
+const habsDe=p=>(p.restrict||[]).filter(k=>HABS.some(g=>g[1].some(h=>h[0]===k))&&podeHab(p,k));
+const nomeRepetido=p=>state.people.some(q=>q.id!==p.id&&semAcento(q.name).trim()===semAcento(p.name).trim());
+function situacaoPessoa(p,tl){
+  const h=hojeISO(), l=tl[p.id]||[], aus=(p.ausencias||[]).find(a=>a.ate>=h&&a.de<=maisDias(h,30));
+  if(p.pausada) return ['Em pausa',1];
+  if(!habsDe(p).length) return ['Sem habilitação',1];
+  if(aus) return [aus.de<=h?`Ausente até ${diaMes(aus.ate)}`:`Ausente de ${diaMes(aus.de)} a ${diaMes(aus.ate)}`,1];
+  const s=segundaDe(h), px=l.find(x=>x.seg>=s), ul=[...l].reverse().find(x=>x.seg<s);
+  if(px) return [`${px.rot} (${diaMes(px.seg)})`,0];
+  return [ul?`Última parte ${haSemanas(semanasEntre(ul.seg,s))}`:'Nada nos últimos 3 meses',0];
+}
+function filtrarPessoas(k){ _pplFiltro=k; renderPeople(); }
+function renderPeople(){
+  const c=document.getElementById('ppl-lista'); if(!c) return;
+  const q=semAcento(document.getElementById('ppl-search')?.value||'').trim(), tl=linhaDoTempo();
+  const todos=[...state.people].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')), l=todos.filter(p=>(!_pplFiltro||p.role===_pplFiltro)&&(!q||semAcento(p.name).includes(q)));
+  if(!state.people.some(p=>p.id===_fichaId)) { _fichaId=todos[0]?.id||null; document.body.classList.remove('ficha-aberta'); }
+  document.getElementById('ppl-filtros').innerHTML=botoesFiltro(_pplFiltro,'filtrarPessoas');
+  c.innerHTML=l.map(p=>{ const [t,r]=situacaoPessoa(p,tl); return `<li><button type="button" class="pessoa${p.id===_fichaId?' sel':''}" ${p.id===_fichaId?'aria-current="true"':''} onclick="abrirFicha('${p.id}')"><span><b>${esc(p.name)}</b><small class="${r?'ruim':''}">${esc(t)}</small></span><em>${PAPEL[p.role]}</em></button></li>`; }).join('')||`<li class="vazio-msg">${state.people.length?'Ninguém com esse nome ou filtro.':'Nenhuma pessoa ainda. Toque em Adicionar pessoa.'}</li>`;
+  renderFicha(tl); renderHero();
+}
+function abrirFicha(id){ _fichaId=id; document.body.classList.add('ficha-aberta'); renderPeople(); if(window.innerWidth<=900) window.scrollTo(0,0); }
+function fecharFicha(){ document.body.classList.remove('ficha-aberta'); }
+function mudarFicha(f){ const p=state.people.find(x=>x.id===_fichaId); if(!p) return; const foco=document.activeElement?.id, y=window.scrollY; f(p); save(); renderSchedule(); renderPeople(); window.scrollTo(0,y); if(foco) document.getElementById(foco)?.focus({preventScroll:true}); }
+function alternarHab(k){ mudarFicha(p=>{ const r=p.restrict||[]; p.restrict=r.includes(k)?r.filter(x=>x!==k):[...r,k]; p._hab=2; }); }
+const familiaDe=p=>p.familia?state.people.filter(q=>q.id!==p.id&&q.familia===p.familia):[];
+const mesmaFamilia=(a,b)=>!!(a&&b&&a.familia&&a.familia===b.familia);
+function porFamilia(id){ if(!id) return; mudarFicha(p=>{ const q=state.people.find(x=>x.id===id), f=p.familia||q.familia||'f'+Date.now().toString(36), junta=[p.familia,q.familia].filter(Boolean); for(const x of state.people) if(x===p||x===q||junta.includes(x.familia)) x.familia=f; }); }
+function tirarFamilia(id){ mudarFicha(p=>{ const f=p.familia, q=state.people.find(x=>x.id===id); q.familia=''; const s=state.people.filter(x=>x.familia===f); if(s.length===1) s[0].familia=''; }); }
+function porAusencia(){
+  const de=document.getElementById('fi-de').value, ate=document.getElementById('fi-ate').value||de, todos=document.getElementById('fi-familia')?.checked;
+  if(!de) return toast('Informe o primeiro dia da ausência',true);
+  if(ate<de) return toast('O último dia vem antes do primeiro',true);
+  mudarFicha(p=>{ for(const q of [p,...(todos?familiaDe(p):[])]) if(!(q.ausencias||[]).some(a=>a.de===de&&a.ate===ate)) q.ausencias=[...(q.ausencias||[]),{de,ate}].sort((a,b)=>a.de.localeCompare(b.de)); });
+  toast('Ausência marcada');
+}
+function renderFicha(tl){
+  const e=document.getElementById('ppl-ficha'); if(!e) return;
+  const p=state.people.find(x=>x.id===_fichaId); if(!p){ e.innerHTML=''; return; }
+  const h=hojeISO(), l=[...(tl[p.id]||[])].reverse(), nm=l.filter(x=>x.n!==undefined&&!x.mec).length, fam=familiaDe(p), aus=(p.ausencias||[]).map((a,i)=>({...a,i})).filter(a=>a.ate>=h), rest=state.people.filter(q=>q.id!==p.id&&!fam.includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+  const cx=(id,on,t,f)=>`<label class="caixa"><input type="checkbox" id="${id}" ${on?'checked':''} onchange="${f}"><span>${t}</span></label>`;
+  e.innerHTML=`<button type="button" class="voltar" onclick="fecharFicha()">Voltar para a lista</button>
+  <div class="ficha-topo"><div><h2>${esc(p.name)}</h2><p>${ROLES[p.role].label}. ${nm?(nm===1?'1 parte':nm+' partes'):'Nenhuma parte'} em ${MES_NOME[+mesKey().slice(5)].toLowerCase()}.</p></div><div class="ficha-acoes"><button type="button" class="btn ghost" onclick="gerarConvite('${p.id}')">Mandar convite</button><button type="button" class="btn" onclick="openPersonModal('${p.id}')">Editar</button></div></div>
+  ${nomeRepetido(p)?'<p class="nota-ruim">Há outra ficha com este mesmo nome. Se forem pessoas diferentes, mude um dos nomes para não confundir. Se for a mesma, remova a que não tem partes.</p>':''}
+  ${p.pausada?'<p class="nota-ruim">Em pausa: não aparece nas listas nem nas sugestões. O histórico continua guardado.</p>':''}
+  <section><h3>O que pode fazer</h3><div class="habs">${HABS.map(([t,hs])=>{ const v=hs.filter(([k])=>podeHab(p,k)); return v.length?`<div><h4>${t}</h4>${v.map(([k,n])=>cx('hab-'+k,(p.restrict||[]).includes(k),n,`alternarHab('${k}')`)).join('')}</div>`:''; }).join('')}</div></section>
+  <div class="ficha-duas"><section><h3>Partes</h3>${l.length?`<ul class="linhas">${l.slice(0,8).map(x=>`<li><span>${diaMes(x.seg)}</span><span><i class="c-${x.cor}"></i>${esc(x.rot)}</span></li>`).join('')}</ul>`:'<p>Nada nos últimos 3 meses.</p>'}</section>
+  <section><h3>Ausências</h3>${aus.length?`<ul class="linhas">${aus.map(a=>`<li><span>${diaMes(a.de)} a ${diaMes(a.ate)}</span><button type="button" class="tirar" aria-label="Tirar ausência de ${diaMes(a.de)}" onclick="mudarFicha(p=>p.ausencias.splice(${a.i},1))">Tirar</button></li>`).join('')}</ul>`:'<p>Nenhuma marcada.</p>'}
+    <div class="aus-nova"><label>Do dia<input type="date" id="fi-de"></label><label>Até o dia<input type="date" id="fi-ate"></label></div>${fam.length?'<label class="caixa"><input type="checkbox" id="fi-familia" checked><span>Vale para a família toda</span></label>':''}<button type="button" class="btn ghost" onclick="porAusencia()">Marcar ausência</button></section>
+  <section><h3>Família</h3><p>Pessoas da mesma casa. Vale para ajudante de outro sexo e para marcar a ausência de todos.</p>${fam.length?`<ul class="linhas">${fam.map(q=>`<li><span>${esc(q.name)}</span><button type="button" class="tirar" aria-label="Tirar ${esc(q.name)} da família" onclick="tirarFamilia('${q.id}')">Tirar</button></li>`).join('')}</ul>`:''}<select id="fi-fam" aria-label="Juntar à família" onchange="porFamilia(this.value)"><option value="">Juntar alguém à família</option>${rest.map(q=>`<option value="${q.id}">${esc(q.name)}</option>`).join('')}</select></section>
+  <section><h3>Participação</h3><label class="campo-f">Reuniões em que pode ajudar<select id="fi-reu" onchange="mudarFicha(p=>p.reunioes=this.value)">${[['','As duas'],['mds','Só meio de semana'],['fds','Só fim de semana']].map(([v,t])=>`<option value="${v}" ${v===(p.reunioes||'')?'selected':''}>${t}</option>`).join('')}</select></label>
+    <button type="button" class="btn ghost" id="fi-pausa" onclick="mudarFicha(p=>p.pausada=!p.pausada)">${p.pausada?'Voltar ao rodízio':'Pausar'}</button> <button type="button" class="link-perigo" onclick="deletePerson('${p.id}')">Remover pessoa</button></section></div>`;
+}
+function openPersonModal(id=null){
+  editingId=id; const p=id?state.people.find(x=>x.id===id):null, g=k=>document.getElementById(k);
+  g('pm-title').textContent=id?'Editar pessoa':'Adicionar pessoa'; g('pm-name').value=p?.name||''; g('pm-email').value=p?.email||''; g('pm-role').value=p?.role||'publisher';
+  g('pm-tel').value=id?telBonito(_tel[id]):''; g('pm-tel').disabled=!_telOk; g('pm-tel-nota').textContent=_telOk?'Só administradores veem. O "Avisar" abre direto na conversa da pessoa.':'Para guardar telefones, publique antes as regras novas do banco.';
+  g('person-modal-bg').classList.add('open'); setTimeout(()=>g('pm-name').focus(),80);
+}
+function savePersonModal(){
+  const g=k=>document.getElementById(k).value.trim(), name=g('pm-name'), novo=!editingId; if(!name) return toast('Informe um nome',true);
+  const tel=g('pm-tel').replace(/\D/g,''); if(tel&&!/^(55)?\d{10,11}$/.test(tel)) return toast('Telefone com DDD, por exemplo 17 99999-0000',true);
+  const id=editingId||'p'+Date.now().toString(36), d={name,email:g('pm-email').toLowerCase(),role:document.getElementById('pm-role').value};
+  if(novo) state.people.push({id,...d,unavail:[],ausencias:[],restrict:[],_hab:2}); else Object.assign(state.people.find(x=>x.id===id),d);
+  save(); closePersonModal(); salvarTel(id,tel); _fichaId=id; if(novo) document.body.classList.add('ficha-aberta');
+  renderPeople(); renderSchedule(); toast(novo?'Pessoa adicionada. Marque o que ela pode fazer.':'Salvo');
+}
+/* Telefones: ficam numa coleção que só administradores leem, fora da ficha e do backup */
+let _tel={}, _telOk=false;
+const telBonito=t=>{ t=String(t||'').replace(/^55(?=\d{10,11}$)/,''); return t.length>9?`(${t.slice(0,2)}) ${t.slice(2,-4)}-${t.slice(-4)}`:t; };
+async function carregarTelefones(){
+  _tel={}; _telOk=false; if(!isAdminUser||_areas||!window._fb) return;
+  try{ const q=await window._fb.getDocs(window._fb.collection(window._fb.fbDb,`congregacoes/${currentCongId}/contatos`)); for(const d of q.docs) _tel[d.id]=d.data().tel||''; _telOk=true; }catch(e){ console.warn('[Cronos] telefones:',e.code||e); }
+}
+async function salvarTel(id,tel){
+  if(!_telOk||(tel||'')===(_tel[id]||'')) return;
+  const {fbDb,doc,setDoc,deleteDoc}=window._fb, ref=doc(fbDb,`congregacoes/${currentCongId}/contatos/${id}`), antes=_tel[id];
+  _tel[id]=tel; try{ if(tel) await setDoc(ref,{tel}); else await deleteDoc(ref); }catch(e){ _tel[id]=antes; toast('⚠ O telefone não foi salvo ('+(e.code||e.message)+')',true); }
+}
+function abrirZap(id,texto){ const t=_tel[id]; window.open(`https://wa.me/${t?(t.length>11?t:'55'+t):''}?text=`+encodeURIComponent(texto),'_blank'); }
+
+/* ════════════════════════════════════════
+   CONFIGURAÇÕES
+════════════════════════════════════════ */
+let _cfgSec='reuniao', _acessos=null;
+function abrirCfg(s){ _cfgSec=s; renderCfg(); if(window.innerWidth<=900) window.scrollTo(0,0); }
+function escolherDia(k,v){ state[k]=v; saveCfg(); renderCfg(); }
+function renderCfg(){
+  const g=k=>document.getElementById(k);
+  document.querySelectorAll('.cfg-nav button').forEach(b=>{ const on=b.dataset.sec===_cfgSec; b.classList.toggle('active',on); if(on) { b.setAttribute('aria-current','page'); const nv=b.parentNode; nv.scrollLeft=b.offsetLeft-nv.offsetLeft-60; } else b.removeAttribute('aria-current'); });
+  document.querySelectorAll('.cfg-sec').forEach(s=>s.hidden=s.dataset.sec!==_cfgSec);
+  for(const [id,v] of [['cfg-cong',state.congregacao||''],['cfg-start',state.startTime||'19:00'],['cfg-descanso',String(state.descanso||0)]]) if(document.activeElement!==g(id)) g(id).value=v;
+  g('cfg-dia').value=state.diaReuniao??''; g('cfg-mec-unico').checked=!!state.mecUnico;
+  const dias=(k,at)=>[1,2,3,4,5].map(d=>`<button type="button" aria-pressed="${String(d)===String(at)}" onclick="escolherDia('${k}','${d}')">${DIAS_SEMANA[d].slice(0,3)}</button>`).join('');
+  g('cfg-dias').innerHTML=dias('diaReuniao',state.diaReuniao??''); g('cfg-visita').innerHTML=dias('diaVisita',diaVisita());
+  g('cfg-funcoes').innerHTML=(state.mecFuncoes?.length?state.mecFuncoes:MEC_PADRAO).map((f,i)=>`<li><label class="caixa"><input type="checkbox" id="mf-u${i}" ${f.usar?'checked':''} onchange="mudarFuncao(${i},'usar',this.checked)"><span class="sr">Usar ${esc(f.nome)}</span></label><input type="text" id="mf-n${i}" aria-label="Nome da função" value="${esc(f.nome)}" onchange="mudarFuncao(${i},'nome',this.value)"><select id="mf-q${i}" aria-label="Pessoas por reunião" onchange="mudarFuncao(${i},'qtd',+this.value)">${[1,2,3,4].map(q=>`<option value="${q}" ${q===f.qtd?'selected':''}>${q===1?'1 pessoa':q+' pessoas'}</option>`).join('')}</select></li>`).join('');
+  renderEventsList(); if(_cfgSec==='acesso') renderAdminPanel(); renderHero();
+}
+function mudarFuncao(i,k,v){ const l=copia(state.mecFuncoes?.length?state.mecFuncoes:MEC_PADRAO); if(k==='nome'&&!String(v).trim()){ renderCfg(); return; } l[i][k]=k==='nome'?String(v).trim():v; if(!l.some(f=>f.usar)){ toast('Deixe pelo menos uma função',true); renderCfg(); return; } state.mecFuncoes=l; save(); renderCfg(); }
+const diaVisita=()=>state.diaVisita||'2';
+function saveCfg(){
+  state.congregacao=document.getElementById('cfg-cong').value.trim(); state.startTime=document.getElementById('cfg-start').value.trim();
+  state.descanso=+document.getElementById('cfg-descanso').value||0; state.mecUnico=document.getElementById('cfg-mec-unico').checked;
+  save(); updateHeaderCong(); renderHero();
+}
+const COR_EVENTO={visit:'s',cancel:'f',celebracao:'v'};
+function renderEventsList(){
+  const el=document.getElementById('events-list'); if(!el) return;
+  const ano=mesKey().slice(0,4), evs=(state.events||[]).map((e,i)=>({...e,i})), txt={visit:'O estudo bíblico dá lugar ao discurso de serviço',cancel:'Sem reunião do meio nem do fim de semana',celebracao:'Sem reunião do meio de semana'};
+  const pos=d=>{ const x=new Date(d+'T12:00:00'); return (x-new Date(ano+'-01-01T12:00:00'))/(864e5*365)*100; };
+  document.getElementById('cfg-ano').innerHTML=`<div class="ano">${Array.from({length:12},()=>'<i></i>').join('')}${evs.filter(e=>e.date.startsWith(ano)).map(e=>`<b class="e-${COR_EVENTO[e.type]||'f'}" style="left:${pos(e.date).toFixed(2)}%" title="${esc(e.name)}"></b>`).join('')}</div><div class="ano-m">${MES_NOME.slice(1).map(m=>`<span>${m.slice(0,3).toLowerCase()}</span>`).join('')}</div>`;
+  document.getElementById('cfg-ano-t').textContent='Datas especiais de '+ano;
+  el.innerHTML=evs.length?`<ul class="linhas datas">${evs.map(e=>`<li><i class="e-${COR_EVENTO[e.type]||'f'}"></i><b>${diaMes(e.date)} a ${diaMes(maisDias(e.date,6))}/${maisDias(e.date,6).slice(0,4)}</b><span>${esc(e.name)}<small>${txt[e.type]||txt.cancel}</small></span><button type="button" class="tirar" aria-label="Tirar ${esc(e.name)}" onclick="removeEvent(${e.i})">Tirar</button></li>`).join('')}</ul>`:'<p>Nenhuma data marcada.</p>';
+}
+function addEvent(){
+  const type=document.getElementById('ev-type').value, date=document.getElementById('ev-date').value, name=document.getElementById('ev-name').value.trim()||NOME_EVENTO[type];
+  if(!date) return toast('Escolha um dia da semana do evento',true);
+  const seg=segundaDe(date); state.events=[...(state.events||[]).filter(e=>e.date!==seg),{name,date:seg,type}].sort((a,b)=>a.date.localeCompare(b.date));
+  aplicarEventos(); save(); renderEventsList(); renderSchedule(); document.getElementById('ev-name').value=document.getElementById('ev-date').value=''; toast('Data adicionada');
+}
+
+/* ── Quem tem acesso ── */
+const AREAS={mecanicas:'Só mecânicas e limpeza',campo:'Só campo'};
+const areasDe=(c,email)=>{ const a=(c?.equipe||{})[String(email||'').toLowerCase()]; return Array.isArray(a)?a.filter(x=>AREAS[x]):[]; };
+let _areas=null; // null = administra tudo; lista = só essas áreas
+const podeParte=k=>!_areas||(k==='mec'&&_areas.includes('mecanicas'))||(k==='campo'&&_areas.includes('campo'));
+const telasDaArea=()=>[...(_areas.includes('mecanicas')?['mecanicas','limpeza']:[]),...(_areas.includes('campo')?['campo']:[])];
+function aplicarAreas(){
+  document.body.classList.toggle('por-area',!!_areas); if(!_areas) return;
+  const t=telasDaArea(); document.querySelectorAll('nav.tabs button[data-view]').forEach(b=>{ if(!t.includes(b.dataset.view)) b.style.display='none'; });
+  document.querySelectorAll('.menu-lista .so-admin').forEach(b=>{ if(!/undo\(|toggleTheme/.test(b.getAttribute('onclick')||'')&&!(t.includes('limpeza')&&/limpeza/.test(b.getAttribute('onclick')||''))) b.style.display='none'; });
+  switchView(t[0]);
+}
+async function renderAdminPanel(){
+  if(!isAdminUser||_areas||!currentCongId||!window._fb) return;
+  const {fbDb,doc,getDoc,getDocs,collection}=window._fb, C=`congregacoes/${currentCongId}/`, eu=(currentUser?.email||'').toLowerCase();
+  const cd=await getDoc(doc(fbDb,C+'config/config')), c=cd.exists()?cd.data():{}, admins=c.admins||[], eq=Object.entries(c.equipe||{}).filter(([,a])=>a?.length);
+  const nomeDe=e=>state.people.find(p=>(p.email||'').toLowerCase()===e.toLowerCase())?.name||'', lin=(t,s,x,b)=>`<li><span><b>${esc(t)}</b>${s?`<small>${esc(s)}</small>`:''}</span><span>${esc(x)}</span>${b}</li>`;
+  const tirar=(f,q)=>`<button type="button" class="btn ghost sm" aria-label="Tirar acesso de ${esc(q)}" onclick="${f}">Tirar acesso</button>`;
+  document.getElementById('admin-admins-list').innerHTML=`<ul class="linhas acesso">${admins.map(e=>lin(nomeDe(e)||e,nomeDe(e)?e:'','Altera tudo',e.toLowerCase()===eu?'<span>Você</span>':tirar(`adminRemoveAdmin('${esc(e)}')`,e))).join('')}${eq.map(([e,a])=>lin(nomeDe(e)||e,nomeDe(e)?e:'',a.map(x=>AREAS[x]).join(', '),tirar(`tirarArea('${esc(e)}')`,e))).join('')}</ul>`;
+  let m=[], pend=[], erro='';
+  try{ m=(await getDocs(collection(fbDb,C+'membros'))).docs.map(d=>({id:d.id,...d.data()})); pend=(await getDocs(collection(fbDb,C+'convites'))).docs.map(d=>({id:d.id,...d.data()})).filter(x=>!x.usado&&x.expiraEm&&new Date(x.expiraEm)>new Date()); }catch(e){ erro='<p class="nota-ruim">Não consegui ler a lista de convites.</p>'; }
+  const dia=s=>s?diaMes(String(s).slice(0,10)):'';
+  document.getElementById('admin-pub-list').innerHTML=erro+(m.length||pend.length?`<ul class="linhas acesso">${m.map(x=>lin(personName(x.pessoaId)||'Pessoa removida',x.email+(x.desde?`, entrou em ${dia(x.desde)}`:''),'Só vê',tirar(`tirarAcesso('${esc(x.id)}')`,x.email))).join('')}${pend.map(x=>lin(x.nome||'Convite','Convite enviado, ainda não abriu',`Vale até ${dia(x.expiraEm)}`,`<button type="button" class="btn ghost sm" aria-label="Cancelar convite de ${esc(x.nome||'')}" onclick="cancelarConvite('${esc(x.id)}')">Cancelar</button>`)).join('')}</ul>`:erro?'':'<p>Ninguém entrou por convite ainda.</p>');
+  _acessos={adm:admins.length,eq:eq.length,ver:m.length}; renderHero();
+}
+async function cancelarConvite(id){ if(!confirm('Cancelar este convite? O link deixa de funcionar.')) return; try{ await window._fb.deleteDoc(window._fb.doc(window._fb.fbDb,`congregacoes/${currentCongId}/convites/${id}`)); toast('Convite cancelado'); }catch(e){ toast('Não consegui cancelar: '+(e.code||e.message),true); } renderAdminPanel(); }
+async function gravarEquipe(f){
+  const {fbDb,doc,getDoc,setDoc}=window._fb, ref=doc(fbDb,`congregacoes/${currentCongId}/config/config`), d=await getDoc(ref), eq={...(d.data()?.equipe||{})};
+  f(eq); await setDoc(ref,{equipe:eq},{mergeFields:['equipe']});
+}
+async function darAcesso(){
+  const tipo=document.getElementById('acesso-tipo').value, campo=document.getElementById('admin-new-admin'), email=campo.value.trim().toLowerCase();
+  if(tipo==='tudo') return adminAddAdmin().then(()=>linkDeEntrada());
+  if(!/^\S+@\S+$/.test(email)) return toast('E-mail inválido',true);
+  try{
+    const c=(await window._fb.getDoc(window._fb.doc(window._fb.fbDb,`congregacoes/${currentCongId}/config/config`))).data();
+    if((c.admins||[]).some(a=>a.toLowerCase()===email)) return toast('Este e-mail já administra tudo. Tire o acesso antes de limitar.',true);
+    await gravarEquipe(eq=>{ eq[email]=[...new Set([...(eq[email]||[]),tipo])]; }); campo.value=''; toast('Acesso dado. Agora mande o link de entrada.'); linkDeEntrada();
+  }catch(e){ toast('Não consegui dar o acesso: '+(e.code||e.message),true); }
+  await renderAdminPanel();
+}
+async function tirarArea(email){ if(!confirm(`Tirar o acesso de ${email}?`)) return; try{ await gravarEquipe(eq=>{ delete eq[email]; }); toast('Acesso retirado'); }catch(e){ toast('Não consegui tirar: '+(e.code||e.message),true); } renderAdminPanel(); }
+function linkDeEntrada(){ document.getElementById('acesso-link').hidden=false; }
+
+/* ════════════════════════════════════════
+   ESCALA DO MÊS
+════════════════════════════════════════ */
+let _escFiltro='', _escSem=0;
+function filtrarEscala(k){ _escFiltro=k; renderEscala(); }
+function gruposDaEscala(){
+  const tl=linhaDoTempo(), segs=state.weeks.map((w,n)=>w.DATA?segundaDaSemana(n):null), ult=segs.filter(Boolean).pop()||primeiraSegunda(), hs=segundaDe(hojeISO()), ref=hs<primeiraSegunda()?primeiraSegunda():hs>ult?ult:hs, g=[[],[],[],[]];
+  for(const p of state.people){
+    const l=tl[p.id]||[], mes=l.filter(x=>x.n!==undefined), pt=mes.filter(x=>!x.mec).length, mc=mes.length-pt, ant=l.filter(x=>x.n===undefined).pop();
+    const fora=p.pausada||!habsDe(p).length, x={p,l,mes,ant:ant?ant.seg:'', txt:mes.length?[pt?(pt===1?'1 parte':pt+' partes'):'',mc?(mc===1?'1 mecânica':mc+' mecânicas'):''].filter(Boolean).join(' e '):p.pausada?'Em pausa':fora?'Sem habilitação':ant?`Sem parte ${haSemanas(Math.max(1,semanasEntre(ant.seg,ref)))}`:'Nada nos últimos 3 meses'};
+    g[mes.length?(pt>2?2:1):fora?3:0].push(x);
+  }
+  const nome=(a,b)=>a.p.name.localeCompare(b.p.name,'pt-BR');
+  g[0].sort((a,b)=>a.ant.localeCompare(b.ant)||nome(a,b)); g[1].sort((a,b)=>a.mes.length-b.mes.length||nome(a,b)); g[2].sort((a,b)=>b.mes.length-a.mes.length||nome(a,b)); g[3].sort(nome);
+  return g;
+}
+function renderEscala(){
+  const c=document.getElementById('escala-container'); if(!c) return;
+  const q=semAcento(document.getElementById('escala-busca')?.value||'').trim(), ns=[0,1,2,3,4].filter(n=>state.weeks[n].DATA), ini=maisDias(primeiraSegunda(),-56);
+  document.getElementById('escala-filtros').innerHTML=botoesFiltro(_escFiltro,'filtrarEscala');
+  if(!ns.length){ c.innerHTML='<p class="vazio-msg">Este mês ainda não tem semanas. Importe a apostila na aba Reunião.</p>'; renderHero(); return; }
+  const g=gruposDaEscala().map(l=>l.filter(x=>(!_escFiltro||x.p.role===_escFiltro)&&(!q||semAcento(x.p.name).includes(q))));
+  const bt=x=>`<button type="button" class="ec" onclick="${x.mec?`irParaMec(${x.n},'${x.r}','${x.f}')`:`irParaParte(${x.n},'${x.tag}',${x.par?`'${x.par}'`:'null'})`}"><i class="c-${x.cor}"></i><span><em>${esc(rotuloCurto(state.weeks[x.n],x.n))}</em>${esc(x.rot)}${x.par==='b'?' (ajudante)':''}</span></button>`;
+  const li=(x,r)=>`<li class="elin"><button type="button" class="enome" onclick="irParaFicha('${x.p.id}')"><b>${esc(x.p.name)}</b> <em>${PAPEL[x.p.role]}</em><small class="${r?'ruim':''}">${esc(x.txt)}</small></button>${tira(x.l,ini,8)}${ns.map(n=>`<div>${x.mes.filter(m=>m.n===n).map(bt).join('')}</div>`).join('')}</li>`;
+  const gr=(t,l,r)=>l.length?`<h3>${t} <span>${l.length}</span></h3><ul>${l.map(x=>li(x,r)).join('')}</ul>`:'';
+  c.style.setProperty('--sem',ns.length);
+  c.innerHTML=`<div class="elin etopo"><span></span><b>Dois meses antes</b>${ns.map(n=>`<b>${esc(rotuloCurto(state.weeks[n],n))}</b>`).join('')}</div>`+(gr('Sem parte neste mês',g[0],1)+gr('Uma ou duas partes',g[1])+gr('Três partes ou mais',g[2])+gr('Fora do rodízio',g[3],1)||'<p class="vazio-msg">Ninguém com esse nome ou filtro.</p>')+LEGENDA;
+  renderHero();
+}
+function irParaParte(n,tag,par){ activeWeek=n; switchView('schedule'); renderSchedule(); abrirPainel({t:'parte',n,tag,par}); }
+function irParaMec(n,r,f){ activeWeek=n; switchView('mecanicas'); abrirPainel({t:'mec',n,r,f}); }
+function irParaFicha(id){ switchView('people'); abrirFicha(id); }
+function folhaSimples(titulo,corpo){
+  const j=window.open('','_blank','width=900,height=700'); if(!j) return toast('O navegador bloqueou a janela de impressão. Permita pop-ups para este site.',true);
+  j.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(titulo)}</title><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;font-size:10pt;color:#000;padding:8mm}h1{font-size:15pt}h2{font-size:10pt;font-weight:normal;margin:2pt 0 10pt}table{width:100%;border-collapse:collapse;margin-bottom:9pt}tr{break-inside:avoid}th,td{border:1px solid #777;padding:4pt 6pt;text-align:left;vertical-align:top}th{background:#e8e8e8;font-size:9pt}caption{text-align:left;font-weight:bold;font-size:11pt;padding:3pt 0}@media print{@page{margin:8mm}body{padding:0}}</style></head><body><h1>${esc(titulo)}</h1><h2>${esc(state.congregacao||'')}</h2>${corpo}</body></html>`);
+  j.document.close(); j.focus(); setTimeout(()=>j.print(),500);
+}
+const mesPorExtenso=()=>`${MES_NOME[+mesKey().slice(5)]} de ${mesKey().slice(0,4)}`;
+function printEscala(){
+  const ns=[0,1,2,3,4].filter(n=>state.weeks[n].DATA), l=gruposDaEscala().slice(0,3).flat().filter(x=>x.mes.length).sort((a,b)=>a.p.name.localeCompare(b.p.name,'pt-BR'));
+  folhaSimples('Escala de '+mesPorExtenso(),`<table><tr><th>Nome</th>${ns.map(n=>`<th>${esc(rotuloCurto(state.weeks[n],n))}</th>`).join('')}</tr>${l.map(x=>`<tr><td><b>${esc(x.p.name)}</b></td>${ns.map(n=>`<td>${x.mes.filter(m=>m.n===n).map(m=>esc(m.rot)+(m.par==='b'?' (ajudante)':'')).join('<br>')}</td>`).join('')}</tr>`).join('')}</table>`);
+}
+function printMecanicas(){
+  const fs=funcoesMec(), vs=vagasMec(), ns=[0,1,2,3,4].filter(n=>state.weeks[n].DATA);
+  folhaSimples('Mecânicas de '+mesPorExtenso(),ns.map(n=>{
+    const w=state.weeks[n], ls=linhasMec(n), gi=state.limpeza?.[n]?.grupo, g=gi!=null&&gi!==''?state.grupos?.[gi]:null;
+    return `<table><caption>${esc(w.DATA)}${w._evento?', '+esc(w._evento):''}</caption>${ls.length?`<tr><th></th>${fs.map(f=>`<th>${esc(f.nome)}</th>`).join('')}</tr>${ls.map(l=>`<tr><td>${l.rotulo}</td>${fs.map(f=>`<td>${vs.filter(v=>v.func===f.key).map(v=>esc(personName(state.mecanicas?.[n]?.[l.r]?.[v.key]))).filter(Boolean).join('<br>')||'—'}</td>`).join('')}</tr>`).join('')}`:'<tr><td>Sem reunião</td></tr>'}${g?`<tr><td>Limpeza</td><td colspan="${fs.length}">${esc(g.nome)}${g.membros?.length?': '+esc(g.membros.join(', ')):''}</td></tr>`:''}</table>`;
+  }).join(''));
+}
+
+/* ── Título de cada tela ── */
+function heroDaTela(v){
+  const mes=MES_NOME[+mesKey().slice(5)].toLowerCase(), b=(t,f,c='claro')=>`<button type="button" class="${c}" onclick="${f}">${t}</button>`;
+  if(v==='mecanicas'){ const f=[0,1,2,3,4].reduce((s,n)=>s+vagasAbertas(n).length,0), tem=state.weeks.some(w=>w.DATA); return [!tem?'Mês vazio':f?(f===1?'Falta 1 nome':`Faltam ${f} nomes`):'Escala completa',`Mecânicas de ${mes}, meio e fim de semana`,b('Imprimir','printMecanicas()')+b('Sugerir nomes','sugerirMecanicas()','branco')]; }
+  if(v==='people'){ const n=state.people.length, s=state.people.filter(p=>!p.pausada&&!habsDe(p).length).length, h=hojeISO(), a=state.people.filter(p=>(p.ausencias||[]).some(x=>x.de<=maisDias(h,30)&&x.ate>=h)).length, r=state.people.filter(nomeRepetido).length; return [n===1?'1 pessoa':`${n} pessoas`,[s?`${s} sem habilitação`:'',a?`${a===1?'1 ausente':a+' ausentes'} nos próximos 30 dias`:'',r?`${r} com nome repetido`:''].filter(Boolean).join(', ')||'Todas com habilitação e disponíveis',b('Importar lista',"document.getElementById('import-people-file').click()")+b('Adicionar pessoa','openPersonModal()','branco')]; }
+  if(v==='settings'){
+    if(_cfgSec==='acesso'&&_acessos){ const {adm,eq,ver}=_acessos, t=adm+eq+ver; return [t===1?'1 pessoa tem acesso':`${t} pessoas têm acesso`,[`${adm} ${adm===1?'administra':'administram'}`,eq?`${eq} por área`:'',ver?`${ver} só ${ver===1?'vê':'veem'} as próprias partes`:''].filter(Boolean).join(', '),'']; }
+    const i=parseTime(state.startTime), d=state.diaReuniao; return [`${d!==undefined&&d!==''&&d!==null?DIAS_SEMANA[+d]:'Reunião'}, às ${i===null?'--:--':formatTime(i)}`,`${state.congregacao?'Congregação '+state.congregacao.replace(/^congrega[çc][ãa]o\s+/i,'')+'. ':''}${i===null?'':'Termina até '+formatTime(i+105)+'.'}`,''];
+  }
+  if(v==='escala'){ const g=gruposDaEscala(), n=g[0].length; return [!state.weeks.some(w=>w.DATA)?'Mês vazio':n?(n===1?'1 pessoa sem parte':`${n} pessoas sem parte`):'Todos têm parte',`${g[1].length} com uma ou duas, ${g[2].length} com três ou mais`,b('Imprimir a escala','printEscala()','branco')]; }
+  return null;
 }
 
 /* ════════════════════════════════════════
