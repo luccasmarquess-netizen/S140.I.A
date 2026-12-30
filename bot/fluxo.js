@@ -36,10 +36,16 @@ export function criarFluxo({ db, congregacao, sock, eu, log = console.log, dormi
     return 'ok'
   })
 
+  let ultimo = 0 // vale entre um lote e outro: dois lotes seguidos também respeitam a pausa
   async function enviar(fila) {
     let enviados = 0
-    for (const [i, item] of fila.entries()) {
+    for (const item of fila) {
       const ref = confs.doc(item.id)
+      const falta = ultimo ? ultimo + entre(60000, 180000) - Date.now() : 0
+      if (falta > 0) {
+        log(`Aguardando ${Math.ceil(falta / 1000)}s antes do próximo...`)
+        await dormir(falta)
+      }
       const vez = await reservar(item)
       if (vez !== 'ok') { log(`Pulando ${item.nome}: ${vez === 'mudou' ? 'a designação mudou agora. Rode de novo para ver o texto novo.' : 'saiu da fila.'}`); continue }
       let jid
@@ -59,6 +65,7 @@ export function criarFluxo({ db, congregacao, sock, eu, log = console.log, dormi
         continue
       }
       try {
+        ultimo = Date.now()
         const m = await sock().sendMessage(jid, { text: item.texto })
         await ref.update({ envio: 'enviado', enviadoEm: agora(), mensagemId: m?.key?.id || '', erro: '' })
         enviados++
@@ -67,13 +74,48 @@ export function criarFluxo({ db, congregacao, sock, eu, log = console.log, dormi
         // Pode ter saído: fica "enviando", e o Cronos pede para conferir
         log(`${item.nome}: não sei se a mensagem saiu. Confira no WhatsApp e acerte no Cronos. (${e.message})`)
       }
-      if (i < fila.length - 1) {
-        const s = entre(60, 180)
-        log(`Aguardando ${s}s antes do próximo...`)
-        await dormir(s * 1000)
-      }
     }
     return enviados
+  }
+
+  /* Bot aberto: percebe quem entrou na fila e pergunta antes de cada lote.
+     perguntar(lote) devolve true só com o seu ok. Quem você deixou para depois não é perguntado de novo,
+     a não ser que volte para a fila ou que o texto mude. Devolve a função que para de acompanhar. */
+  function acompanhar({ perguntar, conectado = () => true, esperaMs = 15000, religarMs = 30000 }) {
+    const vistos = new Set()
+    const marca = (p) => [p.id, p.naFilaEm, p.texto].join('|')
+    let relogio, ocupado = false, denovo = false, parou = false, soltar = () => {}
+    // Espera um pouco: vários cliques seguidos no Cronos viram um lote só
+    const agendar = (ms = esperaMs) => { if (!parou) { clearTimeout(relogio); relogio = setTimeout(rodar, ms) } }
+    async function rodar() {
+      if (parou) return
+      if (ocupado) { denovo = true; return }
+      if (!conectado()) return agendar()
+      ocupado = true
+      try {
+        const { fila, semTelefone, passadas } = await listar()
+        const avisar = (l, t) => { const n = l.filter((p) => !vistos.has(marca(p))); n.forEach((p) => vistos.add(marca(p))); if (n.length) log(`${t}: ${n.map((p) => p.nome).join(', ')}`) }
+        avisar(semTelefone, 'Sem telefone completo na ficha')
+        avisar(passadas, 'De semanas que já passaram, não envio')
+        const lote = fila.filter((p) => !vistos.has(marca(p)))
+        if (lote.length) {
+          if (await perguntar(lote)) await enviar(lote)
+          else lote.forEach((p) => vistos.add(marca(p)))
+          denovo = true // pode ter entrado alguém enquanto isso
+        }
+      } catch (e) {
+        log('Não consegui ver a fila, tento de novo:', e.message)
+        agendar(religarMs)
+      }
+      ocupado = false
+      if (denovo) { denovo = false; agendar() }
+    }
+    const ouvir = () => {
+      if (parou) return
+      soltar = confs.where('envio', '==', 'fila').onSnapshot(() => agendar(), (e) => { log('Perdi o contato com a fila, religando:', e.message); setTimeout(ouvir, religarMs) })
+    }
+    ouvir()
+    return () => { parou = true; clearTimeout(relogio); soltar() }
   }
 
   async function abertas() {
@@ -119,5 +161,5 @@ export function criarFluxo({ db, congregacao, sock, eu, log = console.log, dormi
     } else await avisarLuccas(`❓ Confira no Cronos a resposta de ${nomes} (semana de ${semanas}): "${texto}"`)
   }
 
-  return { listar, enviar, receber, abertas }
+  return { listar, enviar, receber, abertas, acompanhar }
 }
