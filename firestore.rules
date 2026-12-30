@@ -1,0 +1,74 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function logado() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    // Administrador: o e-mail está na lista da congregação
+    function isAdmin(congId) {
+      return logado() &&
+        exists(/databases/$(database)/documents/congregacoes/$(congId)/config/config) &&
+        get(/databases/$(database)/documents/congregacoes/$(congId)/config/config).data.admins
+          .hasAny([request.auth.token.email, request.auth.token.email.lower()]);
+    }
+    // Acesso por área: o e-mail está em "equipe" com a área liberada ('mecanicas' ou 'campo')
+    function temArea(congId, areas) {
+      return logado() &&
+        exists(/databases/$(database)/documents/congregacoes/$(congId)/config/config) &&
+        get(/databases/$(database)/documents/congregacoes/$(congId)/config/config).data
+          .get('equipe', {}).get(request.auth.token.email.lower(), []).hasAny(areas);
+    }
+    // Quem pode ler: administrador, quem cuida de uma área e quem entrou por convite
+    function isMembro(congId) {
+      return logado() && (isAdmin(congId) || temArea(congId, ['mecanicas', 'campo']) ||
+        exists(/databases/$(database)/documents/congregacoes/$(congId)/membros/$(request.auth.uid)));
+    }
+
+    // Cada usuário acessa só o próprio documento
+    match /usuarios/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /congregacoes/{congId} {
+      match /config/config {
+        allow read: if isMembro(congId);
+        // Congregação nova: quem cria precisa estar na própria lista
+        allow create: if logado() && request.resource.data.admins.hasAny([request.auth.token.email]);
+        allow update: if isAdmin(congId) && request.resource.data.admins.size() > 0;
+      }
+      match /pessoas/{id}     { allow read: if isMembro(congId); allow write: if isAdmin(congId); }
+      match /programacao/{id} { allow read: if isMembro(congId); allow write: if isAdmin(congId); }
+      match /mecanicas/{id}   { allow read: if isMembro(congId); allow write: if isAdmin(congId) || temArea(congId, ['mecanicas']); }
+      match /campo/{id}       { allow read: if isMembro(congId); allow write: if isAdmin(congId) || temArea(congId, ['campo']); }
+      // Telefones: só administradores
+      match /contatos/{id}    { allow read, write: if isAdmin(congId); }
+      // Fila do bot e respostas das pessoas: só administradores
+      match /confirmacoes/{id} { allow read, write: if isAdmin(congId); }
+
+      // Convite: só o administrador cria. Quem tem o link usa uma vez, dentro do prazo.
+      match /convites/{token} {
+        allow get: if logado();
+        allow list, create, delete: if isAdmin(congId);
+        allow update: if isAdmin(congId) || (logado() &&
+          resource.data.usado == false && resource.data.expira > request.time &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usado', 'usadoPor', 'usadoEm']) &&
+          request.resource.data.usado == true && request.resource.data.usadoPor == request.auth.token.email);
+      }
+
+      // Membro: nasce junto com o uso do convite. O administrador pode tirar o acesso.
+      match /membros/{uid} {
+        function convite(t) { return /databases/$(database)/documents/congregacoes/$(congId)/convites/$(t); }
+        allow read: if isAdmin(congId) || (logado() && request.auth.uid == uid);
+        allow delete: if isAdmin(congId);
+        allow create, update: if logado() && request.auth.uid == uid &&
+          request.resource.data.keys().hasOnly(['pessoaId', 'email', 'convite', 'desde']) &&
+          request.resource.data.email == request.auth.token.email &&
+          get(convite(request.resource.data.convite)).data.usado == false &&
+          get(convite(request.resource.data.convite)).data.pessoaId == request.resource.data.pessoaId &&
+          getAfter(convite(request.resource.data.convite)).data.usado == true &&
+          getAfter(convite(request.resource.data.convite)).data.usadoPor == request.auth.token.email;
+      }
+    }
+  }
+}

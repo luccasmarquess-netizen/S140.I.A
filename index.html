@@ -261,6 +261,9 @@ table.t tr:hover td{background:var(--tint)}
 .avisos label>span{min-width:0}.avisos small{display:block;font-size:15px;color:var(--ink2);line-height:1.35}
 .avisos input{width:22px;height:22px;flex:none}.avisos .btn{min-height:44px;flex:none}
 .avisos .atrasado{color:var(--err);font-weight:600}
+.avisos .bot-sim{color:var(--ok);font-weight:600}
+.av-acoes{display:flex;gap:8px;flex:none}.avisos .fila-todos{margin:4px 0 10px}
+@media(max-width:600px){.avisos li:has(.av-acoes .btn+.btn){flex-wrap:wrap}.avisos li:has(.av-acoes .btn+.btn) label{flex-basis:100%}}
 .ausencia{display:flex;align-items:center;justify-content:space-between;font-size:14px;border-bottom:1px solid var(--line);min-height:40px}
 .aus-add{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:8px}.aus-add label{font-size:14px}
 .aus-add input{width:100%;min-width:0}
@@ -1356,11 +1359,8 @@ function atualizarHorariosNaTela(n){
 
 // Segunda-feira da semana n, tirada do rótulo ("11 a 17 de janeiro") e do mês aberto
 function segundaDaSemana(n){
-  const d=parseInt(state.weeks[n]?.DATA); if(!d) return null;
-  const [y,m]=mesKey().split('-').map(Number), dt=new Date(y,m-1,d,12);
-  if(dt.getMonth()!==m-1) return null;
-  dt.setDate(d-((dt.getDay()+6)%7));
-  return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+  const t=state.weeks[n]?.DATA, d=parseInt(t); if(!d||d>31) return null;
+  return dataDaSemana(t,mesKey()); // o nome do mês manda: "30 de novembro a 6 de dezembro" pode estar guardada em dezembro
 }
 function getEventoDaSemana(n){ const s=segundaDaSemana(n); return s ? (state.events||[]).find(e=>e.date===s)||null : null; }
 
@@ -4173,11 +4173,13 @@ function designacoesDaPessoa(w,id){
   return r;
 }
 function quandoTexto(n){ const d=diasDaReuniao(n); return d&&d[0]===d[1]?`${DIAS_SEMANA[new Date(d[0]+'T12:00:00').getDay()].toLowerCase()}, ${diaMes(d[0])}`:`semana de ${state.weeks[n].DATA}`; }
-function textoAviso(n,id,lembrete=false){
-  const w=state.weeks[n], ds=designacoesDaPessoa(w,id);
-  const linhas=ds.map(d=>[`*${d.rotulo}*${d.min?` (${d.min} min)`:''}${d.hora?`, às ${d.hora}`:''}`,
+function linhasDoAviso(w,id){
+  return designacoesDaPessoa(w,id).map(d=>[`*${d.rotulo}*${d.min?` (${d.min} min)`:''}${d.hora?`, às ${d.hora}`:''}`,
     d.papel==='Ajudante'?`Você é ajudante de ${d.colega||'(a definir)'}`:d.papel==='Estudante'?`Ajudante: ${d.colega||'a definir'}`:'',
     d.trecho?`Trecho: ${d.trecho}`:'', d.cena?`Cena: ${d.cena}`:'', d.licao?`Lição: ${d.licao}`:''].filter(Boolean).join('\n'));
+}
+function textoAviso(n,id,lembrete=false){
+  const linhas=linhasDoAviso(state.weeks[n],id), ds=linhas;
   const nome=personName(id).split(' ')[0];
   if(lembrete){
     const d=diasDaReuniao(n), exato=d&&d[0]===d[1], quando=exato&&d[0]===hojeISO()?'de hoje':exato&&d[0]===maisDias(hojeISO(),1)?'de amanhã':exato?`de ${quandoTexto(n)}`:'desta semana';
@@ -4211,7 +4213,7 @@ function cartaoLembrar(){
   if(mes===mesKey()) w=state.weeks.find((_,i)=>segundaDaSemana(i)===seg);
   else w=(_docsPassados.find(d=>d.mes===mes)?.prog.weeks||[]).find(x=>x.DATA&&dataDaSemana(x.DATA,mes)===seg);
   if(!horaDeLembrar(w,seg)) return '';
-  const falta=pessoasDaSemana(w).filter(id=>situacaoAviso(w,id,'_lembrado')!=='ok').length;
+  const falta=pessoasDaSemana(w).filter(id=>situacaoAviso(w,id,'_lembrado')!=='ok'&&!avisadoPeloBot(w,id,seg,true)).length;
   return falta?`<div class="visita-box cartao-lembrar"><span><b>Reunião desta semana</b><br>${falta===1?'Falta lembrar 1 pessoa':`Falta lembrar ${falta} pessoas`}.</span><button class="btn" onclick="irLembrar()">Lembrar</button></div>`:'';
 }
 async function irLembrar(){
@@ -4221,20 +4223,131 @@ async function irLembrar(){
   _avisosAbertos=true; renderSchedule();
   document.querySelector('.week-panel:not(.hidden) .avisos')?.scrollIntoView({block:'start'});
 }
+/* ── Fila do bot: o Cronos escolhe e escreve, o bot no PC envia e devolve a resposta ──
+   Um documento por pessoa e semana em confirmacoes/{segunda}_{pessoaId}. O telefone não entra aqui. */
+let _conf={}, _filaOcupada=false;
+const idConf=(seg,id)=>seg+'_'+id;
+const refConf=k=>window._fb.doc(window._fb.fbDb,`congregacoes/${currentCongId}/confirmacoes/${k}`);
+const podeFila=()=>!!(isAdminUser&&!_areas&&window._fb&&currentCongId);
+const agoraISO=()=>new Date().toISOString();
+const confDe=(n,id)=>{ const s=segundaDaSemana(n); return s?_conf[idConf(s,id)]||null:null; };
+function textoBot(n,id,pede){
+  const l=linhasDoAviso(state.weeks[n],id), d=diasDaReuniao(n), quando=d&&d[0]===d[1]?`de ${quandoTexto(n)}`:`da semana de ${state.weeks[n].DATA}`, nome=personName(id).split(' ')[0];
+  return pede?`Olá, ${nome}! Você tem ${l.length>1?'designações':'uma designação'} na reunião do meio de semana ${quando}:\n\n${l.join('\n\n')}\n\nVocê vai poder fazer? Por favor, responda SIM ou NÃO.`
+    :`Olá, ${nome}! Passando para lembrar da sua designação na reunião ${quando}:\n\n${l.join('\n\n')}\n\nSe tiver algum imprevisto, me avise.`;
+}
+// k: fila, enviando, conferir, falhou, enviado, sim, nao, rever, mudou
+function situacaoBot(n,id){
+  const c=confDe(n,id); if(!c) return null;
+  if(c.envio==='fila') return {k:'fila',txt:'Na fila do bot'};
+  if(c.envio==='enviando') return Date.now()-Date.parse(c.enviandoEm||0)<300000?{k:'enviando',txt:'Enviando agora'}:{k:'conferir',txt:'O envio parou no meio. Confira no WhatsApp se a mensagem chegou.',ruim:true};
+  if(c.assinatura!==assinaturaAviso(state.weeks[n],id)) return {k:'mudou',txt:'Mudou depois do aviso. Avise de novo.',ruim:true};
+  if(c.envio==='falhou') return {k:'falhou',txt:'O bot não enviou'+(c.erro?`: ${c.erro}`:''),ruim:true};
+  if(c.resposta==='sim') return {k:'sim',txt:'Confirmou'};
+  if(c.resposta==='nao') return {k:'nao',txt:'Recusou'+(c.textoResposta?`: “${c.textoResposta}”`:''),ruim:true};
+  if(c.resposta==='rever') return {k:'rever',txt:`Ver resposta: “${c.textoResposta||''}”`,ruim:true};
+  return {k:'enviado',txt:c.pede?'Enviado pelo bot, sem resposta ainda':'Enviado pelo bot'};
+}
+// Na semana da reunião só vale o que foi enviado nela
+function avisadoPeloBot(w,id,seg,lembrete){
+  const c=_conf[idConf(seg,id)]; if(!c||c.envio!=='enviado'||c.assinatura!==assinaturaAviso(w,id)) return false;
+  return !lembrete||iso(new Date(c.enviadoEm||0))>=seg;
+}
+async function gravarFila(f){
+  if(_filaOcupada) return; _filaOcupada=true;
+  try{ await f(); }
+  catch(e){ console.warn('[Cronos] fila do bot:',e); toast(semPermissao(e)?'⚠ O banco não liberou a fila. Publique as regras novas no Firebase.':'⚠ A fila não foi salva ('+(e.code||e.message||'erro')+')',true); }
+  _filaOcupada=false; _avisosAbertos=true; renderSchedule();
+}
+// Grava só se ninguém mudou o documento no meio: o bot pode estar enviando agora
+async function trocarConf(k,f){
+  const novo=await window._fb.runTransaction(window._fb.fbDb,async tx=>{ const s=await tx.get(refConf(k)), v=f(s.exists()?copia(s.data()):null); if(v) tx.set(refConf(k),v); return v||(s.exists()?copia(s.data()):null); });
+  if(novo) _conf[k]=novo; else delete _conf[k];
+  return novo;
+}
+function montarConf(n,id,antes){
+  const w=state.weeks[n], s=assinaturaAviso(w,id), jaSim=!!antes&&antes.resposta==='sim'&&antes.assinatura===s;
+  return {pessoaId:id,semana:segundaDaSemana(n),rotulo:w.DATA,assinatura:s,texto:textoBot(n,id,!jaSim),pede:!jaSim,envio:'fila',resposta:jaSim?'sim':'',erro:'',textoResposta:'',mensagemId:'',naFilaEm:agoraISO(),respondidoEm:jaSim?antes.respondidoEm||'':''};
+}
+function porNaFila(n,ids){
+  if(!podeFila()||!segundaDaSemana(n)) return;
+  const com=ids.filter(id=>_tel[id]); if(!com.length){ toast('⚠ Falta o telefone na ficha da pessoa',true); return; }
+  return gravarFila(async()=>{
+    const seg=segundaDaSemana(n); let q=0;
+    for(const id of com){
+      const visto=_conf[idConf(seg,id)];
+      const r=await trocarConf(idConf(seg,id),a=>a&&a.envio==='enviando'&&!(visto&&visto.envio==='enviando'&&visto.enviandoEm===a.enviandoEm)?null:montarConf(n,id,a));
+      if(r?.envio==='fila') q++;
+    }
+    toast(`${q===1?'1 pessoa':q+' pessoas'} na fila. Abra o bot no computador para enviar.`);
+  });
+}
+function tirarDaFila(n,id){
+  return gravarFila(async()=>{
+    const k=idConf(segundaDaSemana(n),id), {runTransaction,fbDb}=window._fb;
+    const saiu=await runTransaction(fbDb,async tx=>{ const s=await tx.get(refConf(k)); if(!s.exists()) return true; if(s.data().envio!=='fila') return false; tx.delete(refConf(k)); return true; });
+    if(saiu) delete _conf[k]; else toast('⚠ O bot já começou a enviar',true);
+  });
+}
+function decidirResposta(n,id,resposta){
+  return gravarFila(()=>trocarConf(idConf(segundaDaSemana(n),id),a=>a&&{...a,envio:'enviado',enviadoEm:a.enviadoEm||agoraISO(),resposta,respondidoEm:resposta?agoraISO():''}));
+}
+function trocarQuemRecusou(n,id){
+  const w=state.weeks[n], p=partesDaSemana(w).find(p=>idsDaParte(w,p).includes(id)); if(!p) return;
+  abrirPainel({t:'parte',n,tag:p.tag,par:p.type==='pair'?(w[p.tag]?.b===id?'b':'a'):null});
+}
+// Quem está na fila acompanha a programação: o texto muda junto, e quem perdeu a parte sai
+async function atualizarFila(){
+  if(!podeFila()) return;
+  for(let n=0;n<5;n++){
+    const seg=segundaDaSemana(n); if(!seg) continue;
+    const ids=pessoasDaSemana(state.weeks[n]);
+    for(const c of Object.values(_conf).filter(c=>c.semana===seg&&c.envio==='fila')){
+      const k=idConf(seg,c.pessoaId);
+      if(!ids.includes(c.pessoaId)){
+        const {runTransaction,fbDb}=window._fb;
+        if(await runTransaction(fbDb,async tx=>{ const s=await tx.get(refConf(k)); if(s.exists()&&s.data().envio!=='fila') return false; tx.delete(refConf(k)); return true; })) delete _conf[k];
+      } else {
+        const novo=montarConf(n,c.pessoaId,c);
+        if(novo.texto!==c.texto||novo.assinatura!==c.assinatura) await trocarConf(k,a=>a&&a.envio==='fila'?{...montarConf(n,c.pessoaId,a),naFilaEm:a.naFilaEm}:null);
+      }
+    }
+  }
+}
+function ouvirFila(){
+  if(!podeFila()) return;
+  _ouvintes.push(window._fb.onSnapshot(window._fb.collection(window._fb.fbDb,`congregacoes/${currentCongId}/confirmacoes`),q=>{
+    if(!q.docs) return;
+    const antes=JSON.stringify(_conf); _conf=Object.fromEntries(q.docs.map(d=>[d.id,copia(d.data())]));
+    if(JSON.stringify(_conf)!==antes) redesenhar();
+  },e=>{ _conf={}; console.warn('[Cronos] fila do bot:',e.code||e); }));
+}
+
 let _avisosAbertos=false;
 function blocoAvisos(n){
   const w=state.weeks[n], ids=pessoasDaSemana(w);
   if(!ids.length||!w.DATA) return '';
   const lem=horaDeLembrar(w,segundaDaSemana(n)), campo=lem?'_lembrado':'_avisado';
-  const feitos=ids.filter(id=>situacaoAviso(w,id,campo)==='ok').length, d=diasDaReuniao(n), prazo=d?maisDias(d[0],-21):'';
+  const seg=segundaDaSemana(n), avisado=id=>situacaoAviso(w,id,campo)==='ok'||(!!seg&&avisadoPeloBot(w,id,seg,lem)), sims=ids.filter(id=>situacaoBot(n,id)?.k==='sim').length;
+  const paraFila=podeFila()&&seg?ids.filter(id=>_tel[id]&&!avisado(id)&&!['fila','enviando','conferir','nao','rever'].includes(situacaoBot(n,id)?.k)):[];
+  const acoes=id=>{ const k=situacaoBot(n,id)?.k, b=(t,f,c='')=>`<button type="button" class="btn sm ${c}" onclick="${f}">${t}</button>`, bot=podeFila()&&seg&&_tel[id]?b('Pôr na fila',`porNaFila(${n},['${id}'])`,'ghost'):'';
+    if(k==='fila') return b('Tirar da fila',`tirarDaFila(${n},'${id}')`,'ghost');
+    if(k==='enviando') return '';
+    if(k==='conferir') return b('Já chegou',`decidirResposta(${n},'${id}','')`)+bot;
+    if(k==='rever') return b('Confirmou',`decidirResposta(${n},'${id}','sim')`)+b('Recusou',`decidirResposta(${n},'${id}','nao')`,'ghost');
+    if(k==='nao') return b('Trocar',`trocarQuemRecusou(${n},'${id}')`);
+    return b(lem?'Lembrar':'Avisar',`avisarPessoa(${n},'${id}',${lem})`)+(avisado(id)?'':bot); };
+  const feitos=ids.filter(avisado).length, d=diasDaReuniao(n), prazo=d?maisDias(d[0],-21):'';
   const atrasado=prazo&&prazo<hojeISO()&&feitos<ids.length;
   const situacao=lem?`${feitos} de ${ids.length} lembrados`:`${feitos} de ${ids.length} avisados${prazo&&feitos<ids.length?`. <span class="${atrasado?'atrasado':''}">${atrasado?'O prazo era':'Avisar até'} ${diaMes(prazo)}</span>`:''}`;
+  const conf=sims?`. ${sims===1?'1 confirmou':sims+' confirmaram'}`:'';
   return `<details class="avisos" ${_avisosAbertos?'open':''} ontoggle="_avisosAbertos=this.open">
-    <summary><strong>${lem?'Lembrar as pessoas':'Avisar as pessoas'}</strong><span>${situacao}</span></summary>
+    <summary><strong>${lem?'Lembrar as pessoas':'Avisar as pessoas'}</strong><span>${situacao}${conf}</span></summary>
+    ${paraFila.length?`<button type="button" class="btn fila-todos" onclick="porNaFila(${n},${esc(JSON.stringify(paraFila))})">Enviar pelo bot (${paraFila.length})</button>`:''}
     <p>${lem?'É a semana da reunião. O botão abre o WhatsApp com o lembrete pronto. Escolha o contato e envie.':'O botão abre o WhatsApp com a mensagem pronta. Escolha o contato e envie. As três semanas de antecedência são o prazo das instruções.'}</p>
-    <ul>${ids.map(id=>{ const ok=situacaoAviso(w,id,campo)==='ok', mudou=!ok&&(situacaoAviso(w,id)==='mudou'||situacaoAviso(w,id,campo)==='mudou'), nunca=lem&&!ok&&!mudou&&!situacaoAviso(w,id); return `<li>
-      <label><input type="checkbox" ${ok?'checked':''} onchange="marcarAviso(${n},'${id}',this.checked,${lem})"><span><b>${esc(personName(id))}</b><small>${esc(designacoesDaPessoa(w,id).map(d=>d.rotulo+(d.papel==='Ajudante'?' (ajudante)':'')).join(', '))}</small>${mudou?'<small class="atrasado">Mudou depois do aviso. Avise de novo.</small>':nunca?'<small class="atrasado">Aviso não marcado.</small>':''}</span></label>
-      <button type="button" class="btn sm" onclick="avisarPessoa(${n},'${id}',${lem})">${lem?'Lembrar':'Avisar'}</button></li>`; }).join('')}</ul></details>`;
+    <ul>${ids.map(id=>{ const ok=avisado(id), sb=situacaoBot(n,id), mudou=sb?.k!=='mudou'&&!ok&&(situacaoAviso(w,id)==='mudou'||situacaoAviso(w,id,campo)==='mudou'), nunca=lem&&!ok&&!mudou&&!sb&&!situacaoAviso(w,id); return `<li>
+      <label><input type="checkbox" ${ok?'checked':''} ${ok&&situacaoAviso(w,id,campo)!=='ok'?'disabled title="Enviado pelo bot"':''} onchange="marcarAviso(${n},'${id}',this.checked,${lem})"><span><b>${esc(personName(id))}</b><small>${esc(designacoesDaPessoa(w,id).map(d=>d.rotulo+(d.papel==='Ajudante'?' (ajudante)':'')).join(', '))}</small>${mudou?'<small class="atrasado">Mudou depois do aviso. Avise de novo.</small>':nunca?'<small class="atrasado">Aviso não marcado.</small>':''}${sb?`<small class="${sb.ruim?'atrasado':'bot-'+sb.k}">${esc(sb.txt)}</small>`:podeFila()&&_telOk&&!_tel[id]?'<small>Sem telefone na ficha</small>':''}</span></label>
+      <div class="av-acoes">${acoes(id)}</div></li>`; }).join('')}</ul></details>`;
 }
 
 // Mês esvaziado pelo antigo botão "Arquivar mês"
@@ -4564,6 +4677,7 @@ async function gravarAgora(){
     for(const id of sairam){ await deleteDoc(refP(id)); delete _base.pessoas[id]; }
     _permiteExcluir=false;
     if(outraPessoa){ _ultimo=JSON.stringify(state); gravarLocal(); redesenhar(); }
+    atualizarFila().catch(e=>console.warn('[Cronos] fila do bot:',e.code||e));
     if(mudou()) agendarGravacao(200);
     else { _sujo=false; localStorage.removeItem(PENDENTE_KEY); mostrarStatus('Salvo às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})); }
     return true;
@@ -4617,6 +4731,7 @@ function startRealtimeSync(){
       if(isAdminUser){ gravarLocal(); redesenhar(); } else { renderPublicadorDesignacoes(); }
     },e=>console.warn('[Cronos] onSnapshot',k,e.code||e)));
   }
+  ouvirFila();
   const {fbDb,collection,onSnapshot}=window._fb;
   if(isAdminUser) _ouvintes.push(onSnapshot(collection(fbDb,`congregacoes/${currentCongId}/pessoas`),q=>{
     if(!q.docs || !_carregado) return;
