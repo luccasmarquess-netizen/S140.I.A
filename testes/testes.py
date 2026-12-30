@@ -230,6 +230,15 @@ with sync_playwright() as pw:
     r=E("""(async()=>{delete DB['congregacoes/c1/config/config'].equipe['beto@x.com'];await loadStateFromFirestore();return [isAdminUser,_areas]})()"""); ck('tirou a área: perde a edição',r==[False,None],r)
     ck('sem erros 10',not p.errs,p.errs)
 
+    # telefone na ficha
+    p=page(); E=p.evaluate; E("document.getElementById('lock-screen').style.display='none'")
+    r=E("""(async()=>{const Z=()=>document.querySelector('#ppl-ficha .ficha-zap')?.innerText.replace(/\\s+/g,' ').trim();switchView('people');abrirFicha('p10');const o=[Z()];document.querySelector('.ficha-zap button').click();await sleep(150);o.push(document.activeElement.id);document.getElementById('pm-tel').value='17 99999-1234';savePersonModal();await sleep(200);o.push(Z(),DB['congregacoes/c1/contatos/p10'].tel);
+      const sd=_fb.setDoc;_fb.setDoc=async()=>{throw {code:'permission-denied'}};document.querySelector('.ficha-zap button').click();document.getElementById('pm-tel').value='17 98888-0000';savePersonModal();await sleep(200);_fb.setDoc=sd;o.push(Z());_telOk=false;renderPeople();o.push(Z());_telOk=true;_areas=['mecanicas'];renderPeople();o.push(Z()??null);_areas=null;renderPeople();return o})()"""); ck('ficha: mostra, adiciona e troca o WhatsApp',r==['Adicionar WhatsApp','pm-tel','WhatsApp (17) 99999-1234 Trocar','17999991234','WhatsApp (17) 99999-1234 Trocar','Os telefones não abriram. Recarregue a página.',None],r)
+    for tema,vp in (('light',{'width':1280,'height':800}),('dark',{'width':390,'height':844})):
+        p.set_viewport_size(vp); E("t=>document.documentElement.setAttribute('data-theme',t)",tema)
+        for q in ('p10','p11'): E("q=>abrirFicha(q)",q); p.wait_for_timeout(100); p.screenshot(path=f'/tmp/cronos/zap_{tema}_{q}.png'); ck(f'ficha cabe na tela {tema} {q}',E("document.documentElement.scrollWidth")<=vp['width'])
+    ck('sem erros 12',not p.errs,p.errs)
+
     # ===== fila do bot =====
     p=page(); E=p.evaluate; F="congregacoes/c1/confirmacoes/2027-01-11_"
     AV="document.querySelectorAll('.week-panel')[1].querySelector('.avisos')"

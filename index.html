@@ -514,7 +514,7 @@ body[data-view="people"] #hero,body[data-view="settings"] #hero{padding-top:20px
 .ppl-lado{border-right:1px solid var(--line)}.ppl-lado .topo-lista{padding:18px 16px 14px}.ppl-lado input{width:100%;min-height:48px;font-size:17px;margin-bottom:10px}.ppl-lado .filtros{gap:6px;flex-wrap:nowrap}.ppl-lado .filtros button{flex:1;padding:0 4px}
 #ppl-lista{margin:0;padding:0;list-style:none}#ppl-lista .pessoa{padding:9px 16px}#ppl-lista .vazio-msg{padding:20px 16px}
 #ppl-ficha{padding:26px 36px 50px;min-width:0}.voltar{display:none}
-.ficha-topo{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}.ficha-topo h2{margin:0;font-size:33px!important;overflow-wrap:anywhere}.ficha-topo p{margin:4px 0 0;font-size:16px;color:var(--ink2)}.ficha-acoes{display:flex;gap:10px}
+.ficha-topo{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}.ficha-topo h2{margin:0;font-size:33px!important;overflow-wrap:anywhere}.ficha-topo p{margin:4px 0 0;font-size:16px;color:var(--ink2)}.ficha-acoes{display:flex;gap:10px}.ficha-zap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:12px 0 0;font-size:16px;color:var(--ink2)}.ficha-zap b{color:var(--ink)}.ficha-zap .btn{min-height:44px}
 #ppl-ficha section{margin-top:28px;min-width:0}#ppl-ficha h3,.cfg-sec h3{margin:0 0 8px;font-size:20px;font-weight:700}#ppl-ficha section>p{font-size:15px;line-height:1.45;color:var(--ink2);margin:0 0 10px}
 .habs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 26px}.habs h4{margin:0 0 4px;font-size:16px;font-weight:700}
 .caixa{display:flex;align-items:center;gap:12px;min-height:44px;font-size:16px;cursor:pointer}.caixa input{accent-color:var(--accent)}
@@ -5326,6 +5326,7 @@ function renderFicha(tl){
   const cx=(id,on,t,f)=>`<label class="caixa"><input type="checkbox" id="${id}" ${on?'checked':''} onchange="${f}"><span>${t}</span></label>`;
   e.innerHTML=`<button type="button" class="voltar" onclick="fecharFicha()">Voltar para a lista</button>
   <div class="ficha-topo"><div><h2>${esc(p.name)}</h2><p>${ROLES[p.role].label}. ${nm?(nm===1?'1 parte':nm+' partes'):'Nenhuma parte'} em ${MES_NOME[+mesKey().slice(5)].toLowerCase()}.</p></div><div class="ficha-acoes"><button type="button" class="btn ghost" onclick="gerarConvite('${p.id}')">Mandar convite</button><button type="button" class="btn" onclick="openPersonModal('${p.id}')">Editar</button></div></div>
+  ${!isAdminUser||_areas?'':!_telOk?'<p class="ficha-zap">Os telefones não abriram. Recarregue a página.</p>':_tel[p.id]?`<p class="ficha-zap"><span>WhatsApp <b>${esc(telBonito(_tel[p.id]))}</b></span><button type="button" class="btn ghost" aria-label="Trocar o WhatsApp de ${esc(p.name)}" onclick="openPersonModal('${p.id}','pm-tel')">Trocar</button></p>`:`<p class="ficha-zap"><button type="button" class="btn" onclick="openPersonModal('${p.id}','pm-tel')">Adicionar WhatsApp</button></p>`}
   ${nomeRepetido(p)?'<p class="nota-ruim">Há outra ficha com este mesmo nome. Se forem pessoas diferentes, mude um dos nomes para não confundir. Se for a mesma, remova a que não tem partes.</p>':''}
   ${p.pausada?'<p class="nota-ruim">Em pausa: não aparece nas listas nem nas sugestões. O histórico continua guardado.</p>':''}
   <section><h3>O que pode fazer</h3><div class="habs">${HABS.map(([t,hs])=>{ const v=hs.filter(([k])=>podeHab(p,k)); return v.length?`<div><h4>${t}</h4>${v.map(([k,n])=>cx('hab-'+k,(p.restrict||[]).includes(k),n,`alternarHab('${k}')`)).join('')}</div>`:''; }).join('')}</div></section>
@@ -5336,11 +5337,11 @@ function renderFicha(tl){
   <section><h3>Participação</h3><label class="campo-f">Reuniões em que pode ajudar<select id="fi-reu" onchange="mudarFicha(p=>p.reunioes=this.value)">${[['','As duas'],['mds','Só meio de semana'],['fds','Só fim de semana']].map(([v,t])=>`<option value="${v}" ${v===(p.reunioes||'')?'selected':''}>${t}</option>`).join('')}</select></label>
     <button type="button" class="btn ghost" id="fi-pausa" onclick="mudarFicha(p=>p.pausada=!p.pausada)">${p.pausada?'Voltar ao rodízio':'Pausar'}</button> <button type="button" class="link-perigo" onclick="deletePerson('${p.id}')">Remover pessoa</button></section></div>`;
 }
-function openPersonModal(id=null){
+function openPersonModal(id=null,foco='pm-name'){
   editingId=id; const p=id?state.people.find(x=>x.id===id):null, g=k=>document.getElementById(k);
   g('pm-title').textContent=id?'Editar pessoa':'Adicionar pessoa'; g('pm-name').value=p?.name||''; g('pm-email').value=p?.email||''; g('pm-role').value=p?.role||'publisher';
   g('pm-tel').value=id?telBonito(_tel[id]):''; g('pm-tel').disabled=!_telOk; g('pm-tel-nota').textContent=_telOk?'Só administradores veem. O "Avisar" abre direto na conversa da pessoa.':'Para guardar telefones, publique antes as regras novas do banco.';
-  g('person-modal-bg').classList.add('open'); setTimeout(()=>g('pm-name').focus(),80);
+  g('person-modal-bg').classList.add('open'); setTimeout(()=>g(foco).focus(),80);
 }
 function savePersonModal(){
   const g=k=>document.getElementById(k).value.trim(), name=g('pm-name'), novo=!editingId; if(!name) return toast('Informe um nome',true);
@@ -5360,7 +5361,7 @@ async function carregarTelefones(){
 async function salvarTel(id,tel){
   if(!_telOk||(tel||'')===(_tel[id]||'')) return;
   const {fbDb,doc,setDoc,deleteDoc}=window._fb, ref=doc(fbDb,`congregacoes/${currentCongId}/contatos/${id}`), antes=_tel[id];
-  _tel[id]=tel; try{ if(tel) await setDoc(ref,{tel}); else await deleteDoc(ref); }catch(e){ _tel[id]=antes; toast('⚠ O telefone não foi salvo ('+(e.code||e.message)+')',true); }
+  _tel[id]=tel; try{ if(tel) await setDoc(ref,{tel}); else await deleteDoc(ref); }catch(e){ _tel[id]=antes; renderPeople(); renderSchedule(); toast('⚠ O telefone não foi salvo ('+(e.code||e.message)+')',true); }
 }
 function abrirZap(id,texto){ const t=_tel[id]; window.open(`https://wa.me/${t?(t.length>11?t:'55'+t):''}?text=`+encodeURIComponent(texto),'_blank'); }
 
