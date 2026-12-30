@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Cronos">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjNmIzNDEwIi8+CiAgPHRleHQgeD0iNTAiIHk9IjcyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIgogICAgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNjgiIGZvbnQtd2VpZ2h0PSI3MDAiCiAgICBmaWxsPSJ3aGl0ZSI+QzwvdGV4dD4KPC9zdmc+">
 <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjNmIzNDEwIi8+CiAgPHRleHQgeD0iNTAiIHk9IjcyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIgogICAgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNjgiIGZvbnQtd2VpZ2h0PSI3MDAiCiAgICBmaWxsPSJ3aGl0ZSI+QzwvdGV4dD4KPC9zdmc+">
-<meta name="theme-color" content="#6b3410">
+<meta name="theme-color" content="#12352f">
 <!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
@@ -48,7 +48,7 @@
   }).catch(e => console.warn('[Cronos] Redirect result erro:', e));
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/docx-preview@0.1.22/dist/docx-preview.min.js"></script>
@@ -66,21 +66,21 @@
   --ok:#8ab87a; --warn:#d4a040; --err:#e06060;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;font-size:14px;line-height:1.5;min-height:100vh}
+html,body{background:var(--bg);color:var(--ink);font-family:'Schibsted Grotesk',sans-serif;font-size:14px;line-height:1.5;min-height:100vh}
 
 /* ── HEADER ── */
 .app-header{background:var(--ink);color:var(--bg);padding:20px 36px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px solid var(--accent);flex-wrap:wrap}
-.app-header h1{font-family:'Fraunces',serif;font-weight:500;font-size:26px;letter-spacing:-.02em}
-.app-header h1 small{font-family:'Inter',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:var(--soft);margin-left:10px}
+.app-header h1{font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:26px;letter-spacing:-.02em}
+.app-header h1 small{font-family:'Schibsted Grotesk',sans-serif;font-size:14px;color:var(--soft);margin-left:10px}
 .hdr-btns{display:flex;gap:6px;flex-wrap:wrap}
-.hdr-btns button{background:transparent;color:var(--bg);border:1px solid rgba(255,255,255,.3);padding:7px 13px;font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s;letter-spacing:.04em}
+.hdr-btns button{background:transparent;color:var(--bg);border:1px solid rgba(255,255,255,.3);padding:7px 13px;font-size:14px;font-family:inherit;cursor:pointer;transition:all .15s;}
 .hdr-btns button:hover{background:rgba(255,255,255,.1);border-color:var(--soft)}
 .hdr-btns button.primary{background:var(--accent);border-color:var(--accent)}
 .hdr-btns button.primary:hover{background:var(--soft);color:var(--ink)}
 
 /* ── TABS ── */
 nav.tabs{background:var(--surface);border-bottom:1px solid var(--line);padding:0 36px;display:flex;overflow-x:auto}
-nav.tabs button{background:transparent;border:none;border-bottom:2px solid transparent;padding:14px 20px;cursor:pointer;font-family:inherit;font-size:13px;color:var(--muted);font-weight:500;white-space:nowrap;transition:all .15s}
+nav.tabs button{background:transparent;border:none;border-bottom:2px solid transparent;padding:14px 20px;cursor:pointer;font-family:inherit;font-size:15px;color:var(--muted);font-weight:500;white-space:nowrap;transition:all .15s}
 nav.tabs button:hover{color:var(--ink)}
 nav.tabs button.active{color:var(--ink);border-bottom-color:var(--accent)}
 
@@ -91,9 +91,9 @@ main{padding:28px 36px;max-width:1400px;margin:0 auto}
 /* ── WEEK TABS ── */
 .week-bar{display:flex;gap:8px;margin-bottom:20px;align-items:center;flex-wrap:wrap}
 .week-tabs{display:flex;gap:3px;background:var(--surface);padding:4px;border:1px solid var(--line);border-radius:3px}
-.week-tabs button{background:transparent;border:none;padding:7px 14px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:500;color:var(--muted);border-radius:2px;transition:all .15s;display:flex;align-items:center;gap:6px}
+.week-tabs button{background:transparent;border:none;padding:7px 14px;cursor:pointer;font-family:inherit;font-size:15px;font-weight:500;color:var(--muted);border-radius:2px;transition:all .15s;display:flex;align-items:center;gap:6px}
 .week-tabs button.active{background:var(--ink);color:var(--bg)}
-.week-badge{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;border-radius:8px;font-size:9px;font-weight:700;padding:0 3px}
+.week-badge{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;border-radius:8px;font-size:14px;font-weight:700;padding:0 3px}
 .week-badge.full{background:#5a7a4a;color:#fff}
 .week-badge.partial{background:#b07a20;color:#fff}
 .week-badge.empty{background:var(--line);color:var(--muted)}
@@ -104,7 +104,7 @@ main{padding:28px 36px;max-width:1400px;margin:0 auto}
 
 /* ── SECTION ── */
 .section{margin-top:28px}
-.section h3{font-family:'Fraunces',serif;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:14px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.section h3{font-family:'Schibsted Grotesk',sans-serif;font-weight:600;font-size:14px;color:var(--accent);margin-bottom:14px;padding-bottom:7px;border-bottom:1px solid var(--line)}
 
 /* ── ROWS ── */
 .row{display:grid;gap:10px;margin-bottom:9px;align-items:center}
@@ -114,114 +114,114 @@ main{padding:28px 36px;max-width:1400px;margin:0 auto}
 .r-fsm{grid-template-columns:80px 1fr 56px 200px}
 .r-nvc{grid-template-columns:80px 1fr 56px 1fr}
 .r-cantico{grid-template-columns:80px 1fr 70px 1fr}
-.row-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding-left:2px;align-self:center}
-.field-label{font-size:13px;color:var(--ink2);align-self:center}
+.row-label{font-size:14px;color:var(--muted);padding-left:2px;align-self:center}
+.field-label{font-size:15px;color:var(--ink2);align-self:center}
 
 /* ── INPUTS ── */
-input,select{width:100%;padding:7px 9px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:13px;border-radius:2px;transition:border-color .15s}
+input,select{width:100%;padding:7px 9px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:15px;border-radius:2px;transition:border-color .15s}
 input:focus,select:focus{outline:none;border-color:var(--accent)}
 input.warn-field{border-color:var(--warn)!important;background:#fffbf0}
 
 /* ── PICKER ── */
 .picker{position:relative}
-.picker-trigger{width:100%;padding:7px 9px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:13px;border-radius:2px;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px;transition:border-color .15s}
+.picker-trigger{width:100%;padding:7px 9px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:15px;border-radius:2px;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px;transition:border-color .15s}
 .picker-trigger:hover{border-color:var(--soft)}
-.picker-trigger.empty .label{color:var(--muted);font-style:italic}
-.picker-trigger::after{content:"▾";font-size:10px;color:var(--muted);flex-shrink:0}
+.picker-trigger.empty .label{color:var(--ink2)}
+.picker-trigger::after{content:"▾";font-size:14px;color:var(--muted);flex-shrink:0}
 .picker-trigger.warn-field{border-color:var(--warn)!important;background:#fffbf0}
 .picker-dropdown{position:absolute;top:calc(100% + 2px);left:0;right:0;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.09);max-height:300px;overflow-y:auto;z-index:1000;border-radius:2px;display:none}
 .picker.open .picker-dropdown{display:block}
 .picker-search{padding:7px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface)}
-.picker-search input{font-size:12px;margin:0}
-.picker-group-label{padding:7px 11px 3px;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
-.picker-item{padding:8px 11px;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:background .1s}
-.picker-item:hover{background:#fafaf7}
+.picker-search input{font-size:14px;margin:0}
+.picker-group-label{padding:7px 11px 3px;font-size:14px;color:var(--muted);font-weight:600}
+.picker-item{padding:8px 11px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:background .1s}
+.picker-item:hover{background:var(--tint)}
 .picker-item.selected{background:#fff3e6}
 .picker-item .meta{display:flex;gap:4px;align-items:center}
-.picker-item .hist{font-size:11px;color:var(--muted)}
+.picker-item .hist{font-size:14px;color:var(--muted)}
 
 .picker-item.restricted{opacity:.5}
-.picker-empty{padding:14px;color:var(--muted);font-size:12px;text-align:center;font-style:italic}
-.picker-clear{padding:8px 11px;cursor:pointer;font-size:12px;color:var(--muted);border-top:1px solid var(--line);text-align:center}
-.picker-clear:hover{background:#fafaf7;color:var(--ink)}
+.picker-empty{padding:14px;color:var(--muted);font-size:14px;text-align:center;font-style:italic}
+.picker-clear{padding:8px 11px;cursor:pointer;font-size:14px;color:var(--muted);border-top:1px solid var(--line);text-align:center}
+.picker-clear:hover{background:var(--tint);color:var(--ink)}
 
 /* ── TAGS ── */
-.tag{display:inline-block;padding:2px 7px;font-size:11px;border-radius:10px;font-weight:500}
+.tag{display:inline-block;padding:2px 7px;font-size:14px;border-radius:10px;font-weight:500}
 .tag.elder{background:#e6eef3;color:var(--elder)}
 .tag.servant{background:#ebf0e7;color:var(--servant)}
 .tag.publisher{background:#f0ece1;color:var(--publisher)}
 .tag.female{background:#f3eaf0;color:var(--female)}
 
 /* ── BUTTONS ── */
-.btn{padding:8px 16px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font-family:inherit;font-size:13px;letter-spacing:.02em;transition:all .15s;border-radius:2px}
+.btn{padding:8px 16px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font-family:inherit;font-size:15px;transition:all .15s;border-radius:2px}
 .btn:hover{background:var(--accent);border-color:var(--accent)}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:var(--bg)}
 .btn.danger{background:transparent;color:var(--err);border-color:var(--err)}
 .btn.danger:hover{background:var(--err);color:#fff}
-.btn.sm{padding:5px 10px;font-size:12px}
+.btn.sm{padding:5px 10px;font-size:14px}
 .icon-btn{background:transparent;border:none;cursor:pointer;padding:4px 6px;color:var(--muted);font-size:14px}
 .icon-btn:hover{color:var(--ink)}
 .icon-btn.danger:hover{color:var(--err)}
 
 /* ── PEOPLE TABLE ── */
 .toolbar{display:flex;gap:10px;margin-bottom:20px;align-items:center;flex-wrap:wrap}
-.toolbar input,.toolbar select{padding:7px 10px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:13px;border-radius:2px}
+.toolbar input,.toolbar select{padding:7px 10px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:15px;border-radius:2px}
 .toolbar input{min-width:180px}
 table.t{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line)}
-table.t th{text-align:left;padding:9px 13px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);border-bottom:1px solid var(--line);background:#fafaf7}
-table.t td{padding:9px 13px;border-bottom:1px solid var(--line);font-size:13px}
+table.t th{text-align:left;padding:9px 13px;font-size:14px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);background:var(--tint)}
+table.t td{padding:9px 13px;border-bottom:1px solid var(--line);font-size:15px}
 table.t tr:last-child td{border-bottom:none}
-table.t tr:hover td{background:#fafaf7}
+table.t tr:hover td{background:var(--tint)}
 
 /* ── MODAL ── */
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:2000;padding:16px}
 .modal-bg.open{display:flex}
 .modal{background:var(--surface);padding:28px;width:100%;max-width:520px;border-radius:3px;max-height:90vh;overflow-y:auto}
-.modal h2{font-family:'Fraunces',serif;font-weight:500;font-size:20px;margin-bottom:18px}
+.modal h2{font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:20px;margin-bottom:18px}
 .form-row{margin-bottom:13px}
-.form-row label{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.form-row label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
 .modal .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
 .checkbox-group{display:flex;gap:14px;flex-wrap:wrap}
-.checkbox-group label{display:flex;align-items:center;gap:5px;text-transform:none;letter-spacing:normal;font-size:13px;color:var(--ink);cursor:pointer;margin:0}
+.checkbox-group label{display:flex;align-items:center;gap:5px;text-transform:none;letter-spacing:normal;font-size:15px;color:var(--ink);cursor:pointer;margin:0}
 .checkbox-group input{width:auto;margin:0}
 .avail-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:4px}
-.avail-cell{text-align:center;padding:5px 2px;border:1px solid var(--line);border-radius:2px;cursor:pointer;font-size:12px;transition:all .15s}
+.avail-cell{text-align:center;padding:5px 2px;border:1px solid var(--line);border-radius:2px;cursor:pointer;font-size:14px;transition:all .15s}
 .avail-cell.off{background:#fee;border-color:#f99;color:var(--err)}
 .avail-cell:hover{border-color:var(--accent)}
 .restrict-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.restrict-tag{padding:3px 8px;border:1px solid var(--line);border-radius:10px;font-size:11px;cursor:pointer;transition:all .15s;color:var(--muted)}
+.restrict-tag{padding:3px 8px;border:1px solid var(--line);border-radius:10px;font-size:14px;cursor:pointer;transition:all .15s;color:var(--muted)}
 .restrict-tag.on{background:#ebf0e7;border-color:var(--servant);color:var(--servant);font-weight:500}
 
 /* ── VALIDATION PANEL ── */
 .val-panel{background:var(--surface);border:1px solid var(--line);margin-bottom:20px;border-left:3px solid var(--warn)}
-.val-panel .val-header{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:500;font-size:13px}
-.val-panel .val-header .cnt{font-size:11px;color:var(--warn)}
+.val-panel .val-header{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:500;font-size:15px}
+.val-panel .val-header .cnt{font-size:14px;color:var(--warn)}
 .val-items{padding:0 16px 12px}
-.val-item{padding:6px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:13px}
+.val-item{padding:6px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:15px}
 .val-item:last-child{border-bottom:none}
-.val-item .vi-week{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);width:60px;flex-shrink:0}
+.val-item .vi-week{font-size:14px;color:var(--muted);width:60px;flex-shrink:0}
 .val-item .vi-field{color:var(--ink2);flex:1}
-.val-item a{font-size:12px;color:var(--accent);cursor:pointer;text-decoration:underline;flex-shrink:0}
+.val-item a{font-size:14px;color:var(--accent);cursor:pointer;text-decoration:underline;flex-shrink:0}
 
 /* ── SETTINGS ── */
 .settings-card{background:var(--surface);border:1px solid var(--line);padding:22px;max-width:540px;margin-bottom:16px}
-.settings-card h3{font-family:'Fraunces',serif;font-weight:500;font-size:16px;margin-bottom:14px}
+.settings-card h3{font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:16px;margin-bottom:14px}
 
 /* ── STATUS / TOAST ── */
-.modal-status{margin-top:10px;padding:10px 13px;background:#f7f5f0;border:1px solid var(--line);font-size:12px;color:var(--ink2);border-radius:2px;min-height:36px;white-space:pre-line;line-height:1.6}
+.modal-status{margin-top:10px;padding:10px 13px;background:#f7f5f0;border:1px solid var(--line);font-size:14px;color:var(--ink2);border-radius:2px;min-height:36px;white-space:pre-line;line-height:1.6}
 .modal-status.ok{border-left:3px solid var(--ok)}
 .modal-status.err{border-left:3px solid var(--err);color:var(--err)}
 .modal-status.loading{border-left:3px solid var(--soft)}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:2px;font-size:13px;z-index:3000;transition:transform .25s}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:2px;font-size:15px;z-index:3000;transition:transform .25s}
 .toast.show{transform:translateX(-50%) translateY(0)}
 .toast.error{background:var(--err)}
 
 /* ── IMPORT PREVIEW ── */
-.week-import-row{display:flex;align-items:center;gap:10px;margin-bottom:7px;padding:8px 11px;background:#fafaf7;border:1px solid var(--line);border-radius:2px}
-.week-import-row label{flex:1;font-size:13px;color:var(--ink2)}
-.tag-ok{color:var(--ok);font-weight:600;font-size:12px}
-.tag-warn{color:var(--warn);font-size:12px}
+.week-import-row{display:flex;align-items:center;gap:10px;margin-bottom:7px;padding:8px 11px;background:var(--tint);border:1px solid var(--line);border-radius:2px}
+.week-import-row label{flex:1;font-size:15px;color:var(--ink2)}
+.tag-ok{color:var(--ok);font-weight:600;font-size:14px}
+.tag-warn{color:var(--warn);font-size:14px}
 
 /* ── PDF / PRINT ── */
 @media print {
@@ -249,20 +249,20 @@ table.t tr:hover td{background:#fafaf7}
 .mes-bar strong{min-width:190px;text-align:center;font-size:18px;color:var(--ink)}
 .mes-bar button{width:48px;height:44px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
 .mes-bar button:disabled{opacity:.4}
-.det{font-size:12px;color:var(--ink2);line-height:1.4;margin-top:4px}
+.det{font-size:14px;color:var(--ink2);line-height:1.4;margin-top:4px}
 .cartao-lembrar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:0 0 14px;font-size:14px;line-height:1.45}.cartao-lembrar .btn{min-height:44px;flex:none}
 .avisos{margin-top:24px;border:1px solid var(--line);border-radius:6px;padding:0 14px;background:var(--surface)}
 .avisos summary{min-height:48px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;cursor:pointer;font-size:14px;padding:8px 0}
-.avisos summary>span{color:var(--ink2);font-size:13px}
-.avisos p{font-size:13px;color:var(--ink2);line-height:1.5;margin:0 0 6px}
+.avisos summary>span{color:var(--ink2);font-size:15px}
+.avisos p{font-size:15px;color:var(--ink2);line-height:1.5;margin:0 0 6px}
 .avisos ul{list-style:none;margin:0;padding:0 0 8px}
 .avisos li{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:8px 0}
 .avisos label{display:flex;gap:12px;align-items:center;flex:1;min-width:0;min-height:44px;cursor:pointer;font-size:15px}
-.avisos label>span{min-width:0}.avisos small{display:block;font-size:13px;color:var(--ink2);line-height:1.35}
+.avisos label>span{min-width:0}.avisos small{display:block;font-size:15px;color:var(--ink2);line-height:1.35}
 .avisos input{width:22px;height:22px;flex:none}.avisos .btn{min-height:44px;flex:none}
 .avisos .atrasado{color:var(--err);font-weight:600}
 .ausencia{display:flex;align-items:center;justify-content:space-between;font-size:14px;border-bottom:1px solid var(--line);min-height:40px}
-.aus-add{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:8px}.aus-add label{font-size:12px}
+.aus-add{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:8px}.aus-add label{font-size:14px}
 .aus-add input{width:100%;min-width:0}
 @media(max-width:700px){
   .aus-add{grid-template-columns:1fr 1fr}.aus-add .btn{grid-column:1/-1;min-height:44px}
@@ -273,27 +273,189 @@ table.t tr:hover td{background:#fafaf7}
   #view-people td:nth-child(2){text-align:right}#view-people td:nth-child(3),#view-people td:nth-child(4){display:none}
   #view-people td:nth-child(6) .icon-btn{min-width:44px;min-height:44px}
 }
-#save-status{font-size:11px;opacity:.85;margin-left:8px}
+#save-status{font-size:14px;opacity:.85;margin-left:8px}
 #save-status.erro{color:#ffd0c4;font-weight:600}
 .tipo-semana{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.tipo-semana label{font-size:13px;font-weight:600}
+.tipo-semana label{font-size:15px;font-weight:600}
 .tipo-semana select{min-height:44px;max-width:100%;font:inherit;font-size:14px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink)}
 .r-head3{grid-template-columns:1fr 1fr 1fr}
 .visita-box{background:#e4f0fb;color:#14211e;border-radius:6px;padding:12px;margin:8px 0}
 .visita-box .field-label{color:#123f68}
 .visita-campos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
-.visita-campos label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:4px}
+.visita-campos label{font-size:15px;font-weight:600;display:flex;flex-direction:column;gap:4px}
 .visita-campos input{min-height:44px;background:#fff;color:#14211e;border:1px solid #6d8093}
-.forma-sel{font:inherit;font-size:12px;margin-top:4px;min-height:32px;max-width:100%;border:1px solid var(--line);border-radius:3px;background:var(--surface);color:var(--ink2)}
-.aviso-regra{font-size:12px;color:var(--err);margin-top:3px;line-height:1.35}
+.forma-sel{font:inherit;font-size:14px;margin-top:4px;min-height:32px;max-width:100%;border:1px solid var(--line);border-radius:3px;background:var(--surface);color:var(--ink2)}
+.aviso-regra{font-size:14px;color:var(--err);margin-top:3px;line-height:1.35}
 #bloqueio{position:fixed;inset:0;z-index:9000;background:rgba(20,20,20,.7);display:flex;align-items:center;justify-content:center;padding:20px}
 #bloqueio>div{background:var(--surface);color:var(--ink);border-radius:8px;padding:24px;max-width:420px;width:100%}
 #bloqueio h2{font-size:20px;margin:0 0 8px}#bloqueio p{font-size:14px;line-height:1.5;margin:0 0 16px}
 #bloqueio button{min-height:46px;width:100%;margin-top:8px}
 @media(max-width:700px){.week-bar{flex-wrap:wrap}.week-tabs{max-width:100%;overflow-x:auto}.r-head3,.visita-campos{grid-template-columns:1fr}}
+
+/* ═══ VISUAL NOVO ═══ */
+:root{--bg:#fff;--surface:#fff;--tint:#f1f6f4;--ink:#14211e;--ink2:#50605b;--muted:#56665f;--line:#d8e0dd;--borda:#8a9995;--accent:#0b7058;--no-accent:#fff;--soft:#8a9995;--head:#12352f;--elder:#1f5673;--servant:#3f6331;--publisher:#6b5b22;--female:#7a4467;--ok:#0b6b45;--warn:#8a5a00;--err:#a5281b;--f-n:#a9b8b3;--f-t:#575a5d;--f-f:#8a6200;--f-v:#7e0024;--f-s:#1d5c94}
+[data-theme="dark"]{--bg:#0e1916;--surface:#14231f;--tint:#1b2d28;--ink:#eaf2ef;--ink2:#b7c7c1;--muted:#a3b5ae;--line:#2c413b;--borda:#6f857d;--accent:#5cc7a6;--no-accent:#06231b;--soft:#6f857d;--head:#0a201b;--elder:#8cc4e4;--servant:#a5cf94;--publisher:#d9c98c;--female:#dcaecb;--ok:#6fd0a0;--warn:#e2b04f;--err:#ff9c8c;--f-n:#5b6f68;--f-t:#a5adb3;--f-f:#d9a030;--f-v:#c9506e;--f-s:#6fb0ea;color-scheme:dark}
+html,body{font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:15px}
+button,input,select{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid #2f7fd6;outline-offset:2px}
+/* topo */
+.topo{background:var(--head);color:#fff;padding:10px 32px 0}
+.topo-linha{display:flex;align-items:center;gap:20px;min-height:52px}
+.topo h1{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:0;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.topo h1 small{font-size:14px;font-weight:500;color:#cfe0da}
+#save-status{margin-left:auto;font-size:14px;color:#cfe0da;opacity:1;white-space:nowrap}
+#save-status.erro{color:#ffc9bd;font-weight:700}
+#user-avatar{border:0!important}
+nav.tabs{background:transparent;border:0;padding:0;display:flex;gap:2px;overflow:visible}
+nav.tabs button{color:#dbe8e4;font-size:15px;font-weight:500;padding:0 11px;min-height:48px;border-bottom:3px solid transparent}
+nav.tabs button:hover{color:#fff}
+nav.tabs button.active{color:#fff;font-weight:700;border-bottom-color:#fff}
+nav.tabs svg{display:none}nav.tabs .so-cel{display:none}
+#menu-mais{position:relative}
+#menu-mais summary{list-style:none;cursor:pointer;min-height:44px;padding:0 14px;display:flex;align-items:center;border:1px solid #6f8f87;border-radius:8px;font-weight:600}
+#menu-mais summary::-webkit-details-marker{display:none}
+.menu-lista{position:absolute;right:0;top:calc(100% + 6px);z-index:1500;width:270px;background:var(--surface);color:var(--ink);border-radius:8px;box-shadow:0 14px 34px rgba(8,28,23,.32);padding:6px;max-height:80vh;overflow:auto}
+.menu-lista button{display:block;width:100%;min-height:44px;text-align:left;border:0;background:transparent;border-radius:6px;padding:0 12px;font-size:15px;cursor:pointer}
+.menu-lista button:hover{background:var(--tint)}
+.menu-lista hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+.menu-lista .so-cel{display:none}
+.mes-bar{background:transparent;border:0;padding:8px 0;justify-content:flex-start;gap:0;margin-left:-12px}
+.mes-bar strong{min-width:0;color:#fff;font-size:18px;font-weight:600;order:-1;padding:0 8px 0 12px}
+.mes-bar button{background:transparent;border:0;color:#fff;width:44px;height:44px}
+.mes-bar button:hover{background:rgba(255,255,255,.12)}
+#hero{padding:4px 0 16px}
+.hero-linha{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:18px}
+#hero h2{font-size:46px;line-height:1;font-weight:800;letter-spacing:-.035em;margin:0 0 6px}
+#hero p{margin:0;font-size:17px;color:#dbe8e4}
+.hero-acoes{display:flex;gap:10px}
+.hero-acoes button{min-height:48px;border-radius:8px;padding:0 18px;font-size:16px;font-weight:700;cursor:pointer;white-space:nowrap}
+.hero-acoes .branco{background:#fff;color:#12352f;border:1px solid #fff}.hero-acoes .claro{background:transparent;color:#fff;border:1px solid #8fb0a6}
+/* faixa */
+.faixa{display:flex;gap:2px;height:12px}
+.faixa i{flex:1 1 0;min-width:0;border-radius:2px;box-sizing:border-box}
+.faixa .s-0{background:var(--line)}.faixa .s-n{background:var(--f-n)}.faixa .s-t{background:var(--f-t)}.faixa .s-f{background:var(--f-f)}.faixa .s-v{background:var(--f-v)}.faixa .s-s{background:var(--f-s)}
+.faixa .vazio{border:2px dashed var(--accent)}
+.faixa.grande{height:40px;gap:3px}.faixa.grande i{border-radius:3px}
+.faixa.grande .s-n{background:#6f8f87}.faixa.grande .s-t{background:#c3cbd0}.faixa.grande .s-f{background:#e5ae3c}.faixa.grande .s-v{background:#d0607c}.faixa.grande .s-s{background:#8cc6ff}.faixa.grande .vazio{border-color:#fff}
+.escala-h{position:relative;height:20px;margin-top:6px;font-size:14px;color:#cfe0da}.escala-h span{position:absolute}
+/* corpo */
+main{padding:24px 32px 60px;max-width:none}
+#view-schedule.active{display:grid;grid-template-columns:320px minmax(0,1fr);gap:0 36px;align-items:start}
+#val-container,#faltas{grid-column:2}#val-container:empty,#faltas:empty{display:none}
+.week-bar{display:contents}
+.week-tabs{grid-column:1;grid-row:1/span 4;display:flex;flex-direction:column;gap:0;background:transparent;border:0;padding:0}
+.week-tabs button{display:block;width:100%;text-align:left;padding:14px 14px 16px;border-top:1px solid var(--line);border-radius:0;color:var(--ink);font-size:16px}
+.week-tabs button:last-child{border-bottom:1px solid var(--line)}
+.week-tabs button:hover{background:var(--tint)}
+.week-tabs button.active{background:var(--tint);color:var(--ink)}
+.week-tabs .sem-topo{display:flex;justify-content:space-between;gap:8px;margin-bottom:9px}
+.week-tabs b{font-weight:600}.week-tabs button.active b{font-weight:800}
+.week-tabs small{font-size:14px;color:var(--ink2)}.week-tabs small.falta{color:var(--accent);font-weight:600}
+.acoes-semana{grid-column:2;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+#weeks-container{grid-column:2;min-width:0}
+.week-panel{border:0;padding:0;background:transparent}
+.faltas{list-style:none;margin:0 0 18px;padding:0}
+.faltas li{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:10px 0}
+.faltas li:last-child{border-bottom:1px solid var(--line)}
+.faltas b{display:block;font-size:17px;font-weight:600;line-height:1.25}.faltas small{font-size:15px;color:var(--ink2)}
+.section{margin-top:22px}
+.section h3{font-size:16px;font-weight:700;color:var(--ink);border:0;margin:0 0 2px;padding:7px 12px;border-radius:4px;background:var(--tint)}
+.section.sec-t h3{background:#575a5d;color:#fff}.section.sec-f h3{background:#8a6200;color:#fff}.section.sec-v h3{background:#7e0024;color:#fff}
+.section .row{margin:0;padding:7px 0;border-top:1px solid var(--line)}.section h3+.row{border-top:0}
+.r-simple{grid-template-columns:64px minmax(0,1fr) 340px}.r-fsm,.r-nvc{grid-template-columns:64px minmax(0,1fr) 62px 340px}
+.r-cantico{grid-template-columns:64px minmax(0,1fr) auto 90px}.r-time-label{grid-template-columns:64px minmax(0,1fr)}.r-ebc{grid-template-columns:64px minmax(0,1fr) 340px}
+.r-ebc .par{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.field-label{font-size:16px;color:var(--ink)}
+input,select{min-height:44px;font-size:16px;border:1px solid var(--borda);border-radius:6px;background:var(--surface);color:var(--ink);padding:0 11px}
+input::placeholder{color:var(--muted);opacity:1}
+input[type=checkbox],input[type=radio]{min-height:0;accent-color:var(--accent)}
+.row>input[id*="-H_"],.visita-box input[id*="-H_"]{border-color:transparent;background:transparent;padding:0;color:var(--ink2)}
+.row>input[id*="_TEMA"],.row>input[id*="_DUR"]{border-color:transparent;background:transparent;padding:0 6px;margin-left:-6px}
+.row>input[id*="-H_"]:hover,.row>input[id*="_TEMA"]:hover,.row>input[id*="_DUR"]:hover{border-color:var(--borda)}
+input:focus,select:focus{outline:3px solid #2f7fd6;outline-offset:0;border-color:transparent!important}
+input.warn-field,.picker-trigger.warn-field{background:var(--surface)}
+.picker-trigger{min-height:44px;font-size:16px;font-weight:600;border:1px solid var(--borda);border-radius:6px;padding:4px 11px}
+.picker-trigger .label{min-width:0;overflow-wrap:anywhere}
+.picker-trigger:has(.label.empty),.picker-trigger.empty,.picker-trigger.warn-field{border:2px dashed var(--accent)!important;color:var(--accent);font-weight:700}
+.picker-trigger .label.empty,.picker-trigger.empty .label{color:var(--accent);font-style:normal}
+.picker-dropdown{border-radius:8px;border-color:var(--borda);box-shadow:0 14px 34px rgba(8,28,23,.22);max-height:380px;min-width:320px}
+.picker-search{display:flex;gap:8px;padding:8px}.picker-search input{font-size:16px}
+.picker-fechar{border:0;background:transparent;color:var(--accent);font-weight:700;font-size:15px;min-height:44px;padding:0 6px;cursor:pointer}
+.picker-group-label{font-size:14px;color:var(--ink2);padding:10px 12px 4px}
+.picker-item{min-height:46px;font-size:16px;padding:6px 12px}.picker-item:hover{background:var(--tint)}.picker-item.selected{background:var(--tint);font-weight:700}
+.picker-item .hist{font-size:14px;color:var(--ink2)}.picker-item .meta{flex-wrap:wrap;justify-content:flex-end;gap:2px 8px}
+.picker-item.restricted{opacity:1}.picker-item small{font-size:14px;color:var(--err)}
+.picker-clear{font-size:15px;min-height:44px;color:var(--ink)}.picker-clear:hover{background:var(--tint)}
+.tag{font-size:13px;border-radius:5px;padding:2px 7px}
+[data-theme="dark"] .tag{background:var(--tint)!important}
+.forma-sel{min-height:44px;font-size:15px;border:0;padding:0;background:transparent;color:var(--ink2);width:auto}
+.det{font-size:14px}.aviso-regra{font-size:14px}
+.tipo-semana label{font-size:16px}.tipo-semana select{font-size:16px;border-color:var(--borda);width:auto;min-width:260px}
+.visita-box{border-radius:8px}[data-theme="dark"] .visita-box{background:#16324b;color:#eaf4ff}[data-theme="dark"] .visita-box .field-label{color:#cfe6fb}
+.visita-box .row{border:0!important}
+.btn{min-height:44px;border-radius:8px;font-size:16px;font-weight:700;background:var(--accent);border-color:var(--accent);color:var(--no-accent);padding:0 16px;letter-spacing:0}
+.btn:hover{filter:brightness(1.08);background:var(--accent);border-color:var(--accent)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--borda);font-weight:600}.btn.ghost:hover{background:var(--tint);color:var(--ink);filter:none}
+.btn.sm{font-size:15px;padding:0 13px}.btn.danger{background:transparent;color:var(--err);border-color:var(--err)}
+.icon-btn{min-width:44px;min-height:44px;font-size:17px;color:var(--ink2)}
+.view h2,.modal h2{font-weight:800!important;letter-spacing:-.02em;font-size:26px!important}
+.settings-card{border-radius:8px;max-width:640px}.settings-card h3{font-weight:700;font-size:19px}
+.form-row label{font-size:15px;color:var(--ink);font-weight:600}
+.modal{border-radius:10px}.modal .actions{flex-wrap:wrap}
+table.t{border-radius:0;border:0}table.t th{font-size:14px;color:var(--ink2);background:transparent}table.t td{font-size:16px}
+table.t tr:hover td{background:var(--tint)}
+.restrict-tag{font-size:15px;min-height:40px;display:inline-flex;align-items:center;border-radius:6px;padding:0 12px;color:var(--ink2);border-color:var(--borda)}
+.restrict-tag.on{background:var(--tint);border-color:var(--accent);color:var(--accent);font-weight:700}
+.modal-status{background:var(--tint);font-size:15px;border-radius:6px}.modal-status.ok,.modal-status.err,.modal-status.loading{border-left:1px solid var(--line)}
+.toast{font-size:16px;border-radius:8px;z-index:9500}
+.avisos summary{font-size:17px}.avisos summary>span,.avisos p,.avisos small{font-size:15px}.avisos label{font-size:17px}
+.cartao-lembrar{font-size:16px}
+body.publicador nav.tabs,body.publicador .mes-bar,body.publicador #hero,body.publicador .so-admin{display:none!important}
+body:not([data-view="schedule"]) #hero{display:none}
+h1,h2,h3{font-family:inherit!important}
+.toast{transform:translateX(-50%) translateY(260px)}
+#campo-container tr[style*="--line"]{background:var(--tint)!important}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:none;padding:0}
+@media(min-width:901px){.toolbar input,.toolbar select{width:auto}.toolbar input{min-width:300px}#view-people td:first-child{white-space:nowrap}}
+/* celular */
+@media(max-width:900px){
+  .topo{padding:6px 16px 0}.topo-linha{gap:10px;min-height:48px}
+  #save-status{font-size:13px}
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:1200;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:2px 4px calc(6px + env(safe-area-inset-bottom))}
+  nav.tabs button{color:var(--ink2);font-size:13px;min-height:56px;padding:0;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+  nav.tabs button:hover{color:var(--ink)}nav.tabs button.active{color:var(--accent)}
+  nav.tabs svg{display:block}nav.tabs .so-pc{display:none!important}nav.tabs .so-cel{display:flex}
+  #menu-mais summary{display:none}
+  .menu-lista{position:fixed;top:auto;left:0;right:0;bottom:0;width:auto;border-radius:14px 14px 0 0;z-index:1400;padding:10px 10px calc(74px + env(safe-area-inset-bottom));box-shadow:0 0 0 100vmax rgba(8,28,23,.5)}
+  .menu-lista .so-cel{display:block}.menu-lista button{font-size:17px;min-height:48px}
+  .mes-bar{justify-content:space-between;margin:0 -10px 0 -12px}.mes-bar strong{margin-right:auto}
+  #hero h2{font-size:40px}#hero p{font-size:16px}
+  .hero-linha{display:block;margin-bottom:16px}.hero-acoes{margin-top:14px}.hero-acoes button{flex:1;padding:0 8px;font-size:15px}
+  main{padding:14px 16px 110px}
+  #view-schedule.active{display:block}
+  .week-tabs{flex-direction:row;overflow-x:auto;margin:0 -16px 14px;padding:0 16px;gap:8px;scrollbar-width:none}
+  .week-tabs button,.week-tabs button:last-child{flex:0 0 158px;border:1px solid var(--line);border-radius:8px;padding:10px 12px 12px}
+  .week-tabs button.active{border-color:var(--accent)}
+  .week-tabs .sem-topo{display:block;margin-bottom:8px}.week-tabs small{display:block}
+  .acoes-semana .btn{flex:1 1 auto}.acoes-semana .btn:first-child{flex-basis:100%}
+  #campo-container>div{border:0!important}
+  #campo-container table.t{min-width:0!important;display:block}#campo-container thead{display:none}#campo-container tbody{display:block}
+  #campo-container tr{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 8px;padding:12px 10px;border-bottom:1px solid var(--line);align-items:center}
+  #campo-container td{display:block;padding:0!important;border:0}#campo-container td:nth-child(n+4){grid-column:2/-1}
+  .r-simple,.r-time-label,.r-ebc{grid-template-columns:52px minmax(0,1fr)}
+  .r-fsm,.r-nvc{grid-template-columns:52px minmax(0,1fr) 46px}
+  .r-simple>:nth-child(3),.r-ebc>:nth-child(3){grid-column:2}.r-fsm>:nth-child(4),.r-nvc>:nth-child(4){grid-column:2/-1}
+  .r-cantico{grid-template-columns:52px minmax(0,1fr) auto 72px}
+  .section .row{gap:4px 8px;padding:8px 0}
+  .picker-dropdown{position:fixed;top:9vh;left:0;right:0;bottom:0;max-height:none;min-width:0;border-radius:14px 14px 0 0;z-index:5000;box-shadow:0 0 0 100vmax rgba(8,28,23,.55);overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom)}
+  .picker-item{min-height:54px;font-size:17px;border-bottom:1px solid var(--line)}
+  .toast{bottom:84px;width:max-content;max-width:92vw}
+  .modal-bg{padding:0;align-items:flex-end}.modal{max-width:none!important;width:100%!important;border-radius:14px 14px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))!important;max-height:94vh}
+  .tipo-semana select{width:100%;min-width:0}
+}
 </style>
 </head>
-<body>
+<body data-view="schedule">
 
 <!-- Tela de login -->
 <div id="lock-screen" style="
@@ -303,11 +465,11 @@ table.t tr:hover td{background:#fafaf7}
   transition:background .2s;
 ">
   <div style="text-align:center;margin-bottom:8px">
-    <div style="font-family:'Fraunces',serif;font-size:36px;font-weight:500;color:var(--ink)">Cronos</div>
-    <div style="font-size:13px;color:var(--muted);margin-top:4px">Programador de Reunião</div>
+    <div style="font-family:'Schibsted Grotesk',sans-serif;font-size:36px;font-weight:500;color:var(--ink)">Cronos</div>
+    <div style="font-size:15px;color:var(--muted);margin-top:4px">Programador de Reunião</div>
   </div>
   <div style="background:var(--surface);border:1px solid var(--line);padding:36px 32px;width:90%;max-width:380px;border-radius:3px;text-align:center">
-    <p style="font-size:13px;color:var(--ink2);margin-bottom:24px">
+    <p style="font-size:15px;color:var(--ink2);margin-bottom:24px">
       Acesso restrito. Entre com sua conta Google autorizada.
     </p>
     <!-- Botão de login Firebase -->
@@ -328,69 +490,75 @@ table.t tr:hover td{background:#fafaf7}
     </button>
     <!-- Container GSI (fallback) -->
     <div id="google-btn-container" style="display:none"></div>
-    <div id="lock-error" style="display:none;margin-top:16px;font-size:12px;color:var(--err);padding:8px;background:#fee;border-radius:2px">
+    <div id="lock-error" style="display:none;margin-top:16px;font-size:14px;color:var(--err);padding:8px;background:#fee;border-radius:2px">
       ⚠ Conta não autorizada. Entre em contato com o administrador.
     </div>
-    <div id="lock-loading" style="display:none;margin-top:12px;font-size:12px;color:var(--muted)">
+    <div id="lock-loading" style="display:none;margin-top:12px;font-size:14px;color:var(--muted)">
       Aguardando autenticação Google…
     </div>
   </div>
-  <p style="font-size:11px;color:var(--muted);text-align:center;max-width:320px">
+  <p style="font-size:14px;color:var(--muted);text-align:center;max-width:320px">
     Cronos · Programador de Reunião<br>Acesso protegido por Google
   </p>
 </div>
 
-<header class="app-header">
-  <h1>Cronos <small id="header-cong">Programador de Reunião</small> <small id="save-status" role="status"></small></h1>
-  <div class="hdr-btns">
-    <button onclick="toggleTheme()" id="theme-btn" title="Alternar tema">🌙</button>
-    <button onclick="undo()" title="Desfazer última ação (Ctrl+Z)">↩</button>
-    <button onclick="openBusca()" title="Buscar designações de uma pessoa">🔍</button>
-    <button onclick="openGuia()" title="Guia de uso">❓</button>
-    <button onclick="openImportModal()">📖 Importar apostila</button>
-    <div style="position:relative;display:inline-block" id="export-menu-wrap">
-      <button onclick="toggleExportMenu()" title="Opções de exportação">💾 Backup ▾</button>
-      <div id="export-menu" style="display:none;position:absolute;top:100%;left:0;background:var(--surface);border:1px solid var(--line);border-radius:3px;min-width:200px;z-index:100;box-shadow:0 4px 16px rgba(0,0,0,.12)">
-        <div onclick="exportData();closeExportMenu()" style="padding:10px 14px;cursor:pointer;font-size:13px;color:var(--ink);border-bottom:1px solid var(--line)" onmouseover="this.style.background='var(--line)'" onmouseout="this.style.background=''">Tudo (backup completo)</div>
-        <div onclick="exportModulo('pessoas');closeExportMenu()" style="padding:10px 14px;cursor:pointer;font-size:13px;color:var(--ink);border-bottom:1px solid var(--line)" onmouseover="this.style.background='var(--line)'" onmouseout="this.style.background=''">So pessoas</div>
-        <div onclick="exportModulo('programacao');closeExportMenu()" style="padding:10px 14px;cursor:pointer;font-size:13px;color:var(--ink);border-bottom:1px solid var(--line)" onmouseover="this.style.background='var(--line)'" onmouseout="this.style.background=''">So programacao</div>
-        <div onclick="exportModulo('mecanicas');closeExportMenu()" style="padding:10px 14px;cursor:pointer;font-size:13px;color:var(--ink);border-bottom:1px solid var(--line)" onmouseover="this.style.background='var(--line)'" onmouseout="this.style.background=''">So mecanicas</div>
-        <div onclick="exportModulo('campo');closeExportMenu()" style="padding:10px 14px;cursor:pointer;font-size:13px;color:var(--ink)" onmouseover="this.style.background='var(--line)'" onmouseout="this.style.background=''">So campo</div>
+<header class="topo">
+  <div class="topo-linha">
+    <h1>Cronos <small id="header-cong">Programador de Reunião</small></h1>
+    <nav class="tabs" aria-label="Principal">
+    <button class="active" data-view="schedule" onclick="switchView('schedule')"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg>Reunião</button>
+    <button data-view="mecanicas" onclick="switchView('mecanicas')"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zM6 11a6 6 0 0 0 12 0M12 17v4"/></svg>Mecânicas</button>
+    <button data-view="campo" onclick="switchView('campo')"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.500s6.500-5.600 6.500-10.500a6.500 6.500 0 0 0-13 0c0 4.900 6.500 10.500 6.500 10.500z"/></svg>Campo</button>
+    <button data-view="limpeza" onclick="switchView('limpeza')" class="so-pc">Limpeza</button>
+    <button data-view="people" onclick="switchView('people')"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20c0-3.500 2.700-5.500 6-5.500s6 2 6 5.500M16 5a3 3 0 0 1 0 6M18 15c1.900.700 3 2.300 3 5"/></svg>Pessoas</button>
+    <button data-view="escala" onclick="switchView('escala')" class="so-pc">Escala</button>
+    <button data-view="settings" onclick="switchView('settings')" class="so-pc">Configurações</button>
+    <button data-view="admin" onclick="switchView('admin')" class="so-pc" id="tab-admin" style="display:none">Admin</button>
+    <button type="button" class="so-cel" onclick="event.stopPropagation();document.getElementById('menu-mais').open=!document.getElementById('menu-mais').open"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg>Mais</button>
+    </nav>
+    <span id="save-status" role="status"></span>
+    <details id="menu-mais">
+      <summary>Mais</summary>
+      <div class="menu-lista">
+        <button type="button" class="so-cel so-admin" onclick="switchView('escala')">Escala do mês</button>
+        <button type="button" class="so-cel so-admin" onclick="switchView('limpeza')">Limpeza</button>
+        <button type="button" class="so-cel so-admin" onclick="switchView('settings')">Configurações</button>
+        <button type="button" class="so-cel so-admin" id="menu-admin" onclick="switchView('admin')">Administração</button>
+        <hr class="so-cel so-admin">
+        <button type="button" class="so-admin" onclick="undo()">Desfazer a última ação</button>
+        <button type="button" class="so-admin" onclick="openBusca()">Buscar partes de uma pessoa</button>
+        <button type="button" class="so-admin" onclick="openImportModal()">Importar apostila</button>
+        <button type="button" class="so-admin" onclick="openPdfModal()">Escolher semanas da folha</button>
+        <hr class="so-admin">
+        <button type="button" class="so-admin" onclick="exportData()">Baixar backup</button>
+        <button type="button" class="so-admin" onclick="document.getElementById('imp-file').click()">Restaurar backup</button>
+        <hr class="so-admin">
+        <button type="button" id="theme-btn" onclick="toggleTheme()">Tema escuro</button>
+        <button type="button" class="so-admin" onclick="openGuia()">Guia de uso</button>
+        <button type="button" id="user-avatar" onclick="signOutUser()">Sair da conta</button>
       </div>
-    </div>
-    <button onclick="document.getElementById('imp-file').click()" title="Restaura dados de um backup .json">📂 Restaurar</button>
+    </details>
     <input type="file" id="imp-file" accept=".json" style="display:none" onchange="importData(event)">
-    <button onclick="openPdfModal()">🖨 PDF</button>
-    <button class="primary" onclick="generateDocx()" title="Gera o S-140 em Word (.docx) para você converter em PDF">📄 Gerar S-140</button>
   </div>
+  <div class="mes-bar" role="group" aria-label="Mês aberto">
+    <strong id="mes-nome" aria-live="polite"></strong>
+    <button type="button" onclick="mudarMes(-1)" aria-label="Mês anterior"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" onclick="mudarMes(1)" aria-label="Próximo mês"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div id="hero"></div>
 </header>
-
-<nav class="tabs">
-  <button class="active" data-view="schedule" onclick="switchView('schedule')">Programação</button>
-  <button data-view="people" onclick="switchView('people')">Pessoas</button>
-  <button data-view="escala" onclick="switchView('escala')">Escala</button>
-  <button data-view="mecanicas" onclick="switchView('mecanicas')">Mecânicas</button>
-  <button data-view="campo" onclick="switchView('campo')">Campo</button>
-  <button data-view="limpeza" onclick="switchView('limpeza')">Limpeza</button>
-  <button data-view="admin" onclick="switchView('admin')" id="tab-admin" style="display:none">⚙ Admin</button>
-  <button data-view="settings" onclick="switchView('settings')">Configurações</button>
-</nav>
-<div class="mes-bar" role="group" aria-label="Mês aberto">
-  <button type="button" onclick="mudarMes(-1)" aria-label="Mês anterior">‹</button>
-  <strong id="mes-nome" aria-live="polite"></strong>
-  <button type="button" onclick="mudarMes(1)" aria-label="Próximo mês">›</button>
-</div>
 
 <main>
 
 <!-- ══ SCHEDULE ══ -->
 <section class="view active" id="view-schedule">
   <div id="val-container"></div>
-  <div class="week-bar">
-    <div class="week-tabs" id="week-tabs"></div>
-    <button class="btn ghost sm" onclick="recalcTimes()">⏱ Recalcular horários</button>
-    <button class="btn sm" onclick="sugerirDesignacoes()" style="background:var(--servant);border-color:var(--servant)">✨ Sugerir designações</button>
-    <button class="btn ghost sm" onclick="clearWeek()">🗑 Limpar semana</button>
+  <div class="week-tabs" id="week-tabs" role="group" aria-label="Semanas do mês"></div>
+  <div id="faltas"></div>
+  <div class="acoes-semana">
+    <button class="btn" onclick="sugerirDesignacoes()">Sugerir nomes</button>
+    <button class="btn ghost" onclick="recalcTimes()">Recalcular horários</button>
+    <button class="btn ghost" onclick="clearWeek()">Limpar semana</button>
   </div>
   <div id="weeks-container"></div>
 </section>
@@ -407,14 +575,14 @@ table.t tr:hover td{background:#fafaf7}
       <option value="female">Publicadoras</option>
     </select>
     <div style="flex:1"></div>
-    <button class="btn ghost" onclick="document.getElementById('import-people-file').click()">📄 Importar .txt</button>
+    <button class="btn ghost" onclick="document.getElementById('import-people-file').click()">Importar .txt</button>
     <input type="file" id="import-people-file" accept=".txt" style="display:none" onchange="importPeopleTxt(event)">
-    <button class="btn ghost" onclick="showTxtFormat()">❓ Formato</button>
+    <button class="btn ghost" onclick="showTxtFormat()">Formato</button>
     <button class="btn" onclick="openPersonModal()">+ Adicionar</button>
   </div>
   <table class="t">
     <thead><tr>
-      <th>Nome</th><th>Função</th><th>Leitura</th><th>Discurso</th><th>Restrições</th><th style="width:70px"></th>
+      <th>Nome</th><th>Função</th><th>Leitura</th><th>Discurso</th><th>Habilitações</th><th style="width:70px"></th>
     </tr></thead>
     <tbody id="ppl-tbody"></tbody>
   </table>
@@ -423,16 +591,16 @@ table.t tr:hover td{background:#fafaf7}
 <!-- ══ ESCALA ══ -->
 <section class="view" id="view-escala">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
-    <h2 style="font-family:'Fraunces',serif;font-weight:500;font-size:22px">Relatório de Escala</h2>
+    <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:22px">Relatório de Escala</h2>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <select id="escala-filter" onchange="renderEscala()" style="padding:7px 10px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:13px;border-radius:2px">
+      <select id="escala-filter" onchange="renderEscala()" style="padding:7px 10px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:15px;border-radius:2px">
         <option value="">Todas as funções</option>
         <option value="elder">Anciãos</option>
         <option value="servant">Servos ministeriais</option>
         <option value="publisher">Publicadores</option>
         <option value="female">Publicadoras</option>
       </select>
-      <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer">
+      <label style="display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer">
         <input type="checkbox" id="escala-sem-desig" onchange="renderEscala()">
         Sem designação
       </label>
@@ -445,11 +613,11 @@ table.t tr:hover td{background:#fafaf7}
 <!-- ══ MECÂNICAS ══ -->
 <section class="view" id="view-mecanicas">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
-    <h2 style="font-family:'Fraunces',serif;font-weight:500;font-size:22px">Mecânicas</h2>
+    <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:22px">Mecânicas</h2>
     <div style="display:flex;gap:8px">
-      <button class="btn ghost sm" onclick="printMecanicas()">🖨 Imprimir</button>
-      <button class="btn sm" onclick="sugerirMecanicas()" style="background:var(--servant);border-color:var(--servant)">✨ Sugerir designações</button>
-      <button class="icon-btn danger" onclick="limparMecanicasTudo()" title="Limpar todas as designações de mecânica e limpeza das 5 semanas">🗑 Limpar tudo</button>
+      <button class="btn ghost sm" onclick="printMecanicas()">Imprimir</button>
+      <button class="btn sm" onclick="sugerirMecanicas()">Sugerir designações</button>
+      <button class="icon-btn danger" onclick="limparMecanicasTudo()" title="Limpar todas as designações de mecânica e limpeza das 5 semanas">Limpar tudo</button>
     </div>
   </div>
   <div id="mecanicas-container"></div>
@@ -458,15 +626,15 @@ table.t tr:hover td{background:#fafaf7}
 <!-- ══ CAMPO ══ -->
 <section class="view" id="view-campo">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
-    <h2 style="font-family:'Fraunces',serif;font-weight:500;font-size:22px">Saídas de Campo</h2>
+    <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:22px">Saídas de Campo</h2>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn ghost sm" onclick="printCampo()">🖨 Imprimir lista</button>
-      <button class="btn sm" onclick="sugerirCampo()" style="background:var(--servant);border-color:var(--servant)">✨ Sugerir dirigentes</button>
+      <button class="btn ghost sm" onclick="printCampo()">Imprimir lista</button>
+      <button class="btn sm" onclick="sugerirCampo()">Sugerir dirigentes</button>
     </div>
   </div>
 
   <div style="margin-bottom:16px">
-    <button class="btn ghost sm" onclick="openCampoConfig()">⚙ Configurar dias e locais</button>
+    <button class="btn ghost sm" onclick="openCampoConfig()">Configurar dias e locais</button>
   </div>
 
   <div id="campo-container"></div>
@@ -475,12 +643,12 @@ table.t tr:hover td{background:#fafaf7}
 <!-- ══ LIMPEZA ══ -->
 <section class="view" id="view-limpeza">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
-    <h2 style="font-family:'Fraunces',serif;font-weight:500;font-size:22px">Limpeza</h2>
-    <button class="btn sm" onclick="autoRotateLimpeza()">🔄 Rotacionar grupos</button>
+    <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:22px">Limpeza</h2>
+    <button class="btn sm" onclick="autoRotateLimpeza()">Rotacionar grupos</button>
   </div>
   <!-- Gerenciar grupos -->
   <div class="settings-card" style="margin-bottom:20px">
-    <h3 style="font-family:'Fraunces',serif;font-weight:500;font-size:16px;margin-bottom:12px">Grupos de limpeza</h3>
+    <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:16px;margin-bottom:12px">Grupos de limpeza</h3>
     <div id="grupos-list" style="margin-bottom:12px"></div>
     <div style="display:grid;grid-template-columns:1fr auto;gap:8px">
       <input type="text" id="grupo-nome" placeholder="Nome do grupo (ex: Grupo A)">
@@ -493,12 +661,12 @@ table.t tr:hover td{background:#fafaf7}
 
 <!-- ══ ADMIN ══ -->
 <section class="view" id="view-admin">
-  <h2 style="font-family:'Fraunces',serif;font-weight:500;font-size:22px;margin-bottom:20px">Painel de Administração</h2>
+  <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:22px;margin-bottom:20px">Painel de Administração</h2>
 
   <!-- Info da congregação -->
   <div class="settings-card">
     <h3>Congregação</h3>
-    <div id="admin-cong-info" style="font-size:13px;color:var(--ink2);margin-bottom:12px"></div>
+    <div id="admin-cong-info" style="font-size:15px;color:var(--ink2);margin-bottom:12px"></div>
     <div style="display:grid;grid-template-columns:1fr auto;gap:8px">
       <input type="text" id="admin-cong-nome" placeholder="Nome da congregação">
       <button class="btn" onclick="adminSalvarNome()">Salvar</button>
@@ -508,7 +676,7 @@ table.t tr:hover td{background:#fafaf7}
   <!-- Administradores -->
   <div class="settings-card">
     <h3>Administradores</h3>
-    <p style="font-size:13px;color:var(--ink2);margin-bottom:12px">
+    <p style="font-size:15px;color:var(--ink2);margin-bottom:12px">
       Administradores têm acesso completo ao app — programação, mecânicas, campo e configurações.
     </p>
     <div id="admin-admins-list" style="margin-bottom:12px"></div>
@@ -521,22 +689,22 @@ table.t tr:hover td{background:#fafaf7}
   <!-- Publicadores cadastrados com email -->
   <div class="settings-card">
     <h3>Publicadores com acesso</h3>
-    <p style="font-size:13px;color:var(--ink2);margin-bottom:12px">
-      Publicadores com e-mail cadastrado podem fazer login e ver suas designações.
+    <p style="font-size:15px;color:var(--ink2);margin-bottom:12px">
+      Quem entrou pelo link de convite. Só consegue ver, não altera nada.
     </p>
     <div id="admin-pub-list"></div>
-    <div style="margin-top:10px;font-size:12px;color:var(--muted)">
-      Para adicionar publicadores, edite a ficha da pessoa em <strong>Pessoas</strong> e preencha o campo E-mail.
+    <div style="margin-top:10px;font-size:14px;color:var(--muted)">
+      Para dar acesso, toque no 🔗 ao lado do nome em <strong>Pessoas</strong> e mande o link.
     </div>
   </div>
 
   <!-- ID da congregação -->
   <div class="settings-card">
     <h3>ID da congregação</h3>
-    <p style="font-size:13px;color:var(--ink2);margin-bottom:8px">
+    <p style="font-size:15px;color:var(--ink2);margin-bottom:8px">
       Não divulgue este código. Para outra pessoa administrar, adicione o e-mail dela abaixo e mande o link de entrada.
     </p>
-    <div id="admin-cong-id" style="font-family:monospace;font-size:13px;background:var(--line);padding:8px 12px;border-radius:2px;user-select:all"></div>
+    <div id="admin-cong-id" style="font-family:monospace;font-size:15px;background:var(--line);padding:8px 12px;border-radius:2px;user-select:all"></div>
   </div>
 </section>
 
@@ -554,7 +722,7 @@ table.t tr:hover td{background:#fafaf7}
       <label>Mecânicas — grupo único por semana</label>
       <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:4px">
         <input type="checkbox" id="cfg-mec-unico" onchange="saveCfg()">
-        <span style="font-size:13px;color:var(--ink2)">Usar o mesmo grupo de mecânicas para Meio de Semana e Fim de Semana</span>
+        <span style="font-size:15px;color:var(--ink2)">Usar o mesmo grupo de mecânicas para Meio de Semana e Fim de Semana</span>
       </label>
     </div>
     <div class="form-row"><label>Horário de início da reunião</label>
@@ -564,15 +732,15 @@ table.t tr:hover td{background:#fafaf7}
       <select id="cfg-dia" onchange="saveCfg()">
         <option value="">Não informado</option><option value="1">Segunda</option><option value="2">Terça</option><option value="3">Quarta</option><option value="4">Quinta</option><option value="5">Sexta</option><option value="6">Sábado</option><option value="0">Domingo</option>
       </select>
-      <div style="font-size:12px;color:var(--ink2);margin-top:4px">Com o dia certo, os avisos saem com a data e as ausências ficam exatas.</div>
+      <div style="font-size:14px;color:var(--ink2);margin-top:4px">Com o dia certo, os avisos saem com a data e as ausências ficam exatas.</div>
     </div>
-    <p style="font-size:12px;color:var(--muted);margin-top:6px">
+    <p style="font-size:14px;color:var(--muted);margin-top:6px">
       Os horários são calculados sozinhos pelas durações, com o minuto de conselho depois de cada estudante. Se você digitar um horário, a semana passa a usar os seus; "Recalcular horários" volta ao automático.
     </p>
   </div>
   <div class="settings-card">
     <h3>Eventos especiais</h3>
-    <p style="font-size:13px;color:var(--ink2);margin-bottom:14px">
+    <p style="font-size:15px;color:var(--ink2);margin-bottom:14px">
       Assembleias de Circuito, Congressos e outros eventos de fim de semana cancelam a reunião do
       meio de semana daquela semana. Cadastre abaixo informando qualquer dia do evento — o app
       identifica a semana automaticamente. No documento gerado, aparece o nome do evento no lugar da programação.
@@ -580,11 +748,11 @@ table.t tr:hover td{background:#fafaf7}
     <div id="events-list" style="margin-bottom:12px"></div>
     <div style="display:grid;grid-template-columns:1fr 160px 1fr auto;gap:8px;align-items:end">
       <div>
-        <label style="display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Nome do evento</label>
+        <label style="display:block;font-size:14px;color:var(--muted);margin-bottom:4px">Nome do evento</label>
         <input type="text" id="ev-name" placeholder="Ex: Assembleia de Circuito">
       </div>
       <div>
-        <label style="display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Tipo</label>
+        <label style="display:block;font-size:14px;color:var(--muted);margin-bottom:4px">Tipo</label>
         <select id="ev-type">
           <option value="cancel">Sem reunião (Assembleia/Congresso)</option>
           <option value="visit">Visita do Superintendente</option>
@@ -592,7 +760,7 @@ table.t tr:hover td{background:#fafaf7}
         </select>
       </div>
       <div>
-        <label style="display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Data do evento (qualquer dia da semana)</label>
+        <label style="display:block;font-size:14px;color:var(--muted);margin-bottom:4px">Data do evento (qualquer dia da semana)</label>
         <input type="date" id="ev-date">
       </div>
       <button class="btn" onclick="addEvent()" style="align-self:end">+ Adicionar</button>
@@ -601,12 +769,12 @@ table.t tr:hover td{background:#fafaf7}
 
   <div class="settings-card">
     <h3>Campo — Dias e locais padrão</h3>
-    <p style="font-size:13px;color:var(--ink2);margin-bottom:12px">Configure na aba Campo usando o botão ⚙ Configurar.</p>
+    <p style="font-size:15px;color:var(--ink2);margin-bottom:12px">Configure na aba Campo usando o botão Configurar.</p>
   </div>
 
   <div class="settings-card">
     <h3>Zona de risco</h3>
-    <p style="font-size:13px;color:var(--ink2);margin-bottom:12px">Apaga todos os dados deste navegador.</p>
+    <p style="font-size:15px;color:var(--ink2);margin-bottom:12px">Apaga todos os dados deste navegador.</p>
     <button class="btn danger" onclick="resetAll()">Apagar tudo</button>
   </div>
 </section>
@@ -622,7 +790,7 @@ table.t tr:hover td{background:#fafaf7}
     <h2 style="margin:0">Exportar PDF</h2>
     <button class="btn ghost" onclick="closePdfModal()">✕ Fechar</button>
   </div>
-  <p style="font-size:13px;color:var(--ink2);margin-bottom:14px">
+  <p style="font-size:15px;color:var(--ink2);margin-bottom:14px">
     Pré-visualização fiel ao S-140 original. Escolha as semanas e toque em <strong>Baixar S-140</strong>. No Word, salve como PDF.
   </p>
   <div id="pdf-week-checks" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"></div>
@@ -643,8 +811,8 @@ table.t tr:hover td{background:#fafaf7}
   "></div>
 
   <div class="actions" style="margin-top:14px">
-    <button class="btn ghost sm" onclick="refreshPdfPreview()">🔄 Atualizar preview</button>
-    <button class="btn" onclick="generateDocx(pdfWeeks)">⬇ Baixar S-140 (.docx)</button>
+    <button class="btn ghost sm" onclick="refreshPdfPreview()">Atualizar preview</button>
+    <button class="btn" onclick="generateDocx(pdfWeeks)">Baixar S-140 (.docx)</button>
   </div>
 </div>
 </div>
@@ -654,7 +822,7 @@ table.t tr:hover td{background:#fafaf7}
 <div class="modal">
   <h2 id="pm-title">Adicionar pessoa</h2>
   <div class="form-row"><label>Nome</label><input type="text" id="pm-name"></div>
-  <div class="form-row"><label>E-mail Google <span style="font-size:11px;color:var(--muted)">(para login do publicador)</span></label><input type="email" id="pm-email" placeholder="email@gmail.com"></div>
+  <div class="form-row"><label>E-mail Google <span style="font-size:14px;color:var(--muted)">(para login do publicador)</span></label><input type="email" id="pm-email" placeholder="email@gmail.com"></div>
   <div class="form-row"><label>Função</label>
     <select id="pm-role" onchange="renderRestrictTags()">
       <option value="elder">Ancião</option>
@@ -693,7 +861,7 @@ table.t tr:hover td{background:#fafaf7}
 <div class="modal-bg" id="import-modal-bg" onclick="if(event.target===this)closeImportModal()">
 <div class="modal" style="max-width:560px">
   <h2>Importar programação da apostila</h2>
-  <p style="font-size:13px;color:var(--ink2);margin-bottom:16px">Busca temas, cânticos e durações diretamente do jw.org/pt. Requer internet.</p>
+  <p style="font-size:15px;color:var(--ink2);margin-bottom:16px">Busca temas, cânticos e durações diretamente do jw.org/pt. Requer internet.</p>
   <div class="form-row"><label>Mês e Ano</label>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
       <select id="im-month">
@@ -711,7 +879,7 @@ table.t tr:hover td{background:#fafaf7}
   <div class="modal-status" id="im-status" style="display:none"></div>
   <div class="actions" style="margin-top:14px">
     <button class="btn ghost" onclick="closeImportModal()">Cancelar</button>
-    <button class="btn ghost" id="im-btn-search" onclick="searchApostila()">🔍 Buscar semanas</button>
+    <button class="btn ghost" id="im-btn-search" onclick="searchApostila()">Buscar semanas</button>
     <button class="btn" id="im-btn-apply" style="display:none" onclick="applyApostila()">✓ Aplicar</button>
   </div>
 </div>
@@ -738,23 +906,23 @@ table.t tr:hover td{background:#fafaf7}
 <div class="modal-bg" id="convite-bg" onclick="if(event.target===this)closeConvite()">
 <div class="modal" style="max-width:480px;text-align:center">
   <h2 style="margin-bottom:8px">Link de convite</h2>
-  <div id="convite-pessoa" style="font-size:13px;color:var(--muted);margin-bottom:20px"></div>
+  <div id="convite-pessoa" style="font-size:15px;color:var(--muted);margin-bottom:20px"></div>
 
-  <div id="convite-loading" style="padding:24px;color:var(--muted)">⏳ Gerando link...</div>
+  <div id="convite-loading" style="padding:24px;color:var(--muted)">Gerando link...</div>
 
   <div id="convite-result" style="display:none">
-    <div style="background:var(--line);border-radius:8px;padding:12px 16px;margin-bottom:16px;word-break:break-all;font-size:12px;font-family:monospace;text-align:left" id="convite-url"></div>
+    <div style="background:var(--line);border-radius:8px;padding:12px 16px;margin-bottom:16px;word-break:break-all;font-size:14px;font-family:monospace;text-align:left" id="convite-url"></div>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-      <button class="btn" onclick="copiarConvite()">📋 Copiar link</button>
+      <button class="btn" onclick="copiarConvite()">Copiar link</button>
       <button class="btn ghost" onclick="compartilharConvite()">📤 Compartilhar</button>
       <button class="btn ghost" onclick="whatsappConvite()">💬 WhatsApp</button>
     </div>
-    <p style="font-size:12px;color:var(--muted);margin-top:14px">
-      ⏱ Válido por 7 dias · Uso único · O publicador faz login com Google e é reconhecido automaticamente
+    <p style="font-size:14px;color:var(--muted);margin-top:14px">
+      Válido por 7 dias · Uso único · O publicador faz login com Google e é reconhecido automaticamente
     </p>
   </div>
 
-  <div id="convite-error" style="display:none;color:var(--err);font-size:13px;padding:12px"></div>
+  <div id="convite-error" style="display:none;color:var(--err);font-size:15px;padding:12px"></div>
 
   <button class="btn ghost" onclick="closeConvite()" style="margin-top:16px">Fechar</button>
 </div>
@@ -768,7 +936,7 @@ table.t tr:hover td{background:#fafaf7}
     <button class="icon-btn" onclick="closeGuia()" style="font-size:18px">×</button>
   </div>
 
-  <div style="display:flex;flex-direction:column;gap:16px;font-size:13px;color:var(--ink2);line-height:1.6">
+  <div style="display:flex;flex-direction:column;gap:16px;font-size:15px;color:var(--ink2);line-height:1.6">
 
     <details open>
       <summary style="cursor:pointer;font-weight:600;color:var(--ink);font-size:14px;margin-bottom:6px">🚀 Primeiro acesso</summary>
@@ -777,25 +945,25 @@ table.t tr:hover td{background:#fafaf7}
         <li>Na tela de boas-vindas, escolha entre nova congregação ou importar dados existentes</li>
         <li>Vá em <strong>Pessoas</strong> e cadastre os membros (ou importe um .txt)</li>
         <li>Em <strong>Configurações</strong>, defina o nome da congregação e horário de início</li>
-        <li>Clique em <strong>📖 Importar apostila</strong> para buscar os temas do jw.org automaticamente</li>
+        <li>Clique em <strong>Importar apostila</strong> para buscar os temas do jw.org automaticamente</li>
       </ol>
     </details>
 
     <details>
-      <summary style="cursor:pointer;font-weight:600;color:var(--ink);font-size:14px;margin-bottom:6px">📅 Programação (S-140)</summary>
+      <summary style="cursor:pointer;font-weight:600;color:var(--ink);font-size:14px;margin-bottom:6px">Programação (S-140)</summary>
       <ul style="margin-left:16px;display:flex;flex-direction:column;gap:4px">
-        <li>Use <strong>✨ Sugerir designações</strong> para preencher automaticamente seguindo as regras de rotatividade</li>
+        <li>Use <strong>Sugerir designações</strong> para preencher automaticamente seguindo as regras de rotatividade</li>
         <li>Clique em qualquer campo de designação para ver a lista filtrada por elegibilidade</li>
         <li>O picker mostra quantas partes a pessoa tem no mês e a última vez que fez aquela parte, inclusive nos meses anteriores</li>
         <li>⚠ no nome = conflito (mesma seção na mesma semana)</li>
-        <li>Use <strong>⏱ Recalcular horários</strong> após configurar o horário de início</li>
+        <li>Use <strong>Recalcular horários</strong> após configurar o horário de início</li>
         <li>Use as setas <strong>‹ ›</strong> no topo para trocar de mês. Cada mês fica guardado separado, sem precisar arquivar</li>
         <li>Em <strong>Avisar as pessoas</strong>, no fim da semana, mande a designação pelo WhatsApp e marque quem já foi avisado. Na semana da reunião, o mesmo lugar vira <strong>Lembrar as pessoas</strong></li>
       </ul>
     </details>
 
     <details>
-      <summary style="cursor:pointer;font-weight:600;color:var(--ink);font-size:14px;margin-bottom:6px">👥 Pessoas e habilitações</summary>
+      <summary style="cursor:pointer;font-weight:600;color:var(--ink);font-size:14px;margin-bottom:6px">Pessoas e habilitações</summary>
       <ul style="margin-left:16px;display:flex;flex-direction:column;gap:4px">
         <li>Cada pessoa tem uma <strong>função</strong> (ancião, servo, publicador, publicadora) que define onde pode aparecer</li>
         <li><strong>Habilitações</strong>: clique nas partes que a pessoa pode fazer. Sem nenhuma marcada, a pessoa não aparece nas listas</li>
@@ -806,30 +974,30 @@ table.t tr:hover td{background:#fafaf7}
     </details>
 
     <details>
-      <summary style="cursor:pointer;font-weight:600;color:var(--ink);font-size:14px;margin-bottom:6px">⚙ Mecânicas e Limpeza</summary>
+      <summary style="cursor:pointer;font-weight:600;color:var(--ink);font-size:14px;margin-bottom:6px">Mecânicas e Limpeza</summary>
       <ul style="margin-left:16px;display:flex;flex-direction:column;gap:4px">
         <li>Na aba <strong>Mecânicas</strong>: designe Áudio, Vídeo, Microfone, Palco e Indicador por semana, para Meio de Semana e Fim de Semana separadamente</li>
         <li>Marque <strong>Mecânicas (áudio/vídeo)</strong> na ficha da pessoa para ela aparecer nesta aba</li>
-        <li>Na aba <strong>Limpeza</strong>: cadastre grupos fixos com os membros e use <strong>🔄 Rotacionar</strong> para distribuir automaticamente</li>
-        <li>Clique em <strong>🖨 Imprimir</strong> em Mecânicas para gerar a folha no formato padrão</li>
+        <li>Na aba <strong>Limpeza</strong>: cadastre grupos fixos com os membros e use <strong>Rotacionar</strong> para distribuir automaticamente</li>
+        <li>Clique em <strong>Imprimir</strong> em Mecânicas para gerar a folha no formato padrão</li>
       </ul>
     </details>
 
     <details>
-      <summary style="cursor:pointer;font-weight:600;color:var(--ink);font-size:14px;margin-bottom:6px">🏘 Campo</summary>
+      <summary style="cursor:pointer;font-weight:600;color:var(--ink);font-size:14px;margin-bottom:6px">Campo</summary>
       <ul style="margin-left:16px;display:flex;flex-direction:column;gap:4px">
-        <li>Configure os <strong>dias recorrentes</strong> e <strong>locais</strong> em ⚙ Configurar</li>
+        <li>Configure os <strong>dias recorrentes</strong> e <strong>locais</strong> em Configurar</li>
         <li>Troque o mês no topo: a tabela mostra todos os dias daquele mês automaticamente</li>
-        <li>Use <strong>✨ Sugerir dirigentes</strong> para distribuir automaticamente</li>
+        <li>Use <strong>Sugerir dirigentes</strong> para distribuir automaticamente</li>
         <li>Imprima a <strong>Lista de Campo</strong> no formato padrão com 🖨</li>
       </ul>
     </details>
 
     <details>
-      <summary style="cursor:pointer;font-weight:600;color:var(--ink);font-size:14px;margin-bottom:6px">💾 Dados e backup</summary>
+      <summary style="cursor:pointer;font-weight:600;color:var(--ink);font-size:14px;margin-bottom:6px">Dados e backup</summary>
       <ul style="margin-left:16px;display:flex;flex-direction:column;gap:4px">
         <li>Os dados são salvos <strong>automaticamente</strong> no banco. O topo mostra "Salvo às…" ou "Não salvou"</li>
-        <li>Use <strong>💾 Exportar</strong> regularmente para fazer backup (.json)</li>
+        <li>Use <strong>Exportar</strong> regularmente para fazer backup (.json)</li>
         <li>Para usar em outro dispositivo: Exportar → enviar o arquivo → Importar no novo dispositivo</li>
         <li>A sugestão automática olha sozinha os três meses anteriores para fazer o rodízio</li>
         <li>Cada congregação usa o mesmo site com seus próprios dados no dispositivo</li>
@@ -858,8 +1026,8 @@ table.t tr:hover td{background:#fafaf7}
   <div style="background:var(--surface);max-width:520px;width:100%;border-radius:4px;overflow:hidden">
     <!-- Header -->
     <div style="background:var(--accent);padding:24px 28px">
-      <div style="font-family:'Fraunces',serif;font-size:28px;font-weight:500;color:#fff">Bem-vindo ao Cronos</div>
-      <div style="font-size:13px;color:rgba(255,255,255,.8);margin-top:4px">Programador de Reunião</div>
+      <div style="font-family:'Schibsted Grotesk',sans-serif;font-size:28px;font-weight:500;color:#fff">Bem-vindo ao Cronos</div>
+      <div style="font-size:15px;color:rgba(255,255,255,.8);margin-top:4px">Programador de Reunião</div>
     </div>
     <!-- Conteúdo -->
     <div style="padding:24px 28px">
@@ -876,7 +1044,7 @@ table.t tr:hover td{background:#fafaf7}
           <div style="font-size:28px">🆕</div>
           <div>
             <div style="font-weight:600;font-size:14px;color:var(--ink)">Configurar nova congregação</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:2px">Começar do zero — cadastre as pessoas e configure o app</div>
+            <div style="font-size:14px;color:var(--muted);margin-top:2px">Começar do zero — cadastre as pessoas e configure o app</div>
           </div>
         </div>
       </div>
@@ -890,7 +1058,7 @@ table.t tr:hover td{background:#fafaf7}
           <div style="font-size:28px">📂</div>
           <div>
             <div style="font-weight:600;font-size:14px;color:var(--ink)">Já tenho dados salvos</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:2px">Importar arquivo .json exportado anteriormente</div>
+            <div style="font-size:14px;color:var(--muted);margin-top:2px">Importar arquivo .json exportado anteriormente</div>
           </div>
         </div>
         <input type="file" id="welcome-import-file" accept=".json" style="display:none" onchange="welcomeImport(event)">
@@ -905,14 +1073,14 @@ table.t tr:hover td{background:#fafaf7}
           <div style="font-size:28px">📄</div>
           <div>
             <div style="font-weight:600;font-size:14px;color:var(--ink)">Importar lista de pessoas (.txt)</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:2px">Tenho um arquivo .txt com os nomes e funções da congregação</div>
+            <div style="font-size:14px;color:var(--muted);margin-top:2px">Tenho um arquivo .txt com os nomes e funções da congregação</div>
           </div>
         </div>
         <input type="file" id="welcome-txt-file" accept=".txt" style="display:none" onchange="welcomeImportTxt(event)">
       </div>
 
-      <div style="margin-top:16px;padding:10px 14px;background:#f7f5f0;border-radius:2px;font-size:12px;color:var(--muted)">
-        💡 <strong>Dica:</strong> O Cronos funciona por dispositivo. Cada responsável da congregação deve exportar os dados e importar no seu dispositivo. Use <strong>💾 Exportar</strong> para fazer backup a qualquer momento.
+      <div style="margin-top:16px;padding:10px 14px;background:#f7f5f0;border-radius:2px;font-size:14px;color:var(--muted)">
+        💡 <strong>Dica:</strong> O Cronos funciona por dispositivo. Cada responsável da congregação deve exportar os dados e importar no seu dispositivo. Use <strong>Exportar</strong> para fazer backup a qualquer momento.
       </div>
     </div>
   </div>
@@ -928,19 +1096,19 @@ table.t tr:hover td{background:#fafaf7}
     <div id="locais-list" style="margin-bottom:8px"></div>
     <div style="display:grid;grid-template-columns:1fr 100px auto;gap:8px;margin-bottom:8px">
       <input type="text" id="local-input" placeholder="Ex: Poloni, Rural">
-      <input type="text" id="local-hora-input" placeholder="Horário ex: 07:45" style="padding:7px 9px;border:1px solid var(--line);font-family:inherit;font-size:13px;border-radius:2px">
+      <input type="text" id="local-hora-input" placeholder="Horário ex: 07:45" style="padding:7px 9px;border:1px solid var(--line);font-family:inherit;font-size:15px;border-radius:2px">
       <button class="btn" onclick="addLocal()">+ Adicionar</button>
     </div>
-    <div style="font-size:11px;color:var(--muted);margin-bottom:8px">Horário específico do local (opcional — sobrepõe o horário padrão do dia)</div>
-    <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Dias permitidos (vazio = todos os dias):</div>
+    <div style="font-size:14px;color:var(--muted);margin-bottom:8px">Horário específico do local (opcional — sobrepõe o horário padrão do dia)</div>
+    <div style="font-size:14px;color:var(--muted);margin-bottom:6px">Dias permitidos (vazio = todos os dias):</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <label style="display:flex;align-items:center;gap:3px;font-size:12px;cursor:pointer"><input type="checkbox" class="local-dia-cb" value="0"> Dom</label>
-      <label style="display:flex;align-items:center;gap:3px;font-size:12px;cursor:pointer"><input type="checkbox" class="local-dia-cb" value="1"> Seg</label>
-      <label style="display:flex;align-items:center;gap:3px;font-size:12px;cursor:pointer"><input type="checkbox" class="local-dia-cb" value="2"> Ter</label>
-      <label style="display:flex;align-items:center;gap:3px;font-size:12px;cursor:pointer"><input type="checkbox" class="local-dia-cb" value="3"> Qua</label>
-      <label style="display:flex;align-items:center;gap:3px;font-size:12px;cursor:pointer"><input type="checkbox" class="local-dia-cb" value="4"> Qui</label>
-      <label style="display:flex;align-items:center;gap:3px;font-size:12px;cursor:pointer"><input type="checkbox" class="local-dia-cb" value="5"> Sex</label>
-      <label style="display:flex;align-items:center;gap:3px;font-size:12px;cursor:pointer"><input type="checkbox" class="local-dia-cb" value="6"> Sáb</label>
+      <label style="display:flex;align-items:center;gap:3px;font-size:14px;cursor:pointer"><input type="checkbox" class="local-dia-cb" value="0"> Dom</label>
+      <label style="display:flex;align-items:center;gap:3px;font-size:14px;cursor:pointer"><input type="checkbox" class="local-dia-cb" value="1"> Seg</label>
+      <label style="display:flex;align-items:center;gap:3px;font-size:14px;cursor:pointer"><input type="checkbox" class="local-dia-cb" value="2"> Ter</label>
+      <label style="display:flex;align-items:center;gap:3px;font-size:14px;cursor:pointer"><input type="checkbox" class="local-dia-cb" value="3"> Qua</label>
+      <label style="display:flex;align-items:center;gap:3px;font-size:14px;cursor:pointer"><input type="checkbox" class="local-dia-cb" value="4"> Qui</label>
+      <label style="display:flex;align-items:center;gap:3px;font-size:14px;cursor:pointer"><input type="checkbox" class="local-dia-cb" value="5"> Sex</label>
+      <label style="display:flex;align-items:center;gap:3px;font-size:14px;cursor:pointer"><input type="checkbox" class="local-dia-cb" value="6"> Sáb</label>
     </div>
   </div>
 
@@ -949,8 +1117,8 @@ table.t tr:hover td{background:#fafaf7}
     <div id="dias-list" style="margin-bottom:8px"></div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:end;margin-bottom:8px">
       <div>
-        <label style="font-size:11px;color:var(--muted)">Dia da semana</label>
-        <select id="dia-semana" style="width:100%;padding:7px 9px;border:1px solid var(--line);font-family:inherit;font-size:13px;border-radius:2px">
+        <label style="font-size:14px;color:var(--muted)">Dia da semana</label>
+        <select id="dia-semana" style="width:100%;padding:7px 9px;border:1px solid var(--line);font-family:inherit;font-size:15px;border-radius:2px">
           <option value="0">Domingo</option>
           <option value="1">Segunda</option>
           <option value="2">Terça</option>
@@ -961,43 +1129,43 @@ table.t tr:hover td{background:#fafaf7}
         </select>
       </div>
       <div>
-        <label style="font-size:11px;color:var(--muted)">Período</label>
-        <select id="dia-periodo" style="width:100%;padding:7px 9px;border:1px solid var(--line);font-family:inherit;font-size:13px;border-radius:2px">
+        <label style="font-size:14px;color:var(--muted)">Período</label>
+        <select id="dia-periodo" style="width:100%;padding:7px 9px;border:1px solid var(--line);font-family:inherit;font-size:15px;border-radius:2px">
           <option value="Manhã">Manhã</option>
           <option value="Tarde">Tarde</option>
           <option value="Noite">Noite</option>
         </select>
       </div>
       <div>
-        <label style="font-size:11px;color:var(--muted)">Horário</label>
-        <input type="text" id="dia-hora" placeholder="08:15" style="padding:7px 9px;border:1px solid var(--line);font-family:inherit;font-size:13px;border-radius:2px;width:100%">
+        <label style="font-size:14px;color:var(--muted)">Horário</label>
+        <input type="text" id="dia-hora" placeholder="08:15" style="padding:7px 9px;border:1px solid var(--line);font-family:inherit;font-size:15px;border-radius:2px;width:100%">
       </div>
       <button class="btn" onclick="addDia()" style="align-self:end">+</button>
     </div>
     <div style="margin-bottom:4px">
-      <label style="font-size:11px;color:var(--muted)">Dirigentes permitidos neste dia (vazio = todos os habilitados)</label>
+      <label style="font-size:14px;color:var(--muted)">Dirigentes permitidos neste dia (vazio = todos os habilitados)</label>
       <div id="dia-dirigentes-sel" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:2px;min-height:36px;background:var(--bg)"></div>
-      <div style="font-size:11px;color:var(--muted);margin-top:3px">Clique para abrir o seletor após configurar as pessoas</div>
+      <div style="font-size:14px;color:var(--muted);margin-top:3px">Clique para abrir o seletor após configurar as pessoas</div>
 
   <div class="form-row" style="margin-top:16px">
-    <label>Saídas pontuais <span style="font-size:11px;color:var(--muted);font-weight:400">(datas específicas, ex: visita do SC)</span></label>
+    <label>Saídas pontuais <span style="font-size:14px;color:var(--muted);font-weight:400">(datas específicas, ex: visita do SC)</span></label>
     <div id="pontuais-list" style="margin-bottom:8px"></div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:end;margin-bottom:8px">
       <div>
-        <label style="font-size:11px;color:var(--muted)">Data</label>
-        <input type="date" id="pontual-data" style="padding:7px 9px;border:1px solid var(--line);font-family:inherit;font-size:13px;border-radius:2px;width:100%">
+        <label style="font-size:14px;color:var(--muted)">Data</label>
+        <input type="date" id="pontual-data" style="padding:7px 9px;border:1px solid var(--line);font-family:inherit;font-size:15px;border-radius:2px;width:100%">
       </div>
       <div>
-        <label style="font-size:11px;color:var(--muted)">Período</label>
-        <select id="pontual-periodo" style="width:100%;padding:7px 9px;border:1px solid var(--line);font-family:inherit;font-size:13px;border-radius:2px">
+        <label style="font-size:14px;color:var(--muted)">Período</label>
+        <select id="pontual-periodo" style="width:100%;padding:7px 9px;border:1px solid var(--line);font-family:inherit;font-size:15px;border-radius:2px">
           <option value="Manhã">Manhã</option>
           <option value="Tarde">Tarde</option>
           <option value="Noite">Noite</option>
         </select>
       </div>
       <div>
-        <label style="font-size:11px;color:var(--muted)">Horário</label>
-        <input type="text" id="pontual-hora" placeholder="08:15" style="padding:7px 9px;border:1px solid var(--line);font-family:inherit;font-size:13px;border-radius:2px;width:100%">
+        <label style="font-size:14px;color:var(--muted)">Horário</label>
+        <input type="text" id="pontual-hora" placeholder="08:15" style="padding:7px 9px;border:1px solid var(--line);font-family:inherit;font-size:15px;border-radius:2px;width:100%">
       </div>
       <button class="btn" onclick="addPontual()" style="align-self:end">+</button>
     </div>
@@ -1407,7 +1575,7 @@ function redesenhar(){
   const a=document.activeElement, id=a?.id, ini=a?.selectionStart, fim=a?.selectionEnd;
   renderSchedule(); updateHeaderCong();
   const v=document.querySelector('nav.tabs button.active')?.dataset.view;
-  if(v && v!=='schedule' && v!=='admin' && v!=='settings') switchView(v);
+  if(v && v!=='schedule' && v!=='admin' && v!=='settings'){ const y=window.scrollY; switchView(v); window.scrollTo(0,y); }
   if(id){ const el=document.getElementById(id); if(el && el!==document.activeElement){ el.focus({preventScroll:true}); try{ el.setSelectionRange(ini,fim); }catch(e){} } }
 }
 
@@ -1515,6 +1683,7 @@ function recalcTimes(){
    VIEWS
 ════════════════════════════════════════ */
 function switchView(name){
+  document.body.dataset.view=name; window.scrollTo(0,0);
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.getElementById('view-'+name).classList.add('active');
   document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
@@ -1538,7 +1707,7 @@ function toggleTheme(){
   const isDark = document.documentElement.getAttribute('data-theme')==='dark';
   const newTheme = isDark ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', newTheme);
-  document.getElementById('theme-btn').textContent = newTheme==='dark' ? '☀' : '🌙';
+  document.getElementById('theme-btn').textContent = newTheme==='dark' ? 'Tema claro' : 'Tema escuro';
   localStorage.setItem('s140-theme', newTheme);
 }
 
@@ -1548,7 +1717,7 @@ function applyTheme(){
   const theme = saved || (prefersDark ? 'dark' : 'light');
   document.documentElement.setAttribute('data-theme', theme);
   const btn = document.getElementById('theme-btn');
-  if(btn) btn.textContent = theme==='dark' ? '☀' : '🌙';
+  if(btn) btn.textContent = theme==='dark' ? 'Tema claro' : 'Tema escuro';
 }
 
 function saveCfg(){
@@ -1590,20 +1759,15 @@ function renderSchedule(){
   renderMesBar();
   // tabs
   const tabs=document.getElementById('week-tabs');
-  tabs.innerHTML=[1,2,3,4,5].map((n,i)=>{
-    const cls=weekCompleteness(i);
-    const prog=weekProgress(i);
-    const tooltip=cls==='empty'?'Semana vazia':
-                  cls==='full'?'Completa':
-                  `${prog.filled}/${prog.total} campos`;
-    return `<button class="${i===activeWeek?'active':''}" onclick="setActiveWeek(${i})"
-      title="${tooltip}">
-      Sem. ${n}
-      <span class="week-badge ${cls}" style="position:relative">
-        ${cls==='partial'?`<span style="font-size:8px;font-weight:700">${prog.pct}%</span>`:''}
-      </span>
-    </button>`;
+  const [ay,am]=mesKey().split('-').map(Number), qtd=getMondaysOfMonth(am,ay).length;
+  if(activeWeek>=qtd) activeWeek=0;
+  tabs.innerHTML=state.weeks.map((w,i)=>{
+    if(i>=qtd && !w.DATA) return ''; // mês de quatro semanas não mostra a quinta
+    const [txt,cls]=situacaoSemana(i);
+    return `<button type="button" class="${i===activeWeek?'active':''}" ${i===activeWeek?'aria-current="true"':''} onclick="setActiveWeek(${i})"><span class="sem-topo"><b>${esc(rotuloCurto(w,i))}</b><small class="${cls}">${txt}</small></span>${faixa(w)}</button>`;
   }).join('');
+  const at=tabs.querySelector('.active'); if(at && tabs.scrollWidth>tabs.clientWidth) tabs.scrollLeft=at.offsetLeft-tabs.offsetLeft-16;
+  renderHero(); renderFaltas();
 
   // panels
   const cont=document.getElementById('weeks-container');
@@ -1660,18 +1824,17 @@ function buildWeekPanel(n){
     const diasSemCampo = (w._cancelDiasCampo||[]).join(', ');
     return seletorTipo+`
     <div style="text-align:center;padding:48px 24px">
-      <div style="font-size:32px;margin-bottom:12px">📅</div>
-      <div style="font-family:'Fraunces',serif;font-size:22px;font-weight:500;margin-bottom:8px">${esc(w._evento)}</div>
-      <div style="color:var(--muted);font-size:13px;margin-bottom:20px">${esc(w.DATA||'')} — Sem reunião do meio de semana</div>
+            <div style="font-family:'Schibsted Grotesk',sans-serif;font-size:22px;font-weight:500;margin-bottom:8px">${esc(w._evento)}</div>
+      <div style="color:var(--muted);font-size:15px;margin-bottom:20px">${esc(w.DATA||'')} — Sem reunião do meio de semana</div>
       <div style="max-width:300px;margin:0 auto 20px;text-align:left">
-        <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px">
+        <label style="font-size:14px;color:var(--muted);display:block;margin-bottom:6px">
           Dias do mês sem campo (ex: 13, 14, 15)
         </label>
         <input type="text" placeholder="ex: 13, 14, 15"
           value="${esc(diasSemCampo)}"
           oninput="setCancelDiasCampo(${n}, this.value)"
-          style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:2px;font-family:inherit;font-size:13px;text-align:center">
-        <div style="font-size:11px;color:var(--muted);margin-top:4px">Esses dias aparecem como "sem campo" na aba Campo</div>
+          style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:2px;font-family:inherit;font-size:15px;text-align:center">
+        <div style="font-size:14px;color:var(--muted);margin-top:4px">Esses dias aparecem como "sem campo" na aba Campo</div>
       </div>
     </div>`;
   }
@@ -1679,15 +1842,15 @@ function buildWeekPanel(n){
   return seletorTipo + `
   <div class="row r-head r-head3" style="margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--line)">
     <div>
-      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Data da semana</div>
+      <div style="font-size:14px;color:var(--muted);margin-bottom:4px">Data da semana</div>
       ${fld('DATA')}
     </div>
     <div>
-      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Leitura semanal da Bíblia</div>
+      <div style="font-size:14px;color:var(--muted);margin-bottom:4px">Leitura semanal da Bíblia</div>
       ${fld('LEITURA_SEMANAL')}
     </div>
     <div>
-      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Presidente</div>
+      <div style="font-size:14px;color:var(--muted);margin-bottom:4px">Presidente</div>
       ${fld('PRESIDENTE')}
     </div>
   </div>
@@ -1696,17 +1859,17 @@ function buildWeekPanel(n){
     <div class="row r-cantico">
       ${fld('H_CANTICO1')}
       <div class="field-label">Cântico de abertura</div>
-      <div style="font-size:11px;color:var(--muted);align-self:center">Nº</div>
+      <div style="font-size:14px;color:var(--muted);align-self:center">Nº</div>
       ${fld('N_CANTICO1')}
     </div>
     <div class="row r-simple">
       ${fld('H_COMENT_INICIAIS')}
-      <div class="field-label">Oração + Comentários iniciais</div>
+      <div class="field-label">Oração e comentários iniciais</div>
       ${fld('ORACAO_INICIAL')}
     </div>
   </div>
 
-  <div class="section"><h3>Tesouros da Palavra de Deus</h3>
+  <div class="section sec-t"><h3>Tesouros da Palavra de Deus</h3>
     <div class="row r-simple">
       ${fld('H_TESOURO')}
       ${fld('TESOURO_TEMA')}
@@ -1724,23 +1887,22 @@ function buildWeekPanel(n){
     </div>
   </div>
 
-  <div class="section"><h3>Faça Seu Melhor no Ministério</h3>
+  <div class="section sec-f"><h3>Faça Seu Melhor no Ministério</h3>
     <div class="row r-fsm">${fld('H_FSM1')}${fld('FSM1_TEMA')}${fld('FSM1_DUR')}<div>${fld('FSM1_DUPLA_SP')}${seletorForma(n,1)}</div></div>
     <div class="row r-fsm">${fld('H_FSM2')}${fld('FSM2_TEMA')}${fld('FSM2_DUR')}<div>${fld('FSM2_DUPLA_SP')}${seletorForma(n,2)}</div></div>
     <div class="row r-fsm">${fld('H_FSM3')}${fld('FSM3_TEMA')}${fld('FSM3_DUR')}<div>${fld('FSM3_DUPLA_SP')}${seletorForma(n,3)}</div></div>
     ${(w.FSM4_TEMA||w.FSM4_DUR||(w.FSM4_DUPLA_SP&&(w.FSM4_DUPLA_SP.a||w.FSM4_DUPLA_SP.b))) ? `<div class="row r-fsm">${fld('H_FSM4')}${fld('FSM4_TEMA')}${fld('FSM4_DUR')}<div>${fld('FSM4_DUPLA_SP')}${seletorForma(n,4)}</div></div>` : `<button class="btn ghost sm" style="margin-top:6px" onclick="addFSM4(${n})">+ 4ª parte</button>`}
-    <div style="font-size:11px;color:var(--muted);margin-top:4px">Colunas: Horário · Tema · Min · Designado</div>
   </div>
 
-  <div class="section"><h3>Nossa Vida Cristã</h3>
+  <div class="section sec-v"><h3>Nossa Vida Cristã</h3>
     <div class="row r-cantico">
       ${fld('H_CANTICO2')}
       <div class="field-label">Cântico do meio</div>
-      <div style="font-size:11px;color:var(--muted);align-self:center">Nº</div>
+      <div style="font-size:14px;color:var(--muted);align-self:center">Nº</div>
       ${fld('N_CANTICO2')}
     </div>
     <div class="row r-nvc">${fld('H_NVC1')}${fld('NVC1_TEMA')}${fld('NVC1_DUR')}${fld('NVC1_NOME')}</div>
-    <div class="row r-nvc">${fld('H_NVC2')}${fld('NVC2_TEMA')}${fld('NVC2_DUR')}${fld('NVC2_NOME')}</div>
+    ${w.NVC2_TEMA||w.NVC2_DUR||w.NVC2_NOME ? `<div class="row r-nvc">${fld('H_NVC2')}${fld('NVC2_TEMA')}${fld('NVC2_DUR')}${fld('NVC2_NOME')}</div>` : `<button class="btn ghost sm" style="margin:6px 0" onclick="state.weeks[${n}].NVC2_TEMA=' ';save();renderSchedule()">+ 2ª parte</button>`}
     ${visita ? `
     <div class="row r-time-label">
       ${fld('H_COMENT_FINAIS')}
@@ -1756,11 +1918,10 @@ function buildWeekPanel(n){
         <label>Orador<input id="f-${n}-_eventoOrador" type="text" placeholder="Nome do irmão" value="${esc(w._eventoOrador||'')}" oninput="setEventoOrador(${n},this.value)"></label>
       </div>
     </div>` : `
-    <div class="row" style="grid-template-columns:80px 1fr 1fr 1fr">
+    <div class="row r-ebc">
       ${fld('H_EBC')}
-      <div class="field-label">EBC (30 min)</div>
-      ${fld('EBC_DIRIGENTE')}
-      ${fld('EBC_LEITOR')}
+      <div class="field-label">Estudo bíblico de congregação (30 min)</div>
+      <div class="par">${fld('EBC_DIRIGENTE')}${fld('EBC_LEITOR')}</div>
     </div>
     <div class="row r-time-label">
       ${fld('H_COMENT_FINAIS')}
@@ -1769,7 +1930,7 @@ function buildWeekPanel(n){
     <div class="row r-cantico">
       ${fld('H_CANTICO3')}
       <div class="field-label">Cântico final${visita?" (escolhido pelo superintendente)":""}</div>
-      <div style="font-size:11px;color:var(--muted);align-self:center">Nº</div>
+      <div style="font-size:14px;color:var(--muted);align-self:center">Nº</div>
       ${fld('N_CANTICO3')}
     </div>
     <div class="row r-simple" style="margin-top:4px">
@@ -1807,10 +1968,6 @@ function renderField(n, part){
         ${renderPicker(n,part,v?.a,'a',warnCls)}
         ${renderPicker(n,part,v?.b,'b',warnCls)}
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px">
-        <span style="font-size:10px;color:var(--muted);text-align:center">Estudante / Principal</span>
-        <span style="font-size:10px;color:var(--muted);text-align:center">Ajudante</span>
-      </div>
     </div>`;
   return '';
 }
@@ -1818,7 +1975,7 @@ function renderField(n, part){
 function renderPicker(n, part, currentId, pairKey, warnCls=''){
   const id=`pk-${n}-${part.tag}`+(pairKey?`-${pairKey}`:'');
   const person=currentId ? state.people.find(p=>p.id===currentId) : null;
-  const ph=pairKey==='b' ? 'Ajudante' : pairKey==='a' ? 'Estudante' : 'Selecionar...';
+  const ph=pairKey==='b' ? 'Ajudante' : pairKey==='a' ? 'Estudante' : part.tag==='EBC_DIRIGENTE' ? 'Dirigente' : part.tag==='EBC_LEITOR' ? 'Leitor' : 'Escolher nome';
   const badge=person ? `<span class="tag ${ROLES[person.role].cls}">${ROLES[person.role].short}</span>` : '';
   const labelCls=person ? 'label' : 'label empty';
   const aviso=person ? avisoPessoa(person, part.tag, n, pairKey) : '';
@@ -1859,7 +2016,7 @@ function fillPicker(pickerEl,n,tag,pairKey){
   for(const p of pool){ if(avisoPessoa(p,tag,n,pairKey)) restricted.push(p); else groups[p.role].push(p); }
 
   const dd=pickerEl.querySelector('.picker-dropdown');
-  let html=`<div class="picker-search"><input type="text" placeholder="Buscar..." oninput="filterPicker(this,'${pickerEl.id}')"></div>`;
+  let html=`<div class="picker-search"><input type="text" placeholder="Buscar..." oninput="filterPicker(this,'${pickerEl.id}')"><button type="button" class="picker-fechar" onclick="fecharListas()">Fechar</button></div>`;
 
   const order=[['elder','Anciãos'],['servant','Servos ministeriais'],['publisher','Publicadores'],['female','Publicadoras']];
   let any=false;
@@ -1965,6 +2122,7 @@ function setF(n,tag,val){
   save();
   if(muda) redesenhar();
   if(!tag.startsWith('H_')) atualizarHorariosNaTela(n);
+  if(n===activeWeek) renderHero();
 }
 
 document.addEventListener('click',e=>{
@@ -2010,7 +2168,7 @@ function renderRestrictTags(){
   // Para publicadoras: mostra só FSM e uma nota explicativa
   if(isFemale){
     c.innerHTML = `
-      <div style="font-size:12px;color:var(--muted);margin-bottom:6px;font-style:italic">
+      <div style="font-size:14px;color:var(--muted);margin-bottom:6px;font-style:italic">
         Publicadoras participam do Faça Seu Melhor e podem dirigir o campo.
       </div>
       <div class="restrict-tag${tempRestrict.includes('fsm')?' on':''}" onclick="toggleRestrict('fsm')">Faça Seu Melhor (estudante/ajudante)</div>
@@ -2083,10 +2241,10 @@ function renderPeople(){
       <td><span class="tag ${ROLES[p.role].cls}">${ROLES[p.role].label}</span></td>
       <td>${p.reading?'✓':'—'}</td>
       <td>${p.talks?'✓':'—'}</td>
-      <td style="font-size:12px;color:var(--muted)">
+      <td style="font-size:14px;color:var(--muted)">
         ${p.email?`<span style="color:var(--elder)">${esc(p.email)}</span><br>`:''}
         ${unavailStr!=='—'?`<span style="color:var(--warn)">Ausente: ${unavailStr}</span><br>`:''}
-        Habilitações: ${abilitiesStr}
+        ${abilitiesStr}
       </td>
       <td style="text-align:right;white-space:nowrap">
         <button class="icon-btn" onclick="openPersonModal('${p.id}')" title="Editar">✎</button>
@@ -2184,7 +2342,7 @@ async function searchApostila(){
   const month=parseInt(document.getElementById('im-month').value);
   const year =parseInt(document.getElementById('im-year').value);
   const btn=document.getElementById('im-btn-search');
-  btn.disabled=true; btn.textContent='⏳ Buscando...';
+  btn.disabled=true; btn.textContent='Buscando...';
   document.getElementById('im-btn-apply').style.display='none';
   document.getElementById('im-preview').style.display='none';
   setImStatus('Conectando ao jw.org…','loading');
@@ -2244,7 +2402,7 @@ async function searchApostila(){
     setImStatus('⚠ Erro: '+e.message+'\n\nVerifique sua conexão com a internet.','err');
     showManualEntry(month, year);
   } finally {
-    btn.disabled=false; btn.textContent='🔍 Buscar semanas';
+    btn.disabled=false; btn.textContent='Buscar semanas';
   }
 }
 
@@ -2374,7 +2532,7 @@ function parseJwHtml(raw){
 function showImPreview(weeks){
   const el=document.getElementById('im-preview');
   el.style.display='block';
-  el.innerHTML=`<div style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px">Semanas encontradas</div>`+
+  el.innerHTML=`<div style="font-size:14px;color:var(--muted);margin-bottom:8px">Semanas encontradas</div>`+
     weeks.map((w,i)=>`
       <div class="week-import-row">
         <label><strong>Semana ${i+1}:</strong> ${w.dateLabel||'—'}</label>
@@ -2390,49 +2548,49 @@ function showManualEntry(month, year){
   const mondays=getMondaysOfMonth(month,year);
   prev.style.display='block';
   prev.innerHTML=`
-    <div style="font-size:12px;font-weight:600;margin-bottom:10px">
+    <div style="font-size:14px;font-weight:600;margin-bottom:10px">
       Preencha manualmente os dados de cada semana:
     </div>
     ${mondays.map((m,i)=>`
     <details style="margin-bottom:8px;border:1px solid var(--line);border-radius:2px">
-      <summary style="padding:8px 12px;cursor:pointer;font-size:13px;font-weight:500">
+      <summary style="padding:8px 12px;cursor:pointer;font-size:15px;font-weight:500">
         Semana ${i+1}: ${m.label}
       </summary>
       <div style="padding:12px;display:grid;gap:8px">
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
-          <div><label style="font-size:11px;color:var(--muted)">Cântico abertura</label>
+          <div><label style="font-size:14px;color:var(--muted)">Cântico abertura</label>
             <input type="text" placeholder="ex: 138" id="mi-${i}-c1"></div>
-          <div><label style="font-size:11px;color:var(--muted)">Cântico meio</label>
+          <div><label style="font-size:14px;color:var(--muted)">Cântico meio</label>
             <input type="text" placeholder="ex: 45" id="mi-${i}-c2"></div>
-          <div><label style="font-size:11px;color:var(--muted)">Cântico final</label>
+          <div><label style="font-size:14px;color:var(--muted)">Cântico final</label>
             <input type="text" placeholder="ex: 12" id="mi-${i}-c3"></div>
         </div>
-        <div><label style="font-size:11px;color:var(--muted)">Tema Tesouros</label>
+        <div><label style="font-size:14px;color:var(--muted)">Tema Tesouros</label>
           <input type="text" placeholder="ex: Confie em Jeová" id="mi-${i}-tt"></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-          <div><label style="font-size:11px;color:var(--muted)">Tema FSM 1 (min)</label>
+          <div><label style="font-size:14px;color:var(--muted)">Tema FSM 1 (min)</label>
             <div style="display:flex;gap:4px">
               <input type="text" placeholder="Tema" id="mi-${i}-f1t" style="flex:1">
               <input type="text" placeholder="min" id="mi-${i}-f1d" style="width:48px">
             </div></div>
-          <div><label style="font-size:11px;color:var(--muted)">Tema FSM 2 (min)</label>
+          <div><label style="font-size:14px;color:var(--muted)">Tema FSM 2 (min)</label>
             <div style="display:flex;gap:4px">
               <input type="text" placeholder="Tema" id="mi-${i}-f2t" style="flex:1">
               <input type="text" placeholder="min" id="mi-${i}-f2d" style="width:48px">
             </div></div>
         </div>
-        <div><label style="font-size:11px;color:var(--muted)">Tema FSM 3 (min)</label>
+        <div><label style="font-size:14px;color:var(--muted)">Tema FSM 3 (min)</label>
           <div style="display:flex;gap:4px">
             <input type="text" placeholder="Tema" id="mi-${i}-f3t" style="flex:1">
             <input type="text" placeholder="min" id="mi-${i}-f3d" style="width:48px">
           </div></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-          <div><label style="font-size:11px;color:var(--muted)">Tema NVC 1 (min)</label>
+          <div><label style="font-size:14px;color:var(--muted)">Tema NVC 1 (min)</label>
             <div style="display:flex;gap:4px">
               <input type="text" placeholder="Tema" id="mi-${i}-n1t" style="flex:1">
               <input type="text" placeholder="min" id="mi-${i}-n1d" style="width:48px">
             </div></div>
-          <div><label style="font-size:11px;color:var(--muted)">Tema NVC 2 (min)</label>
+          <div><label style="font-size:14px;color:var(--muted)">Tema NVC 2 (min)</label>
             <div style="display:flex;gap:4px">
               <input type="text" placeholder="Tema" id="mi-${i}-n2t" style="flex:1">
               <input type="text" placeholder="min" id="mi-${i}-n2d" style="width:48px">
@@ -2525,7 +2683,7 @@ function pairName(v){const a=personName(v?.a),b=personName(v?.b);return a&&b?`${
 function openPdfModal(){
   const checks=document.getElementById('pdf-week-checks');
   checks.innerHTML=[0,1,2,3,4].map(i=>`
-    <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer">
+    <label style="display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer">
       <input type="checkbox" ${pdfWeeks.includes(i)?'checked':''} onchange="togglePdfWeek(${i},this.checked)">
       Semana ${i+1}${state.weeks[i].DATA?' — '+state.weeks[i].DATA:''}
     </label>`).join('');
@@ -2577,7 +2735,7 @@ async function refreshPdfPreview(){
     previewEl.style.display='block';
   } catch(e) {
     console.error(e);
-    previewEl.innerHTML=`<div style="padding:24px;color:var(--err);font-size:13px">
+    previewEl.innerHTML=`<div style="padding:24px;color:var(--err);font-size:15px">
       ⚠ Erro ao gerar pré-visualização: ${esc(e.message)}<br><br>
       <small>O botão "Baixar S-140" continua funcionando.</small>
     </div>`;
@@ -2770,16 +2928,16 @@ function renderEventsList(){
   if(!el) return;
   const events = state.events||[];
   if(!events.length){
-    el.innerHTML='<p style="font-size:13px;color:var(--muted);font-style:italic">Nenhum evento cadastrado.</p>';
+    el.innerHTML='<p style="font-size:15px;color:var(--ink2)">Nenhum evento cadastrado.</p>';
     return;
   }
   el.innerHTML = events.map((ev,i)=>{
     const typeLabel = ev.type==='visit'
-      ? '<span style="font-size:11px;background:#e6eef3;color:var(--elder);padding:2px 7px;border-radius:8px;font-weight:500">Visita SC</span>'
-      : '<span style="font-size:11px;background:#f0ece1;color:var(--publisher);padding:2px 7px;border-radius:8px;font-weight:500">Sem reunião</span>';
+      ? '<span style="font-size:14px;background:#e6eef3;color:var(--elder);padding:2px 7px;border-radius:8px;font-weight:500">Visita SC</span>'
+      : '<span style="font-size:14px;background:#f0ece1;color:var(--publisher);padding:2px 7px;border-radius:8px;font-weight:500">Sem reunião</span>';
     return `
-    <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:#fafaf7;border:1px solid var(--line);border-radius:2px;margin-bottom:6px">
-      <span style="font-size:13px;flex:1"><strong>${esc(ev.name)}</strong> — ${esc(ev.date)}</span>
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--tint);border:1px solid var(--line);border-radius:2px;margin-bottom:6px">
+      <span style="font-size:15px;flex:1"><strong>${esc(ev.name)}</strong> — ${esc(ev.date)}</span>
       ${typeLabel}
       <button class="icon-btn danger" onclick="removeEvent(${i})">×</button>
     </div>`;
@@ -2853,13 +3011,13 @@ function renderLocaisList(){
   if(!state.campoLocais) state.campoLocais=[];
   state.campoLocais = state.campoLocais.map(l=>typeof l==='string'?{nome:l,dias:[]}:l);
   const locais = state.campoLocais;
-  if(!locais.length){ el.innerHTML='<p style="font-size:12px;color:var(--muted);font-style:italic">Nenhum local cadastrado.</p>'; return; }
+  if(!locais.length){ el.innerHTML='<p style="font-size:14px;color:var(--ink2)">Nenhum local cadastrado.</p>'; return; }
   const diasNomes=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
   el.innerHTML = locais.map((l,i)=>{
     const diasStr = l.dias?.length ? l.dias.map(d=>diasNomes[d]).join(', ') : 'Todos os dias';
     const horaStr = l.hora ? ` · ${l.hora}` : '';
-    return `<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fafaf7;border:1px solid var(--line);border-radius:2px;margin-bottom:4px;font-size:13px">
-      <span style="flex:1"><strong>${esc(l.nome)}</strong> <span style="color:var(--muted);font-size:11px">${diasStr}${horaStr}</span></span>
+    return `<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--tint);border:1px solid var(--line);border-radius:2px;margin-bottom:4px;font-size:15px">
+      <span style="flex:1"><strong>${esc(l.nome)}</strong> <span style="color:var(--muted);font-size:14px">${diasStr}${horaStr}</span></span>
       <button class="icon-btn danger" onclick="removeLocal(${i})">×</button>
     </div>`;
   }).join('');
@@ -2886,9 +3044,9 @@ function renderDiasList(){
   const el = document.getElementById('dias-list');
   if(!el) return;
   const dias = state.campoDias||[];
-  if(!dias.length){ el.innerHTML='<p style="font-size:12px;color:var(--muted);font-style:italic">Nenhum dia configurado.</p>'; return; }
+  if(!dias.length){ el.innerHTML='<p style="font-size:14px;color:var(--ink2)">Nenhum dia configurado.</p>'; return; }
   el.innerHTML = dias.map((d,i)=>`
-    <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fafaf7;border:1px solid var(--line);border-radius:2px;margin-bottom:4px;font-size:13px">
+    <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--tint);border:1px solid var(--line);border-radius:2px;margin-bottom:4px;font-size:15px">
       <span style="flex:1"><strong>${DIAS_SEMANA[d.dia]}</strong> — ${esc(d.periodo)} — ${esc(d.hora)}</span>
       <button class="icon-btn danger" onclick="removeDia(${i})">×</button>
     </div>`).join('');
@@ -2915,12 +3073,12 @@ function renderPontuaisList(){
   const pontuais=state.campoDatasPontuais||[];
   const hoje=new Date().toISOString().slice(0,7); // YYYY-MM
   const visiveis=pontuais.filter(p=>p.data.slice(0,7)>=hoje);
-  if(!visiveis.length){el.innerHTML='<p style="font-size:12px;color:var(--muted);font-style:italic">Nenhuma saída pontual cadastrada.</p>';return;}
+  if(!visiveis.length){el.innerHTML='<p style="font-size:14px;color:var(--ink2)">Nenhuma saída pontual cadastrada.</p>';return;}
   el.innerHTML=visiveis.map(p=>{
     const realIdx=pontuais.indexOf(p);
     const [y,m,d]=p.data.split('-');
-    return `<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fafaf7;border:1px solid var(--line);border-radius:2px;margin-bottom:4px;font-size:13px">
-      <span style="flex:1"><strong>📅 ${d}/${m}/${y}</strong> — ${esc(p.periodo)} — ${esc(p.hora)}</span>
+    return `<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--tint);border:1px solid var(--line);border-radius:2px;margin-bottom:4px;font-size:15px">
+      <span style="flex:1"><strong>${d}/${m}/${y}</strong> — ${esc(p.periodo)} — ${esc(p.hora)}</span>
       <button class="icon-btn danger" onclick="removePontual(${realIdx})">×</button>
     </div>`;
   }).join('');
@@ -2979,22 +3137,22 @@ function renderCampo(){
   if(!state.campoDias?.length){
     container.innerHTML=`<div style="text-align:center;padding:48px 24px;max-width:480px;margin:0 auto">
       <div style="font-size:40px;margin-bottom:12px">🏘</div>
-      <div style="font-family:'Fraunces',serif;font-size:20px;font-weight:500;color:var(--ink);margin-bottom:8px">Configure as saídas de campo</div>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.6">
+      <div style="font-family:'Schibsted Grotesk',sans-serif;font-size:20px;font-weight:500;color:var(--ink);margin-bottom:8px">Configure as saídas de campo</div>
+      <p style="font-size:15px;color:var(--muted);margin-bottom:24px;line-height:1.6">
         Antes de lançar a programação de campo, configure os dias e horários recorrentes
         e cadastre os locais de pregação da sua congregação.
       </p>
       <div style="text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px;margin-bottom:20px">
-        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px">Passos para começar</div>
-        <div style="font-size:13px;color:var(--ink2);display:flex;flex-direction:column;gap:8px">
-          <div>① Clique em <strong>⚙ Configurar dias e locais</strong></div>
+        <div style="font-size:14px;font-weight:600;color:var(--muted);margin-bottom:10px">Passos para começar</div>
+        <div style="font-size:15px;color:var(--ink2);display:flex;flex-direction:column;gap:8px">
+          <div>① Clique em <strong>Configurar dias e locais</strong></div>
           <div>② Adicione os locais: Poloni, Junqueira, Rural, etc.</div>
           <div>③ Adicione os dias recorrentes: ex. Terça-Tarde-17:45, Sábado-Manhã-08:15</div>
           <div>④ Troque o mês no topo, se precisar</div>
           <div>⑤ A tabela aparecerá com todos os dias daquele mês</div>
         </div>
       </div>
-      <button class="btn" onclick="openCampoConfig()" style="padding:10px 24px">⚙ Configurar agora</button>
+      <button class="btn" onclick="openCampoConfig()" style="padding:10px 24px">Configurar agora</button>
     </div>`;
     return;
   }
@@ -3004,7 +3162,7 @@ function renderCampo(){
     container.innerHTML=`<div style="text-align:center;padding:40px;color:var(--muted)">
       <div style="font-size:24px;margin-bottom:8px">📅</div>
       <strong style="color:var(--ink2)">Nenhuma saída em ${['','Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'][month]} ${year}</strong><br>
-      <span style="font-size:12px">Os dias configurados não ocorrem neste mês, ou o mês está incorreto.</span>
+      <span style="font-size:14px">Os dias configurados não ocorrem neste mês, ou o mês está incorreto.</span>
     </div>`;
     return;
   }
@@ -3035,11 +3193,11 @@ function renderCampo(){
     // Dia cancelado por congresso/assembleia
     if(diasCancelados.has(d.day)){
       const dowName = DIAS_SEMANA[d.dow];
-      h += `<tr style="background:#fff3cd">
+      h += `<tr style="background:var(--tint)">
         <td style="font-weight:600;text-align:center">${String(d.day).padStart(2,'0')}</td>
         <td>${esc(dowName)} ${esc(d.periodo)}</td>
         <td style="text-align:center">${esc(d.hora)}</td>
-        <td colspan="2" style="font-size:12px;color:#856404;font-style:italic">📅 Sem campo — evento especial</td>
+        <td colspan="2" style="font-size:14px;color:var(--ink2);font-style:italic">Sem campo — evento especial</td>
       </tr>`;
       continue;
     }
@@ -3059,7 +3217,7 @@ function renderCampo(){
       <td>${renderCampoPicker(d.key,'dirigente',des.dirigente)}</td>
       <td>
         <select onchange="setCampoLocal('${d.key}',this.value)"
-          style="width:100%;padding:5px 7px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:12px;border-radius:2px">
+          style="width:100%;padding:5px 7px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:14px;border-radius:2px">
           <option value="">—</option>
           ${(state.campoLocais||[])
             .map(l=>typeof l==='string'?{nome:l,dias:[]}:l)
@@ -3077,7 +3235,7 @@ function renderCampo(){
 function renderCampoPicker(key, field, currentId){
   const id = `cp-${key}-${field}`;
   const person = currentId ? state.people.find(p=>p.id===currentId) : null;
-  const label = person ? person.name : 'Selecionar...';
+  const label = person ? person.name : 'Escolher nome';
   const cls = person ? '' : 'empty';
   const badge = person ? `<span class="tag ${ROLES[person.role].cls}" style="margin-right:4px">${ROLES[person.role].short}</span>` : '';
   return `<div class="picker" id="${id}">
@@ -3117,7 +3275,7 @@ function fillCampoPicker(pickerEl, key, field){
   const horaDia=getCampoDays(+mesKey().slice(5),+mesKey().slice(0,4)).find(d=>d.key===key)?.hora||'', avisoDe=p=>avisoCampo(p,key.slice(0,10),horaDia);
   const currentId = state.campoDesignacoes[key]?.[field]||null;
 
-  let h = `<div class="picker-search"><input type="text" placeholder="Buscar..." oninput="filterPicker(this,'${pickerEl.id}')"></div>`;
+  let h = `<div class="picker-search"><input type="text" placeholder="Buscar..." oninput="filterPicker(this,'${pickerEl.id}')"><button type="button" class="picker-fechar" onclick="fecharListas()">Fechar</button></div>`;
   const groups={elder:[],servant:[],publisher:[]};
   for(const p of pool){ const g=p.role==='elder'?'elder':p.role==='servant'?'servant':'publisher'; groups[g].push(p); }
   const order=[['elder','Anciãos'],['servant','Servos'],['publisher','Publicadores']];
@@ -3200,7 +3358,7 @@ function sugerirCampo(){
     total++;
   }
   save();renderCampo();
-  toast(`✨ ${total} dirigente(s) sugerido(s)`);
+  toast(`${total} dirigente(s) sugerido(s)`);
 }
 
 // ── Impressão ──
@@ -3324,7 +3482,7 @@ function editDiaDirigentes(diaIdx){
   const checkboxes = pool.map(p=>`
     <label style="display:flex;align-items:center;gap:8px;padding:8px;cursor:pointer;border-bottom:1px solid var(--line)">
       <input type="checkbox" value="${p.id}" ${atual.includes(p.id)?'checked':''}>
-      <span style="font-size:13px">${esc(p.name)}</span>
+      <span style="font-size:15px">${esc(p.name)}</span>
       <span class="tag ${ROLES[p.role].cls}" style="margin-left:auto">${ROLES[p.role].short}</span>
     </label>`).join('');
 
@@ -3337,7 +3495,7 @@ function editDiaDirigentes(diaIdx){
     <div style="background:var(--surface);border-radius:4px;max-width:400px;width:100%;max-height:80vh;overflow:hidden;display:flex;flex-direction:column">
       <div style="padding:16px 20px;border-bottom:1px solid var(--line)">
         <div style="font-weight:600;font-size:15px">Dirigentes — ${esc(diaLabel)}</div>
-        <div style="font-size:12px;color:var(--muted);margin-top:2px">Selecione quem pode dirigir neste dia. Vazio = todos os habilitados.</div>
+        <div style="font-size:14px;color:var(--muted);margin-top:2px">Selecione quem pode dirigir neste dia. Vazio = todos os habilitados.</div>
       </div>
       <div style="overflow-y:auto;flex:1">${checkboxes}</div>
       <div style="padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end">
@@ -3428,24 +3586,24 @@ function renderMecanicas(){
     const dataLabel = w.DATA || `Semana ${n+1}`;
     if(w._eventoTipo==='cancel'){
       html += `<div style="background:var(--surface);border:1px solid var(--line);padding:16px;margin-bottom:12px;opacity:.5">
-        <strong style="font-size:13px">${esc(dataLabel)}</strong>
-        <span style="color:var(--muted);font-size:12px;margin-left:10px">— ${esc(w._evento||'Evento')}</span>
+        <strong style="font-size:15px">${esc(dataLabel)}</strong>
+        <span style="color:var(--muted);font-size:14px;margin-left:10px">— ${esc(w._evento||'Evento')}</span>
       </div>`;
       continue;
     }
 
     html += `<div style="background:var(--surface);border:1px solid var(--line);padding:20px;margin-bottom:12px">
-      <div style="font-family:'Fraunces',serif;font-weight:500;font-size:15px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--line)">${esc(dataLabel)}</div>
+      <div style="font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:15px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--line)">${esc(dataLabel)}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">`;
 
     if(state.mecUnico){
       // Uma única coluna: usa mds como referência
       html += `<div style="grid-column:1/-1">
-        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600;margin-bottom:8px">Meio de Semana e Fim de Semana (mesmo grupo)</div>`;
+        <div style="font-size:14px;color:var(--accent);font-weight:600;margin-bottom:8px">Meio de Semana e Fim de Semana (mesmo grupo)</div>`;
       for(const f of MECANICA_FUNCOES){
         const val = state.mecanicas[n]?.mds?.[f.key]||null;
         html += `<div style="display:grid;grid-template-columns:90px 1fr;gap:8px;margin-bottom:6px;align-items:center">
-          <span style="font-size:12px;color:var(--ink2)">${f.label}</span>
+          <span style="font-size:14px;color:var(--ink2)">${f.label}</span>
           ${renderMecPicker(n, 'mds', f.key, val)}
         </div>`;
       }
@@ -3453,11 +3611,11 @@ function renderMecanicas(){
     } else {
       for(const r of REUNIOES){
         html += `<div>
-          <div style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600;margin-bottom:8px">${r.label}</div>`;
+          <div style="font-size:14px;color:var(--accent);font-weight:600;margin-bottom:8px">${r.label}</div>`;
         for(const f of MECANICA_FUNCOES){
           const val = state.mecanicas[n]?.[r.key]?.[f.key]||null;
           html += `<div style="display:grid;grid-template-columns:90px 1fr;gap:8px;margin-bottom:6px;align-items:center">
-            <span style="font-size:12px;color:var(--ink2)">${f.label}</span>
+            <span style="font-size:14px;color:var(--ink2)">${f.label}</span>
             ${renderMecPicker(n, r.key, f.key, val)}
           </div>`;
         }
@@ -3473,7 +3631,7 @@ function renderMecanicas(){
 function renderMecPicker(weekIdx, reuniao, funcao, currentId){
   const id = `mec-${weekIdx}-${reuniao}-${funcao}`;
   const person = currentId ? state.people.find(p=>p.id===currentId) : null;
-  const label = person ? person.name : 'Selecionar...';
+  const label = person ? person.name : 'Escolher nome';
   const cls = person ? '' : 'empty';
   const badge = person ? `<span class="tag ${ROLES[person.role].cls}" style="margin-right:4px">${ROLES[person.role].short}</span>` : '';
   const aviso = person ? avisoMecanica(person, weekIdx, reuniao, funcao) : '';
@@ -3512,7 +3670,7 @@ function fillMecPicker(pickerEl, weekIdx, reuniao, funcao){
     groups[g].push(p);
   }
 
-  let html = `<div class="picker-search"><input type="text" placeholder="Buscar..." oninput="filterPicker(this,'${pickerEl.id}')"></div>`;
+  let html = `<div class="picker-search"><input type="text" placeholder="Buscar..." oninput="filterPicker(this,'${pickerEl.id}')"><button type="button" class="picker-fechar" onclick="fecharListas()">Fechar</button></div>`;
   const order = [['elder','Anciãos'],['servant','Servos'],['publisher','Publicadores']];
   for(const [role,label] of order){
     if(!groups[role].length) continue;
@@ -3596,7 +3754,7 @@ function sugerirMecanicas(){
     }
   }
   save(); renderMecanicas();
-  toast(`✨ ${total} designação(ões) de mecânicas sugerida(s)${semNinguem?`. ${semNinguem} ficaram vazias: ninguém livre`:''}`);
+  toast(`${total} designação(ões) de mecânicas sugerida(s)${semNinguem?`. ${semNinguem} ficaram vazias: ninguém livre`:''}`);
 }
 
 
@@ -3738,12 +3896,12 @@ function renderLimpeza(){
 
   // Lista de grupos
   if(!state.grupos.length){
-    gruposList.innerHTML='<p style="font-size:13px;color:var(--muted);font-style:italic">Nenhum grupo cadastrado.</p>';
+    gruposList.innerHTML='<p style="font-size:15px;color:var(--ink2)">Nenhum grupo cadastrado.</p>';
   } else {
     gruposList.innerHTML = state.grupos.map((g,i)=>`
-      <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:#fafaf7;border:1px solid var(--line);border-radius:2px;margin-bottom:6px">
-        <span style="font-size:13px;flex:1"><strong>${esc(g.nome)}</strong>
-          <span style="color:var(--muted);font-size:12px;margin-left:6px">${g.membros?.length||0} membro(s)</span>
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--tint);border:1px solid var(--line);border-radius:2px;margin-bottom:6px">
+        <span style="font-size:15px;flex:1"><strong>${esc(g.nome)}</strong>
+          <span style="color:var(--muted);font-size:14px;margin-left:6px">${g.membros?.length||0} membro(s)</span>
         </span>
         <button class="btn ghost sm" onclick="editGrupo(${i})">✎ Editar</button>
         <button class="icon-btn danger" onclick="removeGrupo(${i})">×</button>
@@ -3755,7 +3913,7 @@ function renderLimpeza(){
   let html = '<h3 style="font-family:\'Fraunces\',serif;font-weight:500;font-size:16px;margin-bottom:14px">Escala semanal</h3>';
 
   if(!state.grupos.length){
-    html += '<p style="font-size:13px;color:var(--muted)">Cadastre grupos acima para montar a escala.</p>';
+    html += '<p style="font-size:15px;color:var(--muted)">Cadastre grupos acima para montar a escala.</p>';
     container.innerHTML = html;
     return;
   }
@@ -3778,16 +3936,16 @@ function renderLimpeza(){
     const membros = grupo?.membros?.join(', ')||'—';
 
     html += `<tr ${isCancel?'style="opacity:.4"':''}>
-      <td>${esc(dataLabel)}${isCancel?` <span style="font-size:11px;color:var(--muted)">(${esc(w._evento||'')})</span>`:''}</td>
+      <td>${esc(dataLabel)}${isCancel?` <span style="font-size:14px;color:var(--muted)">(${esc(w._evento||'')})</span>`:''}</td>
       <td>
         <select onchange="setLimpezaGrupo(${n},this.value)"
-          style="padding:6px 8px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:13px;border-radius:2px;width:100%"
+          style="padding:6px 8px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:15px;border-radius:2px;width:100%"
           ${isCancel?'disabled':''}>
           <option value="">— Selecionar —</option>
           ${state.grupos.map((g,i)=>`<option value="${i}" ${grupoIdx===i?'selected':''}>${esc(g.nome)}</option>`).join('')}
         </select>
       </td>
-      <td style="font-size:12px;color:var(--ink2)">${esc(membros)}</td>
+      <td style="font-size:14px;color:var(--ink2)">${esc(membros)}</td>
     </tr>`;
   }
 
@@ -3952,7 +4110,7 @@ function importPeopleTxt(ev){
 
 function showTxtFormat(){
   alert(
-`📄 Formato do arquivo .txt:
+`Formato do arquivo .txt:
 
 Uma pessoa por linha, no formato:
   Nome, Função
@@ -4022,7 +4180,7 @@ function renderEscala(){
   const weekLabels = state.weeks.map((w,i)=>w.DATA||`Semana ${i+1}`);
 
   if(!people.length){
-    container.innerHTML='<p style="color:var(--muted);font-size:13px">Nenhuma pessoa encontrada.</p>';
+    container.innerHTML='<p style="color:var(--muted);font-size:15px">Nenhuma pessoa encontrada.</p>';
     return;
   }
 
@@ -4039,7 +4197,7 @@ function renderEscala(){
     <thead><tr>
       <th style="min-width:160px">Pessoa</th>
       <th style="min-width:60px;text-align:center">Total</th>
-      ${weekLabels.map((l,i)=>`<th style="min-width:120px;font-size:10px">${esc(l)}</th>`).join('')}
+      ${weekLabels.map((l,i)=>`<th style="min-width:120px;font-size:14px">${esc(l)}</th>`).join('')}
     </tr></thead>
     <tbody>`;
 
@@ -4055,11 +4213,11 @@ function renderEscala(){
       ${weekMaps.map((m,wi)=>{
         const parts = m[p.id]||[];
         const w = state.weeks[wi];
-        if(semReuniao(w)) return `<td style="background:var(--line);font-size:11px;color:var(--muted);text-align:center">—</td>`;
+        if(semReuniao(w)) return `<td style="background:var(--line);font-size:14px;color:var(--muted);text-align:center">—</td>`;
         if(!parts.length) return `<td style="color:var(--line);text-align:center">·</td>`;
         const bgColor = parts.length===1?'#ebf0e7':'#fff3e6';
         const txtColor = parts.length===1?'var(--servant)':'var(--warn)';
-        return `<td style="background:${bgColor};font-size:11px;color:${txtColor};padding:4px 8px">
+        return `<td style="background:${bgColor};font-size:14px;color:${txtColor};padding:4px 8px">
           ${parts.map(pt=>esc(pt)).join('<br>')}
         </td>`;
       }).join('')}
@@ -4067,7 +4225,7 @@ function renderEscala(){
   }
 
   html += `</tbody></table></div>
-  <p style="font-size:12px;color:var(--muted);margin-top:12px">
+  <p style="font-size:14px;color:var(--muted);margin-top:12px">
     Verde = 1 parte · Laranja = 2+ partes na semana · Total em vermelho = 7+ designações no mês
   </p>
 
@@ -4295,7 +4453,7 @@ function sugerirDesignacoes(){
   save();
   renderSchedule();
   if(totalSugeridos>0){
-    toast(`✨ ${totalSugeridos} designação(ões) sugerida(s) — revise e ajuste conforme necessário`);
+    toast(`${totalSugeridos} designação(ões) sugerida(s) — revise e ajuste conforme necessário`);
   } else {
     toast('Todos os campos já estão preenchidos', false);
   }
@@ -4321,7 +4479,7 @@ function buildMonthHistoryExtended(){ return historicoCompleto(); }
 function openBusca(){
   document.getElementById('busca-bg').classList.add('open');
   document.getElementById('busca-input').value='';
-  document.getElementById('busca-results').innerHTML='<p style="color:var(--muted);font-size:13px">Digite um nome para ver todas as designações do mês.</p>';
+  document.getElementById('busca-results').innerHTML='<p style="color:var(--muted);font-size:15px">Digite um nome para ver todas as designações do mês.</p>';
   setTimeout(()=>document.getElementById('busca-input').focus(),100);
 }
 function closeBusca(){ document.getElementById('busca-bg').classList.remove('open'); }
@@ -4329,10 +4487,10 @@ function closeBusca(){ document.getElementById('busca-bg').classList.remove('ope
 function renderBusca(){
   const q = document.getElementById('busca-input').value.toLowerCase().trim();
   const el = document.getElementById('busca-results');
-  if(!q){ el.innerHTML='<p style="color:var(--muted);font-size:13px">Digite um nome.</p>'; return; }
+  if(!q){ el.innerHTML='<p style="color:var(--muted);font-size:15px">Digite um nome.</p>'; return; }
 
   const matches = state.people.filter(p=>semAcento(p.name).includes(semAcento(q)));
-  if(!matches.length){ el.innerHTML='<p style="color:var(--muted);font-size:13px">Nenhuma pessoa encontrada.</p>'; return; }
+  if(!matches.length){ el.innerHTML='<p style="color:var(--muted);font-size:15px">Nenhuma pessoa encontrada.</p>'; return; }
 
   let html2='';
   for(const person of matches){
@@ -4361,16 +4519,16 @@ function renderBusca(){
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
         <strong style="font-size:14px">${esc(person.name)}</strong>
         <span class="tag ${ROLES[person.role].cls}">${ROLES[person.role].label}</span>
-        <span style="margin-left:auto;font-size:12px;color:var(--muted)">${designacoes.length} designação(ões)</span>
+        <span style="margin-left:auto;font-size:14px;color:var(--muted)">${designacoes.length} designação(ões)</span>
       </div>`;
     if(!designacoes.length){
-      html2+=`<p style="font-size:12px;color:var(--muted);font-style:italic">Sem designações este mês.</p>`;
+      html2+=`<p style="font-size:14px;color:var(--ink2)">Sem designações este mês.</p>`;
     } else {
       html2+=`<div style="display:flex;flex-direction:column;gap:4px">`;
       for(const d of designacoes){
-        html2+=`<div style="display:flex;gap:8px;font-size:12px;align-items:center">
+        html2+=`<div style="display:flex;gap:8px;font-size:14px;align-items:center">
           <span style="color:var(--muted);min-width:140px">${esc(d.semana)}</span>
-          <span style="color:var(--accent);font-size:10px;min-width:80px">${esc(d.section)}</span>
+          <span style="color:var(--accent);font-size:14px;min-width:80px">${esc(d.section)}</span>
           <span>${esc(d.parte)}</span>
         </div>`;
       }
@@ -4443,16 +4601,6 @@ function welcomeImportTxt(ev){
 }
 
 
-function toggleExportMenu(){
-  const m=document.getElementById('export-menu');
-  m.style.display=m.style.display==='none'?'block':'none';
-  document.addEventListener('click',function h(e){
-    if(!document.getElementById('export-menu-wrap')?.contains(e.target)){
-      closeExportMenu();document.removeEventListener('click',h);
-    }
-  });
-}
-function closeExportMenu(){ document.getElementById('export-menu').style.display='none'; }
 
 function exportModulo(modulo){
   let data={}, fname='';
@@ -4753,7 +4901,7 @@ function ausente(p,n,r){ const d=diasDaReuniao(n,r); return d?ausenteEm(p,d[0],d
 let tempAusencias=[];
 function renderAusencias(){
   const e=document.getElementById('pm-ausencias'); if(!e) return;
-  e.innerHTML=tempAusencias.map((a,i)=>`<div class="ausencia"><span>${diaMes(a.de)}/${a.de.slice(0,4)} a ${diaMes(a.ate)}/${a.ate.slice(0,4)}</span><button type="button" class="icon-btn danger" aria-label="Tirar ausência" onclick="tempAusencias.splice(${i},1);renderAusencias()">×</button></div>`).join('')||'<div style="font-size:13px;color:var(--muted)">Nenhuma ausência marcada.</div>';
+  e.innerHTML=tempAusencias.map((a,i)=>`<div class="ausencia"><span>${diaMes(a.de)}/${a.de.slice(0,4)} a ${diaMes(a.ate)}/${a.ate.slice(0,4)}</span><button type="button" class="icon-btn danger" aria-label="Tirar ausência" onclick="tempAusencias.splice(${i},1);renderAusencias()">×</button></div>`).join('')||'<div style="font-size:15px;color:var(--muted)">Nenhuma ausência marcada.</div>';
 }
 function addAusencia(){
   const de=document.getElementById('pm-aus-de').value, ate=document.getElementById('pm-aus-ate').value||de;
@@ -4900,6 +5048,77 @@ function trazerArquivado(){
   aplicarEventos(); save(); renderSchedule(); toast('Mês trazido de volta');
 }
 
+/* ════════════════════════════════════════
+   VISUAL: título da semana, faixa da reunião e lista do mês
+════════════════════════════════════════ */
+function faltasDaSemana(n){
+  const w=state.weeks[n], r=partesDaSemana(w).filter(p=>!parteCompleta(w,p)).map(p=>({tag:p.tag,nome:rotuloParte(w,p)}));
+  if(w._eventoTipo==='visit' && !((w._eventoTema||'').trim()&&(w._eventoOrador||'').trim())) r.push({tag:(w._eventoTema||'').trim()?'_eventoOrador':'_eventoTema',nome:'Discurso de serviço'});
+  return r;
+}
+// A reunião em blocos: largura = minutos, cor = seção, vazado = falta gente
+function blocosDaReuniao(w){
+  if(semReuniao(w)) return [];
+  const f=new Set(partesDaSemana(w).filter(p=>!parteCompleta(w,p)).map(p=>p.tag)), d=k=>parseInt(w[k])||0, b=[];
+  const poe=(m,s,...t)=>{ if(m) b.push({m,s,falta:t.some(x=>f.has(x))}); };
+  poe(6,'n','PRESIDENTE','ORACAO_INICIAL'); poe(10,'t','TESOURO_NOME'); poe(10,'t','JOIAS_NOME'); poe(5,'t','LEITURA_SP');
+  for(let k=1;k<=4;k++) if(d(`FSM${k}_DUR`)) poe(d(`FSM${k}_DUR`)+1,'f',`FSM${k}_DUPLA_SP`);
+  poe(5,'n'); poe(d('NVC1_DUR'),'v','NVC1_NOME'); poe(d('NVC2_DUR'),'v','NVC2_NOME');
+  if(w._eventoTipo==='visit'){ poe(3,'n'); b.push({m:30,s:'s',falta:!((w._eventoTema||'').trim()&&(w._eventoOrador||'').trim())}); }
+  else { poe(30,'v','EBC_DIRIGENTE','EBC_LEITOR'); poe(3,'n'); }
+  poe(5,'n','ORACAO_FINAL');
+  return b;
+}
+function faixa(w,classe=''){
+  const b=(w.DATA||w.PRESIDENTE)?blocosDaReuniao(w):[];
+  return `<span class="faixa ${classe}" aria-hidden="true">${b.length?b.map(x=>`<i class="${x.falta?'vazio':'s-'+x.s}" style="flex-grow:${x.m}"></i>`).join(''):'<i class="s-0" style="flex-grow:1"></i>'}</span>`;
+}
+function escalaDaFaixa(w){
+  const b=blocosDaReuniao(w), total=b.reduce((a,x)=>a+x.m,0), h=horarios(w); if(!total) return '';
+  const ate=s=>{ let m=0; for(const x of b){ if(x.s===s) return m; m+=x.m; } return null; };
+  const fim=formatTime((parseTime(h.H_CANTICO3)||0)+5), pontos=[[h.H_CANTICO1,0],[h.H_FSM1,ate('f')],[h.H_NVC1,ate('v')],[fim,total]].filter(p=>p[0]&&p[1]!==null);
+  return `<div class="escala-h">${pontos.map(([t,m],i)=>`<span style="left:${(m/total*100).toFixed(1)}%;transform:translateX(${i===0?0:i===pontos.length-1?-100:-50}%)">${t}</span>`).join('')}</div>`;
+}
+function rotuloCurto(w,i){
+  const t=(w.DATA||'').trim(); if(!t) return `Semana ${i+1}`;
+  const m=t.match(/ de [a-zç]+/gi)||[];
+  return m.length>1 ? t.replace(/ de ([a-zç]{3})[a-zç]*/gi,' $1') : t.replace(/ de [a-zç]+/i,'');
+}
+function situacaoSemana(i){
+  const w=state.weeks[i]; if(semReuniao(w)) return ['Sem reunião',''];
+  if(!w.DATA&&!w.PRESIDENTE) return ['Vazia',''];
+  const n=faltasDaSemana(i).length, v=w._eventoTipo==='visit'?'Visita, ':'';
+  return n?[(v?'Visita, falta ':n===1?'Falta ':'Faltam ')+n,'falta']:[v?'Visita, pronta':'Pronta','pronta'];
+}
+function renderHero(){
+  const e=document.getElementById('hero'); if(!e) return;
+  const w=state.weeks[activeWeek], vazia=!w.DATA&&!w.PRESIDENTE, n=vazia?0:faltasDaSemana(activeWeek).length;
+  const t=vazia?'Semana vazia':semReuniao(w)?'Sem reunião':n?(n===1?'Falta 1 parte':`Faltam ${n} partes`):'Semana pronta';
+  const sub=vazia?'Importe a apostila para começar':(w.DATA?`Semana de ${w.DATA}`:`Semana ${activeWeek+1}`)+(w._evento?`. ${w._evento}`:'');
+  e.innerHTML=`<div class="hero-linha"><div><h2>${t}</h2><p>${esc(sub)}</p></div>
+    <div class="hero-acoes"><button type="button" class="claro" onclick="openImportModal()">Importar apostila</button><button type="button" class="branco" onclick="generateDocx()">Baixar a folha</button></div></div>
+    ${vazia||semReuniao(w)?'':faixa(w,'grande')+escalaDaFaixa(w)}`;
+}
+function renderFaltas(){
+  const e=document.getElementById('faltas'); if(!e) return;
+  const w=state.weeks[activeWeek], l=(w.DATA||w.PRESIDENTE)?faltasDaSemana(activeWeek):[], h=horarios(w);
+  // Semana ainda toda em branco: a lista seria a semana inteira; melhor sugerir
+  if(!l.length||l.length>6){ e.innerHTML=''; return; }
+  e.innerHTML=`<ul class="faltas">${l.map(f=>`<li><span><b>${esc(f.nome)}</b><small>${h[HORA_DA_PARTE[f.tag]||'H_EBC']||''}</small></span><button type="button" class="btn" onclick="abrirFalta(${activeWeek},'${f.tag}')">${f.tag.startsWith('_')?'Preencher':'Escolher'}</button></li>`).join('')}</ul>`;
+}
+function abrirFalta(n,tag){
+  setTimeout(()=>{
+    const v=state.weeks[n][tag], el=document.getElementById(`pk-${n}-${tag}`)||document.getElementById(`pk-${n}-${tag}-${v?.a?'b':'a'}`)||document.getElementById(`pk-${n}-${tag}-a`)||document.getElementById(`f-${n}-${tag}`);
+    if(!el) return;
+    el.scrollIntoView({block:'center'});
+    if(el.classList.contains('picker')) el.querySelector('button').click(); else el.focus();
+  },0);
+}
+function fecharListas(){ document.querySelectorAll('.picker.open').forEach(p=>p.classList.remove('open')); if(_redesenharDepois) redesenhar(); }
+function fecharMenu(){ document.getElementById('menu-mais')?.removeAttribute('open'); }
+document.addEventListener('click',e=>{ const m=document.getElementById('menu-mais'); if(m?.open && (!m.contains(e.target)||e.target.closest('.menu-lista button'))) m.removeAttribute('open'); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ fecharListas(); fecharMenu(); } });
+
 /* ── Telas de bloqueio: banco fora do ar e conta sem congregação ── */
 function mostrarBloqueio(titulo,texto,botoes){
   document.getElementById('bloqueio')?.remove();
@@ -4934,8 +5153,8 @@ async function loadUserCongregacao(user){
     const pedido=sessionStorage.getItem('pendingCong');
     for(const id of [pedido, meu.congId?null:localStorage.getItem('cronos-congId')]){
       if(!id || id===meu.congId) continue;
-      const cd=await getDoc(doc(fbDb,`congregacoes/${id}/config/config`));
-      if(cd.exists() && (cd.data().admins||[]).some(a=>String(a).toLowerCase()===email)){
+      let cd=null; try{ cd=await getDoc(doc(fbDb,`congregacoes/${id}/config/config`)); }catch(e){ if(!semPermissao(e)) throw e; } // sem permissão = não está na lista
+      if(cd?.exists() && (cd.data().admins||[]).some(a=>String(a).toLowerCase()===email)){
         await setDoc(userRef,{congId:id,isAdmin:true,email:user.email},{merge:true});
         meu.congId=id; meu.isAdmin=true; break;
       }
@@ -4943,7 +5162,7 @@ async function loadUserCongregacao(user){
     }
     sessionStorage.removeItem('pendingCong');
     if(meu.congId){
-      currentCongId=meu.congId; isAdminUser=!!meu.isAdmin;
+      currentCongId=meu.congId; isAdminUser=!!meu.isAdmin; _minhaPessoa=meu.pessoaId||null;
       if(isAdminUser) localStorage.setItem('cronos-congId',meu.congId);
       await entrar(); return;
     }
@@ -4967,6 +5186,8 @@ async function createFirstCongregacao(user){
   if(await loadStateFromFirestore()){ onUserLoaded(); toast('Congregação criada! Configure o nome em Configurações.'); }
 }
 
+let _minhaPessoa=null; // ficha ligada à conta de quem entrou por convite
+const semPermissao=e=>/permission-denied|insufficient permissions/i.test((e?.code||'')+' '+(e?.message||''));
 // Convite de publicador: o link traz a congregação (c) e o código (convite)
 async function processarConvite(user){
   const token=sessionStorage.getItem('pendingConvite');
@@ -4983,9 +5204,15 @@ async function processarConvite(user){
     if(new Date(c.expiraEm)<new Date()) return fim('Este convite expirou.');
     const uref=doc(fbDb,`usuarios/${user.uid}`), ud=await getDoc(uref);
     if(ud.exists() && ud.data().isAdmin) return fim('Esta conta já é de administrador. Abra o convite com a conta do publicador.');
-    await setDoc(doc(fbDb,`congregacoes/${cong}/pessoas/${c.pessoaId}`),{email:user.email},{merge:true});
-    await setDoc(uref,{congId:cong,isAdmin:false,email:user.email},{merge:true});
-    await setDoc(ref,{usado:true,usadoPor:user.email,usadoEm:new Date().toISOString()},{merge:true});
+    const agora=new Date().toISOString();
+    await window._fb.runTransaction(fbDb,async tx=>{
+      const atual=await tx.get(ref);
+      if(atual.data().usado) throw new Error('convite já usado');
+      tx.set(doc(fbDb,`congregacoes/${cong}/membros/${user.uid}`),{pessoaId:c.pessoaId,email:user.email,convite:token,desde:agora});
+      tx.set(ref,{usado:true,usadoPor:user.email,usadoEm:agora},{merge:true});
+    });
+    await setDoc(uref,{congId:cong,isAdmin:false,email:user.email,pessoaId:c.pessoaId},{merge:true});
+    _minhaPessoa=c.pessoaId;
     currentCongId=cong; isAdminUser=false; fim();
     toast(`✓ Bem-vindo(a), ${c.nome}! Sua conta foi vinculada.`);
     return true;
@@ -5071,6 +5298,10 @@ async function loadStateFromFirestore(){
   }catch(e){
     console.warn('[Cronos] Erro ao carregar o banco:',e);
     _carregado=null;
+    if(semPermissao(e)){
+      mostrarBloqueio('Esta conta não tem acesso',`O banco não liberou ${currentUser?.email||'esta conta'}. Peça ao responsável pela congregação um link de entrada novo.`,[['Tentar de novo',async()=>{ if(await loadStateFromFirestore()) onUserLoaded(); }],['Sair desta conta',signOutUser,'ghost']]);
+      return false;
+    }
     mostrarFalhaLeitura(async()=>{ if(await loadStateFromFirestore()) onUserLoaded(); });
     return false;
   }
@@ -5194,19 +5425,7 @@ function startRealtimeSync(){
 
 
 function updateUserInfo(user){
-  if(!user) return;
-  const btn = document.getElementById('theme-btn');
-  if(!btn) return;
-  let avatar = document.getElementById('user-avatar');
-  if(!avatar){
-    avatar = document.createElement('img');
-    avatar.id = 'user-avatar';
-    avatar.style.cssText = 'width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid rgba(255,255,255,0.3)';
-    avatar.onclick = signOutUser;
-    btn.parentNode.insertBefore(avatar, btn);
-  }
-  avatar.title = (user.name||'') + ' (clique para sair)';
-  if(user.pic) avatar.src = user.pic;
+  const b=document.getElementById('user-avatar'); if(b&&user) b.textContent='Sair da conta'+(user.name?' de '+user.name.split(' ')[0]:'');
 }
 
 function onUserLoaded(){
@@ -5224,6 +5443,7 @@ function onUserLoaded(){
   } else {
     const tabAdmin = document.getElementById('tab-admin');
     if(tabAdmin) tabAdmin.style.display='none';
+    document.getElementById('menu-admin').style.display='none';
     showPublicadorView();
     // Publicador ouve mudanças em tempo real
     startRealtimeSync();
@@ -5233,13 +5453,7 @@ function onUserLoaded(){
 // ── TELA DO PUBLICADOR ──────────────────────────────
 function showPublicadorView(){
   // Esconde abas de admin — mostra só o essencial
-  document.querySelectorAll('.tabs').forEach(el=>el.style.display='none');
-  document.querySelectorAll('.week-bar,.mes-bar').forEach(el=>el.style.display='none');
-  document.querySelectorAll('.hdr-btns button').forEach(btn=>{
-    const t=btn.textContent.trim();
-    if(!['🌙','☀','↩','🔍','❓'].includes(t) && btn.id!=='user-avatar' && btn.id!=='theme-btn')
-      btn.style.display='none';
-  });
+  document.body.classList.add('publicador');
 
   // Mostra interface dedicada do publicador
   const mainEl = document.querySelector('main');
@@ -5249,7 +5463,7 @@ function showPublicadorView(){
 }
 
 function buildPublicadorHTML(){
-  const person = state.people.find(p=>
+  const person = state.people.find(p=>p.id===_minhaPessoa) || state.people.find(p=>
     p.email && p.email.toLowerCase() === (currentUser?.email||'').toLowerCase()
   );
   const nome = person?.name || currentUser?.displayName || 'Publicador';
@@ -5271,10 +5485,7 @@ function buildPublicadorHTML(){
     });
   }
 
-  const secaoIcon = {'Abertura':'🎵','Tesouros da Palavra de Deus':'💎',
-    'Faça Seu Melhor no Ministério':'🏠','Nossa Vida Cristã':'✝️','Mecânicas':'🎛️'};
-  const secaoCor = {'Abertura':'#d4a574','Tesouros da Palavra de Deus':'#4a90d9',
-    'Faça Seu Melhor no Ministério':'#5a9a5a','Nossa Vida Cristã':'#9a5a9a','Mecânicas':'#9a7a4a'};
+  const secaoCor = {'Abertura':'#6f8f87','Tesouros da Palavra de Deus':'#575a5d','Faça Seu Melhor no Ministério':'#8a6200','Nossa Vida Cristã':'#7e0024','Mecânicas':'#1d5c94'};
 
   const totalDesig = semanas.reduce((acc,s)=>acc+s.itens.length,0);
 
@@ -5282,16 +5493,14 @@ function buildPublicadorHTML(){
   <div style="min-height:100vh;background:var(--bg);font-family:inherit">
 
     <!-- Header fixo -->
-    <div style="background:var(--accent);padding:16px 20px 20px;position:sticky;top:0;z-index:10">
+    <div style="background:var(--head);padding:16px 20px 20px;position:sticky;top:0;z-index:10">
       <div style="display:flex;align-items:center;gap:12px;max-width:480px;margin:0 auto">
-        ${currentUser?.photoURL
-          ? `<img src="${currentUser.photoURL}" style="width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.4);flex-shrink:0">`
-          : `<div style="width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">👤</div>`}
+        
         <div style="flex:1;min-width:0">
           <div style="font-weight:600;font-size:16px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(nome)}</div>
-          <div style="font-size:12px;color:rgba(255,255,255,.7)">${esc(cong)}</div>
+          <div style="font-size:14px;color:rgba(255,255,255,.7)">${esc(cong)}</div>
         </div>
-        <button onclick="signOutUser()" style="background:rgba(255,255,255,.15);border:none;color:#fff;padding:6px 12px;border-radius:16px;font-size:12px;cursor:pointer">Sair</button>
+        <button onclick="signOutUser()" style="background:rgba(255,255,255,.15);border:none;color:#fff;padding:6px 12px;border-radius:16px;font-size:14px;cursor:pointer">Sair</button>
       </div>
     </div>
 
@@ -5299,10 +5508,9 @@ function buildPublicadorHTML(){
     <div style="background:var(--surface);border-bottom:1px solid var(--line);padding:14px 20px">
       <div style="max-width:480px;margin:0 auto;display:flex;align-items:center;justify-content:space-between">
         <div>
-          <div style="font-size:13px;font-weight:600;color:var(--ink)">Suas próximas designações</div>
-          <div style="font-size:12px;color:var(--muted)">${totalDesig>0?totalDesig+' designação(ões)':'Nenhuma por enquanto'}</div>
+          <div style="font-size:15px;font-weight:600;color:var(--ink)">Suas próximas designações</div>
+          <div style="font-size:14px;color:var(--muted)">${totalDesig>0?totalDesig+' designação(ões)':'Nenhuma por enquanto'}</div>
         </div>
-        <div style="font-size:28px">${totalDesig>0?'📋':'✅'}</div>
       </div>
     </div>
 
@@ -5311,46 +5519,42 @@ function buildPublicadorHTML(){
 
       ${!person ? `
         <div style="text-align:center;padding:48px 24px;background:var(--surface);border-radius:12px;margin-top:8px">
-          <div style="font-size:48px;margin-bottom:12px">👋</div>
           <div style="font-size:16px;font-weight:600;color:var(--ink);margin-bottom:8px">Conta não cadastrada</div>
-          <div style="font-size:13px;color:var(--muted);line-height:1.5">
+          <div style="font-size:15px;color:var(--muted);line-height:1.5">
             Seu e-mail não foi encontrado na congregação.<br>
             Entre em contato com o responsável.
           </div>
-          <div style="margin-top:12px;font-size:12px;color:var(--muted);background:var(--line);padding:8px 12px;border-radius:8px;word-break:break-all">${esc(currentUser?.email||'')}</div>
+          <div style="margin-top:12px;font-size:14px;color:var(--muted);background:var(--line);padding:8px 12px;border-radius:8px;word-break:break-all">${esc(currentUser?.email||'')}</div>
         </div>` :
 
       semanas.length===0 ? `
         <div style="text-align:center;padding:48px 24px;background:var(--surface);border-radius:12px;margin-top:8px">
-          <div style="font-size:48px;margin-bottom:12px">🕐</div>
           <div style="font-size:16px;font-weight:600;color:var(--ink);margin-bottom:8px">Nada marcado</div>
-          <div style="font-size:13px;color:var(--muted)">Você não tem designações nas próximas semanas.</div>
+          <div style="font-size:15px;color:var(--muted)">Você não tem designações nas próximas semanas.</div>
         </div>` :
 
       semanas.map(s=>`
         <div style="background:var(--surface);border-radius:12px;overflow:hidden;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)">
           <!-- Header da semana -->
-          <div style="background:var(--accent);padding:10px 16px">
-            <div style="font-size:13px;font-weight:600;color:#fff">${esc(s.label)}</div>
+          <div style="background:var(--head);padding:10px 16px">
+            <div style="font-size:15px;font-weight:600;color:#fff">${esc(s.label)}</div>
           </div>
           <!-- Itens -->
           ${s.itens.map((it,i)=>`
           <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;${i>0?'border-top:1px solid var(--line)':''}">
-            <div style="width:36px;height:36px;border-radius:10px;background:${secaoCor[it.secao]||'#888'}22;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">
-              ${secaoIcon[it.secao]||'📌'}
-            </div>
+<div style="width:8px;align-self:stretch;border-radius:4px;background:${secaoCor[it.secao]||'#6f8f87'};flex-shrink:0"></div>
             <div style="flex:1;min-width:0">
               <div style="font-size:14px;font-weight:500;color:var(--ink);line-height:1.3">${esc(it.parte)}</div>
-              <div style="font-size:13px;color:var(--ink2);margin-top:2px;line-height:1.45">${it.extra.length?it.extra.map(esc).join('<br>'):esc(it.secao)}</div>
+              <div style="font-size:15px;color:var(--ink2);margin-top:2px;line-height:1.45">${it.extra.length?it.extra.map(esc).join('<br>'):esc(it.secao)}</div>
             </div>
-            ${it.hora?`<div style="font-size:13px;font-weight:600;color:var(--accent);flex-shrink:0">${esc(it.hora)}</div>`:''}
+            ${it.hora?`<div style="font-size:15px;font-weight:600;color:var(--accent);flex-shrink:0">${esc(it.hora)}</div>`:''}
           </div>`).join('')}
         </div>`).join('')}
 
     </div>
 
     <!-- Footer -->
-    <div style="text-align:center;padding:20px;font-size:11px;color:var(--muted)">
+    <div style="text-align:center;padding:20px;font-size:14px;color:var(--muted)">
       Cronos · Programador de Reunião
     </div>
   </div>`;
@@ -5399,6 +5603,7 @@ async function gerarConvite(pessoaId){
       usado: false,
       criadoEm: new Date().toISOString(),
       expiraEm: expira,
+      expira: new Date(expira), // data que as regras do banco conferem
     });
 
     // Monta URL
@@ -5483,7 +5688,7 @@ async function renderAdminPanel(){
   // Info da congregação
   const infoEl = document.getElementById('admin-cong-info');
   if(infoEl) infoEl.innerHTML = `
-    <span style="color:var(--muted)">ID:</span> <code style="font-size:12px">${currentCongId}</code>
+    <span style="color:var(--muted)">ID:</span> <code style="font-size:14px">${currentCongId}</code>
     <span style="margin-left:12px;color:var(--muted)">Nome atual:</span> <strong>${esc(config.nome||'—')}</strong>`;
 
   const nomeEl = document.getElementById('admin-cong-nome');
@@ -5495,29 +5700,31 @@ async function renderAdminPanel(){
   // Lista de admins
   const adminsEl = document.getElementById('admin-admins-list');
   if(adminsEl) adminsEl.innerHTML = admins.map((email,i)=>`
-    <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:#fafaf7;border:1px solid var(--line);border-radius:2px;margin-bottom:6px">
-      <span style="flex:1;font-size:13px">${esc(email)}
-        ${email===currentUser?.email?'<span style="color:var(--muted);font-size:11px">(você)</span>':''}
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--tint);border:1px solid var(--line);border-radius:2px;margin-bottom:6px">
+      <span style="flex:1;font-size:15px">${esc(email)}
+        ${email===currentUser?.email?'<span style="color:var(--muted);font-size:14px">(você)</span>':''}
       </span>
       ${email!==currentUser?.email?`<button class="icon-btn danger" onclick="adminRemoveAdmin('${esc(email)}')">×</button>`:''}
-    </div>`).join('') || '<p style="font-size:13px;color:var(--muted)">Nenhum administrador.</p>';
-  if(adminsEl) adminsEl.innerHTML += `<div style="font-size:13px;line-height:1.5;margin-top:10px">Depois de adicionar o e-mail, mande este link para a pessoa entrar nesta congregação:<br>
+    </div>`).join('') || '<p style="font-size:15px;color:var(--muted)">Nenhum administrador.</p>';
+  if(adminsEl) adminsEl.innerHTML += `<div style="font-size:15px;line-height:1.5;margin-top:10px">Depois de adicionar o e-mail, mande este link para a pessoa entrar nesta congregação:<br>
     <code style="word-break:break-all">${esc(linkAdmin())}</code>
     <button class="btn ghost sm" onclick="_conviteUrl=linkAdmin();copiarConvite()">Copiar link</button></div>`;
 
-  // Lista de publicadores com email
+  // Quem tem acesso por convite
   const pubEl = document.getElementById('admin-pub-list');
   if(pubEl){
-    const comEmail = state.people.filter(p=>p.email);
-    pubEl.innerHTML = comEmail.length ? comEmail.map(p=>`
-      <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:#fafaf7;border:1px solid var(--line);border-radius:2px;margin-bottom:6px">
-        <span class="tag ${ROLES[p.role].cls}">${ROLES[p.role].short}</span>
-        <span style="flex:1;font-size:13px"><strong>${esc(p.name)}</strong>
-          <span style="color:var(--muted);margin-left:6px">${esc(p.email)}</span>
-        </span>
-      </div>`).join('') :
-      '<p style="font-size:13px;color:var(--muted);font-style:italic">Nenhum publicador com e-mail cadastrado ainda.</p>';
+    const vazio='<p style="font-size:15px;color:var(--ink2)">Ninguém entrou por convite ainda.</p>';
+    try{
+      const q=await window._fb.getDocs(window._fb.collection(fbDb,`congregacoes/${currentCongId}/membros`));
+      pubEl.innerHTML=q.docs.map(d=>{ const m=d.data(); return `<div class="ausencia"><span><b>${esc(personName(m.pessoaId)||'Pessoa removida')}</b><br><small>${esc(m.email)}</small></span><button class="btn ghost sm" onclick="tirarAcesso('${esc(d.id)}')">Tirar acesso</button></div>`; }).join('')||vazio;
+    }catch(e){ pubEl.innerHTML='<p style="font-size:15px;color:var(--err)">Não consegui ler a lista de acessos.</p>'; }
   }
+}
+async function tirarAcesso(uid){
+  if(!confirm('Tirar o acesso desta pessoa? Ela deixa de ver a programação.')) return;
+  try{ await window._fb.deleteDoc(window._fb.doc(window._fb.fbDb,`congregacoes/${currentCongId}/membros/${uid}`)); toast('Acesso retirado'); }
+  catch(e){ toast('Não consegui tirar o acesso: '+(e.code||e.message),true); }
+  renderAdminPanel();
 }
 
 async function adminSalvarNome(){
