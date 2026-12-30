@@ -116,9 +116,10 @@ Verde-escuro no topo, fonte Schibsted Grotesk, título grande que já dá a resp
 
 No ar: commit `a5ecd34`, com painel de escolha, Mecânicas, Pessoas, Escala, Configurações e acesso por área.
 
+Regras do `firestore.rules`, com `confirmacoes`: publicadas no Firebase em 30/12/2026 às 18:54 e conferidas. Publicar de novo só com a confirmação do Luccas.
+
 **A confirmar com o Luccas**
 
-- As regras de `firestore.rules` foram publicadas no Firebase? Sem elas, telefone e acesso por área não funcionam.
 - O dia da reunião foi escolhido em Configurações? Sem ele, os avisos saem sem a data exata.
 - Há duas fichas com o mesmo nome no cadastro. São a mesma pessoa? Não apague sem confirmar.
 
