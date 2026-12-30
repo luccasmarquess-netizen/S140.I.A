@@ -78,7 +78,7 @@ Uma versão antiga perdia dados. Hoje:
 O Cronos põe a pessoa em `confirmacoes` com o texto pronto (`porNaFila`, `atualizarFila`, `situacaoBot`). O bot envia e devolve `sim`, `nao` ou `rever`.
 
 - `logica.js` decide (sem banco nem WhatsApp), `fluxo.js` envia e recebe, `fila.js` é o comando, `levar-telefones.js` copia o `contatos.json` para `contatos`.
-- Sem `--enviar`, o `fila.js` só mostra. Rode `npm test` em `bot/` com o emulador ligado.
+- Sem argumento, o `fila.js` só mostra. `--enviar` manda a fila de agora; `--aberto` (ou `abrir-bot.bat`) fica ligado e pergunta a cada lote. O Luccas escolheu dar o ok no PC: não troque por envio direto sem ele pedir. Rode `npm test` em `bot/` com o emulador ligado.
 - O bot nunca grava em `programacao`. Resposta que não é claramente SIM ou NÃO vira `rever`.
 - `enviando` parado significa que o bot caiu no meio: não reenviar sem conferir.
 - Nunca grave no repositório `config.json`, `contatos.json`, `respostas.json` nem `sessao/`.
@@ -114,7 +114,7 @@ Verde-escuro no topo, fonte Schibsted Grotesk, título grande que já dá a resp
 
 ## Situação em 30/12/2026
 
-No ar: commit `a5ecd34`, com painel de escolha, Mecânicas, Pessoas, Escala, Configurações e acesso por área.
+No ar: PR 1 (commit `6e3312a`), com a fila do bot, painel de escolha, Mecânicas, Pessoas, Escala, Configurações e acesso por área.
 
 Regras do `firestore.rules`, com `confirmacoes`: publicadas no Firebase em 30/12/2026 às 18:54 e conferidas. Publicar de novo só com a confirmação do Luccas.
 

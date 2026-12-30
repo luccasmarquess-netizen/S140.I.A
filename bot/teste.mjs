@@ -64,6 +64,24 @@ test('fila inteira, com WhatsApp falso', comBanco, async (t) => {
   await t.test('quedas: antes volta à fila, durante fica para conferir', async () => {
     for (const [q, e] of [['antes', 'fila'], ['durante', 'enviando'], ['semzap', 'falhou']]) { await limpar(); await por(seg, 'a'); const { fila } = await f.listar(); falha = q; await f.enviar(fila); assert.equal((await ler(`${seg}_a`)).envio, e, q) }
   })
+  await t.test('bot aberto: junta os cliques, pergunta uma vez e só envia com o ok', async () => {
+    await limpar(); const lotes = []; let ok = false, ligado = false
+    const ate = async (c, q) => { for (let i = 0; i < 100; i++) { if (await c()) return; await new Promise((r) => setTimeout(r, 30)) } assert.fail('não aconteceu: ' + q) }
+    const quieto = () => new Promise((r) => setTimeout(r, 400))
+    const parar = f.acompanhar({ perguntar: async (l) => { lotes.push(l.map((p) => p.pessoaId).join()); return ok }, conectado: () => ligado, esperaMs: 120, religarMs: 100 })
+    try {
+      await por(seg, 'a', { naFilaEm: '1' }); await por(seg, 'b', { naFilaEm: '1' }); await quieto(); assert.equal(lotes.length, 0) // sem conexão não pergunta
+      ligado = true; await ate(() => lotes.length === 1, 'primeira pergunta'); assert.equal(lotes[0], 'a,b'); await quieto()
+      assert.equal(lotes.length, 1); assert.equal(env.length, 0); assert.equal((await ler(`${seg}_a`)).envio, 'fila') // sem ok, fica e não insiste
+      ok = true; await por(seg, 'a', { naFilaEm: '2' }); await ate(async () => (await ler(`${seg}_a`)).envio === 'enviado', 'envio de quem voltou à fila')
+      assert.deepEqual(lotes, ['a,b', 'a']); assert.equal(env.length, 1); assert.equal((await ler(`${seg}_b`)).envio, 'fila')
+      await por(seg, 'b', { naFilaEm: '1', texto: 'novo' }); await ate(() => env.length === 2, 'texto novo'); assert.equal(env[1][1], 'novo')
+      await por(seg, 'd', { naFilaEm: '1' }); await ate(() => log.some((l) => /Sem telefone.*Nome d/.test(l)), 'aviso de sem telefone')
+      await quieto(); assert.equal(lotes.length, 3); assert.equal(log.filter((l) => /Sem telefone/.test(l)).length, 1)
+    } finally { parar() }
+    await por(seg, 'c'); await quieto(); assert.equal(lotes.length, 3)
+  })
+  await t.test('pausa também entre um lote e outro', async () => { await limpar(); await por(seg, 'a'); await f.enviar((await f.listar()).fila); await por(seg, 'b'); log = []; await f.enviar((await f.listar()).fila); assert.match(log[0], /Aguardando/) })
   const enviada = { envio: 'enviado', enviadoEm: new Date().toISOString(), mensagemId: 'X1' }
   await t.test('SIM, NÃO e dúvida', async () => {
     await limpar(); await por(seg, 'a', enviada); await por(seg, 'b', enviada)
