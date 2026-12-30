@@ -2258,7 +2258,9 @@ function parseJwHtml(raw){
   // Extrai partes de um bloco HTML usando <h3>N. Título</h3> + duração próxima
   function extractParts(block){
     const parts=[];
-    const h3Rx=/<h3[^>]*>\s*(\d{1,2})\.\s*([\s\S]{3,400}?)\s*<\/h3>/gi;
+    // Quando a página da apostila vira, o título traz um marcador antes do número:
+    // <h3><span class="pageNum"> </span>6. O que você diria?</h3>
+    const h3Rx=/<h3[^>]*>(?:\s|&nbsp;|&#160;|<[^>]+>)*(\d{1,2})\.\s*([\s\S]{3,400}?)\s*<\/h3>/gi;
     let m;
     while((m=h3Rx.exec(block))!==null){
       const num=parseInt(m[1]);
