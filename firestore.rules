@@ -43,6 +43,8 @@ service cloud.firestore {
       match /campo/{id}       { allow read: if isMembro(congId); allow write: if isAdmin(congId) || temArea(congId, ['campo']); }
       // Telefones: só administradores
       match /contatos/{id}    { allow read, write: if isAdmin(congId); }
+      // Fila do bot e respostas das pessoas: só administradores
+      match /confirmacoes/{id} { allow read, write: if isAdmin(congId); }
 
       // Convite: só o administrador cria. Quem tem o link usa uma vez, dentro do prazo.
       match /convites/{token} {

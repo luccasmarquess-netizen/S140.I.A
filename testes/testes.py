@@ -10,7 +10,7 @@ FB=FB.replace("onSnapshot:(p,cb)=>{SUBS.push({p,cb});}","onSnapshot:(p,cb)=>{con
 FB+='''
 const _set=_fb.setDoc; _fb.setDoc=async(p,v,o)=>{ if(window.FAILWRITE) throw {code:'unavailable'}; const ant=DB[p]; if(o&&o.mergeFields){const f={...(ant||{})};for(const k of o.mergeFields){ if(v[k]===undefined) throw Error('campo ausente '+k); f[k]=v[k];} return _set(p,f)} return _set(p,v,o)};
 _fb.deleteDoc=async p=>{WRITES++;delete DB[p]};
-_fb.runTransaction=async(db,f)=>{ if(window.FAILWRITE) throw {code:'unavailable'}; const ops=[]; const r=await f({get:async p=>snap(p),set:(p,v,o)=>ops.push([p,v,o])}); for(const a of ops) await _fb.setDoc(...a); return r};
+_fb.runTransaction=async(db,f)=>{ if(window.FAILWRITE) throw {code:'unavailable'}; const ops=[]; const r=await f({get:async p=>snap(p),set:(p,v,o)=>ops.push([p,v,o]),delete:p=>ops.push([p])}); for(const a of ops) await (a.length===1?_fb.deleteDoc(a[0]):_fb.setDoc(...a)); return r};
 window.sleep=ms=>new Promise(r=>setTimeout(r,ms));
 '''
 def route(r):
@@ -166,12 +166,12 @@ with sync_playwright() as pw:
     REGRAS="""()=>{ window.NEGADOS=[];
       const f=window._fb, C='congregacoes/c1/', neg=p=>{NEGADOS.push(p);const e=new Error('Missing or insufficient permissions.');e.code='permission-denied';throw e};
       const eu=()=>currentUser, adm=()=>{const c=DB[C+'config/config'];return !!c&&c.admins.some(a=>[eu().email,eu().email.toLowerCase()].includes(a))}, mem=()=>adm()||!!DB[C+'membros/'+eu().uid];
-      const podeLer=p=>p.startsWith('usuarios/')?p==='usuarios/'+eu().uid:p.includes('/convites/')?true:p.includes('/membros')?adm()||p.endsWith('/'+eu().uid):mem();
+      const podeLer=p=>p.startsWith('usuarios/')?p==='usuarios/'+eu().uid:p.includes('/convites/')?true:p.includes('/membros')?adm()||p.endsWith('/'+eu().uid):p.includes('/confirmacoes')?adm():mem();
       const podeGravar_=(p,lote)=>p.startsWith('usuarios/')?p==='usuarios/'+eu().uid:p.includes('/convites/')||p.includes('/membros/')?adm()||lote:adm();
       const g=f.getDoc,gs=f.getDocs,sd=f.setDoc,dd=f.deleteDoc,rt=f.runTransaction;
       f.getDoc=async p=>podeLer(p)?g(p):neg(p); f.getDocs=async p=>podeLer(p)?gs(p):neg(p);
       let lote=false; f.setDoc=async(p,v,o)=>podeGravar_(p,lote)?sd(p,v,o):neg(p); f.deleteDoc=async p=>podeGravar_(p)?dd(p):neg(p);
-      f.runTransaction=async(d,fn)=>rt(d,async tx=>{const s=[];const r=await fn({get:async p=>podeLer(p)?tx.get(p):neg(p),set:(p,v,o)=>{s.push(p);tx.set(p,v,o)}});const conv=s.some(p=>p.includes('/convites/'))&&s.some(p=>p.endsWith('/membros/'+eu().uid));for(const p of s) if(!podeGravar_(p,conv)) neg(p); lote=conv; return r}).finally(()=>{lote=false}); }"""
+      f.runTransaction=async(d,fn)=>rt(d,async tx=>{const s=[];const r=await fn({get:async p=>podeLer(p)?tx.get(p):neg(p),set:(p,v,o)=>{s.push(p);tx.set(p,v,o)},delete:p=>{s.push(p);tx.delete(p)}});const conv=s.some(p=>p.includes('/convites/'))&&s.some(p=>p.endsWith('/membros/'+eu().uid));for(const p of s) if(!podeGravar_(p,conv)) neg(p); lote=conv; return r}).finally(()=>{lote=false}); }"""
     p=page(); E=p.evaluate; E(REGRAS)
     r=E("""(async()=>{await loadStateFromFirestore();setF(0,'TESOURO_TEMA','ok');deletePerson('p29');await sleep(900);await mudarMes(1);await mudarMes(-1);await gerarConvite('p21');const u=new URL(_conviteUrl);window.TK=u.searchParams.get('convite');return [NEGADOS.length,DB['%s'].weeks[0].TESOURO_TEMA,'congregacoes/c1/pessoas/p29' in DB,!!DB['congregacoes/c1/convites/'+TK].expira]})()"""%K); ck('regras: administrador faz tudo',r==[0,'ok',False,True],r)
     r=E("""(async()=>{currentUser=mk('fora@x','u77');currentCongId=null;NEGADOS=[];sessionStorage.setItem('pendingCong','c1');localStorage.clear();await loadUserCongregacao(currentUser);const a=document.querySelector('#bloqueio h2').textContent;DB['usuarios/u77']={congId:'c1',isAdmin:true};await loadUserCongregacao(currentUser);return [a,document.querySelector('#bloqueio h2').textContent]})()"""); ck('regras: conta de fora não entra nem se declarando admin',r==['Esta conta não está ligada a uma congregação','Esta conta não tem acesso'],r)
@@ -229,6 +229,24 @@ with sync_playwright() as pw:
       o.push([...new Set(reg)].join(),NEGADOS.filter(x=>!x.includes('contatos')),JSON.stringify([DB['%s'],DB['congregacoes/c1/pessoas/p1'],DB['congregacoes/c1/config/config']])===antes,[...document.querySelectorAll('nav.tabs button[data-view]')].filter(b=>b.style.display!=='none').map(b=>b.dataset.view).join());return o})()"""%(K,K)); ck('só mecânicas: vê o mês, grava só mecânicas',r==[['mecanicas'],True,'mecanicas',False,'mecanicas','congregacoes/c1/mecanicas/2027-01',[],True,'mecanicas,limpeza'],r)
     r=E("""(async()=>{delete DB['congregacoes/c1/config/config'].equipe['beto@x.com'];await loadStateFromFirestore();return [isAdminUser,_areas]})()"""); ck('tirou a área: perde a edição',r==[False,None],r)
     ck('sem erros 10',not p.errs,p.errs)
+
+    # ===== fila do bot =====
+    p=page(); E=p.evaluate; F="congregacoes/c1/confirmacoes/2027-01-11_"
+    AV="document.querySelectorAll('.week-panel')[1].querySelector('.avisos')"
+    LI="(t=>[...%s.querySelectorAll('li')].find(l=>l.innerText.includes(t)))"%AV
+    r=E("(()=>{state.mesProg='2026-12';const g=t=>{state.weeks[4].DATA=t;return segundaDaSemana(4)};const o=[g('30 de novembro a 6 de dezembro'),g('28 de dezembro a 3 de janeiro'),g('7 a 13 de dezembro'),g(''),g('99')];state.mesProg='2027-01';state.weeks[4].DATA='';return o})()"); ck('semana que começa no mês anterior tem a data certa',r==['2026-11-30','2026-12-28','2026-12-07',None,None],r)
+    E("(async()=>{for(const i of ['p0','p20','p21','p2'])DB['congregacoes/c1/contatos/'+i]={tel:'1799999000'+i.slice(1).slice(-1)};state.diaReuniao='4';await loadStateFromFirestore();state.diaReuniao='4';window.TT='';const t0=toast;toast=(m,e)=>{TT=m;t0(m,e)};activeWeek=1;_avisosAbertos=true;renderSchedule()})()"); p.wait_for_timeout(100)
+    r=E("(()=>{const t=%s.innerText;return [t.includes('Enviar pelo bot (4)'),%s('Pessoa 03').innerText.includes('Sem telefone na ficha'),%s('Pessoa 03').innerText.includes('Pôr na fila')]})()"%(AV,LI,LI)); ck('fila: só entra quem tem telefone',r==[True,True,False],r)
+    r=E("(async()=>{await porNaFila(1,['p21','p3']);const c=DB['%sp21'];return [Object.keys(DB).filter(k=>k.includes('/confirmacoes/')).length,c.envio,c.pede,c.resposta,c.semana,c.texto,JSON.stringify(c).includes('99999'),%s('Pessoa 21').innerText,JSON.stringify(DB['%s']).includes('confirma')]})()"%(F,LI,K)); ck('fila: grava à parte, sem telefone, com SIM ou NÃO',r[:5]==[1,'fila',True,'','2027-01-11'] and 'responda SIM ou NÃO' in r[5] and 'ajudante de Pessoa 20' in r[5] and not r[6] and 'Tirar da fila' in r[7] and not r[8],r)
+    r=E("(async()=>{state.weeks[1].FSM1_DUPLA_SP.a='p22';save();await sleep(1000);const a=DB['%sp21'].texto.includes('ajudante de Pessoa 22');state.weeks[1].FSM1_DUPLA_SP.b='p23';save();await sleep(1000);return [a,'%sp21' in DB]})()"%(F,F)); ck('fila: acompanha a troca e tira quem perdeu a parte',r==[True,False],r)
+    r=E("(async()=>{state.weeks[1].FSM1_DUPLA_SP={a:'p20',b:'p21'};save();await sleep(900);await porNaFila(1,['p21','p20','p0','p2']);const S=(i,o)=>{Object.assign(DB['%s'+i],o);_conf['2027-01-11_'+i]=copia(DB['%s'+i])},e={envio:'enviado',enviadoEm:'2027-01-12T10:00:00Z'};S('p21',{...e,resposta:'sim'});S('p20',{...e,resposta:'nao',textoResposta:'não vou <b>poder</b>'});S('p0',{...e,resposta:'rever',textoResposta:'pode ser outro dia?'});S('p2',{envio:'enviando',enviandoEm:'2027-01-12T10:00:00Z'});renderSchedule();return [%s.querySelector('summary').innerText,%s('Pessoa 21').innerText,%s('Pessoa 20').innerText,%s('Pessoa 00').innerText,%s('Pessoa 02').innerText]})()"%(F,F,AV,LI,LI,LI,LI)); ck('fila: situações na tela','1 confirmou' in r[0] and 'Confirmou' in r[1] and 'não vou <b>poder</b>' in r[2] and 'Trocar' in r[2] and 'outro dia' in r[3] and 'Recusou' in r[3] and 'Já chegou' in r[4],r)
+    p.set_viewport_size({'width':390,'height':844}); E("document.getElementById('lock-screen').style.display='none'"); E(AV+".scrollIntoView()"); p.screenshot(path='/tmp/cronos/fila_cel.png'); print('larg fila',E("document.documentElement.scrollWidth"))
+    p.set_viewport_size({'width':1280,'height':900}); E(AV+".scrollIntoView()"); p.screenshot(path='/tmp/cronos/fila.png')
+    r=E("(async()=>{await decidirResposta(1,'p0','sim');await decidirResposta(1,'p2','');const a=[DB['%sp0'].resposta,DB['%sp2'].envio,DB['%sp2'].resposta];await porNaFila(1,['p0']);const c=DB['%sp0'];a.push(c.pede,c.resposta,c.texto.includes('SIM ou NÃO'));trocarQuemRecusou(1,'p20');a.push(_painel?.tag,_painel?.par);fecharListas();return a})()"%(F,F,F,F)); ck('fila: decidir, lembrar quem confirmou e trocar quem recusou',r==['sim','enviado','',False,'sim',False,'FSM1_DUPLA_SP','a'],r)
+    r=E("(async()=>{DB['%sp0'].envio='enviando';DB['%sp0'].enviandoEm='2027-01-12T15:00:00Z';await tirarDaFila(1,'p0');return ['%sp0' in DB,TT.includes('já começou')]})()"%(F,F,F)); ck('fila: não tira quem o bot já está enviando',r==[True,True],r)
+    r=E("(async()=>{state.weeks[1].LEITURA_SP='p21';renderSchedule();return %s('Pessoa 21').innerText})()"%LI); ck('fila: mudou depois da confirmação','Mudou depois do aviso' in r and 'Confirmou' not in r,r)
+    r=E("(async()=>{const rt=_fb.runTransaction;_fb.runTransaction=async()=>{throw {code:'permission-denied'}};await porNaFila(1,['p2']);_fb.runTransaction=rt;return [TT,!!%s]})()"%AV); ck('fila: avisa quando as regras não foram publicadas','Publique as regras' in r[0] and r[1],r)
+    ck('sem erros 11',not p.errs,p.errs)
 
     b.close()
 print(ok,'ok',fail,'falhas')
