@@ -536,6 +536,14 @@ body[data-view="people"] #hero,body[data-view="settings"] #hero{padding-top:20px
 .acesso li{display:grid;grid-template-columns:minmax(0,1fr) 190px 128px}.acesso li>span:first-child{overflow-wrap:anywhere}.acesso li>:last-child{justify-self:end}
 .dar{display:grid;grid-template-columns:minmax(0,1fr) 230px auto;gap:12px;align-items:end}.dar .campo-f{margin:0}
 #acesso-link{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:8px}
+/* listas que rolam sozinhas: --alto é o que cabe da tela (ajustarAlto) */
+@media(min-width:901px){
+  .ppl-lado{position:sticky;top:0;align-self:start;height:var(--alto,100vh);display:flex;flex-direction:column}
+  .ppl-lado .topo-lista{border-bottom:1px solid var(--line)}#ppl-lista li:first-child .pessoa{border-top:0}
+  #ppl-lista{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+  .mtopo,.etopo{position:sticky;top:0;z-index:2;background:var(--bg);padding-top:10px;padding-bottom:10px}
+}
+@media(min-width:1251px){#mec-lado{position:sticky;top:0;max-height:var(--alto,100vh);overflow-y:auto;overscroll-behavior:contain;padding-right:10px}}
 /* escala */
 .escala-topo{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:20px}.escala-topo input{min-height:46px;width:260px;font-size:16px}
 #escala-container ul{margin:0;padding:0;list-style:none}#escala-container h3{margin:24px 0 8px;font-size:19px;font-weight:700}#escala-container h3 span{color:var(--ink2);font-weight:500;margin-left:6px}
@@ -675,7 +683,7 @@ body[data-view="people"] #hero,body[data-view="settings"] #hero{padding-top:20px
 
 <!-- ══ PEOPLE ══ -->
 <section class="view" id="view-people">
-  <div class="ppl-lado"><div class="topo-lista"><input type="search" id="ppl-search" aria-label="Buscar pessoa" placeholder="Buscar pessoa" oninput="renderPeople()"><div id="ppl-filtros"></div></div><ul id="ppl-lista"></ul></div>
+  <div class="ppl-lado"><div class="topo-lista"><input type="search" id="ppl-search" aria-label="Buscar pessoa" placeholder="Buscar pessoa" oninput="renderPeople();listaNoTopo()"><div id="ppl-filtros"></div></div><ul id="ppl-lista"></ul></div>
   <div id="ppl-ficha"></div>
   <input type="file" id="import-people-file" accept=".txt" style="display:none" onchange="importPeopleTxt(event)">
 </section>
@@ -1652,7 +1660,7 @@ function switchView(name){
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.getElementById('view-'+name).classList.add('active');
   document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
-  if(name==='people') renderPeople();
+  if(name==='people'){ _naLista=null; renderPeople(); }
   if(name==='settings') renderCfg();
   if(name==='escala')    renderEscala();
   if(name==='mecanicas') renderMecanicas();
@@ -5104,14 +5112,15 @@ function renderMecanicas(){
   const ss=usadas.map(sem);
   const conta=state.people.map(p=>({p,c:countMecMonth(p.id)})).filter(x=>x.c||(!x.p.pausada&&x.p.role!=='female'&&(x.p.restrict||[]).some(a=>a.startsWith('mec-')))).sort((a,b)=>b.c-a.c||a.p.name.localeCompare(b.p.name,'pt-BR')), mx=Math.max(4,...conta.map(x=>x.c));
   c.style.setProperty('--vagas',vs.length);
+  const rolou=document.getElementById('mec-lado')?.scrollTop||0;
   c.innerHTML=`<div class="mec-grade"><div>
     <div class="msem-tabs" role="group" aria-label="Semanas do mês">${ss.map(s=>`<button type="button" class="${s.n===activeWeek?'active':''}" onclick="activeWeek=${s.n};renderMecanicas()"><b>${esc(rotuloCurto(state.weeks[s.n],s.n))}</b><small class="${s.f?'falta':''}">${s.st}</small></button>`).join('')}</div>
     <div class="mlin mtopo"><span></span>${vs.map(v=>`<b>${esc(v.label)}</b>`).join('')}</div>${ss.map(s=>s.html).join('')}
     ${blocoAvisosMec()}
     <button type="button" class="link-perigo" onclick="limparMecanicasTudo()">Tirar todos os nomes do mês</button></div>
-    <aside><h3>Vezes no mês</h3>${conta.length?`<ul class="vezes">${conta.map(x=>`<li><span>${esc(x.p.name)}</span><i style="--q:${x.c/mx}"></i><b>${x.c}</b></li>`).join('')}</ul>`:'<p>Ninguém está habilitado. Marque na ficha de cada um, em Pessoas.</p>'}
-    ${_confMec.length?`<div class="conflitos"><b>${_confMec.length===1?'1 conflito':_confMec.length+' conflitos'}</b>${_confMec.map(x=>`<p>${esc(rotuloCurto(state.weeks[x.n],x.n))}: ${esc(x.p.name)} em ${esc(x.v.label)}. ${esc(x.av)}.</p>`).join('')}</div>`:''}</aside></div>`;
-  renderHero();
+    <aside><div id="mec-lado"><h3>Vezes no mês</h3>${conta.length?`<ul class="vezes">${conta.map(x=>`<li><span>${esc(x.p.name)}</span><i style="--q:${x.c/mx}"></i><b>${x.c}</b></li>`).join('')}</ul>`:'<p>Ninguém está habilitado. Marque na ficha de cada um, em Pessoas.</p>'}
+    ${_confMec.length?`<div class="conflitos"><b>${_confMec.length===1?'1 conflito':_confMec.length+' conflitos'}</b>${_confMec.map(x=>`<p>${esc(rotuloCurto(state.weeks[x.n],x.n))}: ${esc(x.p.name)} em ${esc(x.v.label)}. ${esc(x.av)}.</p>`).join('')}</div>`:''}</div></aside></div>`;
+  renderHero(); ajustarAlto(); document.getElementById('mec-lado').scrollTop=rolou;
 }
 
 /* ── Avisar quem está nas mecânicas ── */
@@ -5296,7 +5305,21 @@ function situacaoPessoa(p,tl){
   if(px) return [`${px.rot} (${diaMes(px.seg)})`,0];
   return [ul?`Última parte ${haSemanas(semanasEntre(ul.seg,s))}`:'Nada nos últimos 3 meses',0];
 }
-function filtrarPessoas(k){ _pplFiltro=k; renderPeople(); }
+function filtrarPessoas(k){ _pplFiltro=k; renderPeople(); listaNoTopo(); }
+function listaNoTopo(){ document.getElementById('ppl-lista').scrollTop=0; }
+// No computador a lista rola separada da ficha: cada coluna presa ocupa o que sobra da janela abaixo dela
+function ajustarAlto(){
+  for(const e of document.querySelectorAll('.ppl-lado,#mec-lado')) if(e.offsetParent) e.style.setProperty('--alto',Math.floor(window.innerHeight-Math.max(0,e.getBoundingClientRect().top))+'px');
+}
+window.addEventListener('scroll',ajustarAlto,{passive:true}); window.addEventListener('resize',ajustarAlto);
+// Traz para a parte visível da lista quem foi aberto por outra tela ou acabou de entrar
+let _naLista=null;
+function mostrarNaLista(){
+  const c=document.getElementById('ppl-lista'); if(!c.offsetParent||_naLista===_fichaId) return;
+  _naLista=_fichaId; const b=c.querySelector('.sel'); if(!b||window.innerWidth<=900) return;
+  const l=c.getBoundingClientRect(), r=b.getBoundingClientRect();
+  if(r.top<l.top) c.scrollTop-=l.top-r.top; else if(r.bottom>l.bottom) c.scrollTop+=r.bottom-l.bottom;
+}
 function renderPeople(){
   const c=document.getElementById('ppl-lista'); if(!c) return;
   const q=semAcento(document.getElementById('ppl-search')?.value||'').trim(), tl=linhaDoTempo();
@@ -5304,10 +5327,16 @@ function renderPeople(){
   if(!state.people.some(p=>p.id===_fichaId)) { _fichaId=todos[0]?.id||null; document.body.classList.remove('ficha-aberta'); }
   document.getElementById('ppl-filtros').innerHTML=botoesFiltro(_pplFiltro,'filtrarPessoas');
   c.innerHTML=l.map(p=>{ const [t,r]=situacaoPessoa(p,tl); return `<li><button type="button" class="pessoa${p.id===_fichaId?' sel':''}" ${p.id===_fichaId?'aria-current="true"':''} onclick="abrirFicha('${p.id}')"><span><b>${esc(p.name)}</b><small class="${r?'ruim':''}">${esc(t)}</small></span><em>${PAPEL[p.role]}</em></button></li>`; }).join('')||`<li class="vazio-msg">${state.people.length?'Ninguém com esse nome ou filtro.':'Nenhuma pessoa ainda. Toque em Adicionar pessoa.'}</li>`;
-  renderFicha(tl); renderHero();
+  renderFicha(tl); renderHero(); ajustarAlto(); mostrarNaLista();
 }
-function abrirFicha(id){ _fichaId=id; document.body.classList.add('ficha-aberta'); renderPeople(); if(window.innerWidth<=900) window.scrollTo(0,0); }
-function fecharFicha(){ document.body.classList.remove('ficha-aberta'); }
+let _voltarPara=0; // celular: ponto da lista em que a ficha foi aberta
+function abrirFicha(id){
+  if(!document.body.classList.contains('ficha-aberta')) _voltarPara=window.scrollY;
+  _fichaId=id; document.body.classList.add('ficha-aberta'); renderPeople();
+  if(window.innerWidth<=900) return window.scrollTo(0,0);
+  const y=document.getElementById('view-people').getBoundingClientRect().top; if(y<0) window.scrollBy(0,y); // ficha nova começa do nome
+}
+function fecharFicha(){ document.body.classList.remove('ficha-aberta'); window.scrollTo(0,_voltarPara); }
 function mudarFicha(f){ const p=state.people.find(x=>x.id===_fichaId); if(!p) return; const foco=document.activeElement?.id, y=window.scrollY; f(p); save(); renderSchedule(); renderPeople(); window.scrollTo(0,y); if(foco) document.getElementById(foco)?.focus({preventScroll:true}); }
 function alternarHab(k){ mudarFicha(p=>{ const r=p.restrict||[]; p.restrict=r.includes(k)?r.filter(x=>x!==k):[...r,k]; p._hab=2; }); }
 const familiaDe=p=>p.familia?state.people.filter(q=>q.id!==p.id&&q.familia===p.familia):[];

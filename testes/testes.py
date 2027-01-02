@@ -263,6 +263,20 @@ with sync_playwright() as pw:
     r=E("(async()=>{const rt=_fb.runTransaction;_fb.runTransaction=async()=>{throw {code:'permission-denied'}};await porNaFila(1,['p2']);_fb.runTransaction=rt;return [TT,!!%s]})()"%AV); ck('fila: avisa quando as regras não foram publicadas','Publique as regras' in r[0] and r[1],r)
     ck('sem erros 11',not p.errs,p.errs)
 
+    # listas que rolam sozinhas
+    p=page({'width':1280,'height':800}); E=p.evaluate; E("document.getElementById('lock-screen').style.display='none'"); E("switchView('people')"); p.wait_for_timeout(100)
+    L="document.getElementById('ppl-lista')"; POS="[scrollY,Math.round(document.querySelector('#ppl-ficha h2').getBoundingClientRect().top)]"
+    a=E(POS); p.mouse.move(200,600); p.mouse.wheel(0,6000); p.wait_for_timeout(300)
+    r=E("(()=>{const l=%s.getBoundingClientRect(),u=%s.lastElementChild.getBoundingClientRect();return [%s.scrollTop>0,u.bottom<=innerHeight+1,l.bottom<=innerHeight]})()"%(L,L,L)); ck('lista: rola até o fim sem mexer na ficha',r==[True]*3 and E(POS)==a,[r,a,E(POS)])
+    y=E(L+".scrollTop"); p.locator('#ppl-lista .pessoa').last.click(); r=E("[%s.scrollTop,document.querySelector('#ppl-ficha h2').textContent===document.querySelector('#ppl-lista li:last-child b').textContent]"%L); ck('lista: escolher alguém mantém o lugar',r==[y,True],[y,r])
+    p.mouse.move(900,600); p.mouse.wheel(0,500); p.wait_for_timeout(300); r=E("(()=>{const b=document.querySelector('.ppl-lado').getBoundingClientRect();return [scrollY>0,Math.round(b.top)>=0,Math.abs(b.bottom-innerHeight)<=1]})()"); ck('lista: continua na tela quando a ficha desce',r==[True]*3,r)
+    E("document.getElementById('hab-oração')?.click()"); ck('lista: marcar na ficha não muda a lista',E(L+".scrollTop")>0)
+    p.fill('#ppl-search','Pessoa'); ck('lista: a busca volta ao começo',E(L+".scrollTop")==0); p.fill('#ppl-search','')
+    E("switchView('escala')"); E("irParaFicha('p29')"); r=E("(()=>{const b=document.querySelector('#ppl-lista .sel').getBoundingClientRect(),l=%s.getBoundingClientRect();return b.top>=l.top-1&&b.bottom<=l.bottom+1})()"%L); ck('lista: mostra quem foi aberto pela Escala',r)
+    E("switchView('escala')"); E("window.scrollTo(0,600)"); p.wait_for_timeout(100); r=E("[scrollY>200,document.querySelector('.etopo').getBoundingClientRect().top]"); ck('escala: as semanas ficam no topo',r==[True,0],r)
+    p.set_viewport_size({'width':390,'height':844}); E("switchView('people')"); E("window.scrollTo(0,900)"); E("abrirFicha('p20')"); a=E("scrollY"); E("fecharFicha()"); r=[a,E("scrollY")]; ck('celular: voltar da ficha mantém o lugar na lista',r==[0,900],r)
+    ck('sem erros 12',not p.errs,p.errs)
+
     b.close()
 print(ok,'ok',fail,'falhas')
 sys.exit(1 if fail else 0)
