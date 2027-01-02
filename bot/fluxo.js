@@ -6,7 +6,7 @@ const dormirDeVerdade = (ms) => new Promise((r) => setTimeout(r, ms))
 const entre = (a, b) => Math.floor(a + Math.random() * (b - a))
 const numero = (jid) => (/@(s\.whatsapp\.net|c\.us)$/.test(jid || '') ? jid.split('@')[0].split(':')[0] : '')
 
-export function criarFluxo({ db, congregacao, sock, eu, log = console.log, dormir = dormirDeVerdade }) {
+export function criarFluxo({ db, congregacao, sock, eu, log = console.log, anotar = () => {}, dormir = dormirDeVerdade }) {
   const base = db.collection('congregacoes').doc(congregacao)
   const confs = base.collection('confirmacoes')
   const tel = async (id) => ajustarTel((await base.collection('contatos').doc(id).get()).data()?.tel)
@@ -124,18 +124,38 @@ export function criarFluxo({ db, congregacao, sock, eu, log = console.log, dormi
     return Promise.all(docs.map(async (d) => ({ ...d, tel: await tel(d.pessoaId) })))
   }
 
+  // O WhatsApp pode esconder o telefone de quem responde atrás de um código (@lid). Sem o telefone, a resposta se perderia
+  async function telefones(key) {
+    const jids = [key.remoteJid, key.remoteJidAlt].filter(Boolean)
+    const achados = jids.map(numero).filter(Boolean)
+    const lid = jids.find((j) => j.endsWith('@lid'))
+    if (achados.length || !lid) return achados
+    const jid = await Promise.resolve(sock().signalRepository?.lidMapping?.getPNForLID(lid)).catch(() => null)
+    return [numero(jid)].filter(Boolean)
+  }
+
   // Uma resposta por vez: duas mensagens seguidas da mesma pessoa não se atropelam
   let fila = Promise.resolve()
   const receber = (m) => (fila = fila.then(() => tratar(m)).catch((e) => log('Erro ao tratar resposta:', e.message)))
 
   async function tratar(m) {
     const de = m.key?.remoteJid || ''
-    if (m.key?.fromMe || !m.message || /@(g\.us|broadcast|newsletter)$/.test(de)) return
-    const lida = lerMensagem(m)
-    if (!lida) return
+    if (m.key?.fromMe || /@(g\.us|broadcast|newsletter)$/.test(de)) return
+    const lida = m.message ? lerMensagem(m) : null
+    if (m.message && !lida) return
+    const pendentes = await abertas()
+    if (!pendentes.length) return
     const quando = Number(String(m.messageTimestamp ?? 0)) * 1000
-    const achadas = acharPendente(await abertas(), [de, m.key.remoteJidAlt].map(numero).filter(Boolean), lida, quando)
-    // Quem não está aguardando confirmação é ignorado: nada é mostrado nem guardado
+    const tels = await telefones(m.key)
+    const achadas = acharPendente(pendentes, tels, lida || {}, quando)
+    // Só o caminho da mensagem, para achar defeito: sem nome, número nem texto
+    anotar(`${de.split('@')[1] || 'sem origem'}, telefone ${tels.length ? 'visto' : 'escondido'}, ${lida ? 'lida' : 'ilegível'}, ${achadas.length} de ${pendentes.length} em aberto`)
+    if (!lida) {
+      // O WhatsApp costuma mandar de novo em seguida: nada é gravado
+      if (achadas.length) log(`Chegou uma mensagem de ${await nome(achadas[0].pessoaId)} que não consegui ler. Se não aparecer a resposta logo, confira no WhatsApp.`)
+      return
+    }
+    // Quem não está aguardando confirmação é ignorado: nada é mostrado na tela
     if (!achadas.length) return
 
     const resposta = achadas.length === 1 ? classificar(lida.texto) : 'rever'
