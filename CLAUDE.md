@@ -80,6 +80,7 @@ O Cronos põe a pessoa em `confirmacoes` com o texto pronto (`porNaFila`, `atual
 - `logica.js` decide (sem banco nem WhatsApp), `fluxo.js` envia e recebe, `fila.js` é o comando, `levar-telefones.js` copia o `contatos.json` para `contatos`.
 - Sem argumento, o `fila.js` só mostra. `--enviar` manda a fila de agora; `--aberto` (ou `abrir-bot.bat`) fica ligado e pergunta a cada lote. O Luccas escolheu dar o ok no PC: não troque por envio direto sem ele pedir. Rode `npm test` em `bot/` com o emulador ligado.
 - O bot nunca grava em `programacao`. Resposta que não é claramente SIM ou NÃO vira `rever`.
+- O WhatsApp pode mandar a resposta com um código (`@lid`) no lugar do telefone: `telefones()` busca o número no mapa do Baileys. O `diagnostico.log`, no PC, mostra por onde cada mensagem passou, sem nome, número nem texto.
 - `enviando` parado significa que o bot caiu no meio: não reenviar sem conferir.
 - Nunca grave no repositório `config.json`, `contatos.json`, `respostas.json` nem `sessao/`.
 

@@ -37,12 +37,13 @@ test('fila inteira, com WhatsApp falso', comBanco, async (t) => {
   initializeApp({ projectId: 'demo-cronos' }); const db = getFirestore(), C = 'congregacoes/bot'
   const seg = segundaDaSemanaAtual(), prox = segundaDaSemanaAtual(new Date(Date.now() + 7 * 864e5)), velha = '2020-01-06'
   let env, falha, log
+  const notas = []
   const EU = '5517900000000@s.whatsapp.net'
   const sock = {
     onWhatsApp: async (n) => { if (falha === 'antes') throw Error('caiu'); return falha === 'semzap' ? [] : [{ exists: true, jid: n + '@s.whatsapp.net' }] },
     sendPresenceUpdate: async () => {}, sendMessage: async (jid, { text }) => { if (falha === 'durante') throw Error('caiu'); env.push([jid, text]); return { key: { id: 'M' + env.length } } },
   }
-  const f = criarFluxo({ db, congregacao: 'bot', sock: () => sock, eu: () => EU, log: (...a) => log.push(a.join(' ')), dormir: async () => {} })
+  const f = criarFluxo({ db, congregacao: 'bot', sock: () => sock, eu: () => EU, log: (...a) => log.push(a.join(' ')), anotar: (t) => notas.push(t), dormir: async () => {} })
   const doc = (id) => db.doc(`${C}/confirmacoes/${id}`), ler = async (id) => (await doc(id).get()).data()
   const por = (s, p, o = {}) => doc(`${s}_${p}`).set({ pessoaId: p, semana: s, rotulo: 'semana ' + s, texto: 'oi ' + p, pede: true, envio: 'fila', resposta: '', ...o })
   const limpar = async () => { env = []; log = []; falha = ''; for (const d of (await db.collection(`${C}/confirmacoes`).get()).docs) await d.ref.delete() }
@@ -94,6 +95,19 @@ test('fila inteira, com WhatsApp falso', comBanco, async (t) => {
     await limpar(); await por(seg, 'a', enviada); await por(seg, 'b', enviada)
     await f.receber(msg(A, '', { message: { audioMessage: {} } })); assert.equal((await ler(`${seg}_a`)).textoResposta, '[áudio]')
     await f.receber(msg('1', 'sim', { key: { remoteJid: '123456@lid', remoteJidAlt: '551799990002@s.whatsapp.net' } })); assert.equal((await ler(`${seg}_b`)).resposta, 'sim')
+  })
+  await t.test('@lid sem telefone junto: usa o mapa do WhatsApp', async () => {
+    await limpar(); await por(seg, 'b', enviada); const oculta = { key: { remoteJid: '123456@lid' } }
+    await f.receber(msg('1', 'sim', oculta)); assert.equal((await ler(`${seg}_b`)).resposta, ''); assert.match(notas.at(-1), /^lid, telefone escondido, lida, 0 de 1/)
+    sock.signalRepository = { lidMapping: { getPNForLID: async (l) => (l === '123456@lid' ? '5517999990002:0@s.whatsapp.net' : null) } }
+    try { await f.receber(msg('1', 'sim', oculta)) } finally { delete sock.signalRepository }
+    assert.equal((await ler(`${seg}_b`)).resposta, 'sim'); assert.equal(env.at(-1)[0], '123456@lid')
+  })
+  await t.test('mensagem ilegível de quem está na espera aparece na janela e não grava', async () => {
+    await limpar(); await por(seg, 'a', enviada); const m = msg(A, ''); delete m.message
+    await f.receber(m); assert.match(log[0], /Nome a que não consegui ler/); assert.equal((await ler(`${seg}_a`)).resposta, '')
+    await f.receber(msg(A, 'sim')); assert.equal((await ler(`${seg}_a`)).resposta, 'sim')
+    await por(seg, 'b', enviada); await f.receber(msg('5517988887777', 'segredo')); assert.ok(!/segredo|55179|Nome/.test(notas.join()))
   })
   await t.test('mesmo telefone: citação resolve, sem citação fica para conferir', async () => {
     await limpar(); await por(seg, 'a', enviada); await por(seg, 'c', { ...enviada, mensagemId: 'X2' })

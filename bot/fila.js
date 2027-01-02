@@ -4,6 +4,7 @@
 //   node fila.js --enviar       -> mostra, pede seu ok, envia e fica recebendo respostas
 //   node fila.js --aberto       -> fica aberto: a cada vez que alguém entra na fila, mostra e pede seu ok
 //                                  (é o que o abrir-bot.bat faz, com dois cliques)
+import { appendFile } from 'node:fs/promises'
 import readline from 'node:readline/promises'
 import { fileURLToPath } from 'node:url'
 import { abrirBanco } from './config.js'
@@ -25,7 +26,9 @@ if (estranho || args.length > 1) {
 const [modo] = args
 
 let sockAtual, eu
-const fluxo = criarFluxo({ ...abrirBanco(), sock: () => sockAtual, eu: () => eu })
+// diagnostico.log: por onde cada mensagem passou, sem nome, número nem texto
+const anotar = (t) => appendFile(new URL('./diagnostico.log', import.meta.url), `${new Date().toISOString()} ${t}\n`).catch(() => {})
+const fluxo = criarFluxo({ ...abrirBanco(), sock: () => sockAtual, eu: () => eu, anotar })
 const { fila, semTelefone, passadas, paradas } = await fluxo.listar()
 
 const mostrar = (l) => { for (const p of l) console.log(`\n=== ${p.nome} (semana de ${p.rotulo}) -> ${p.tel}\n${p.texto}`) }
@@ -87,6 +90,7 @@ async function conectar() {
     if (qr) qrcode.generate(qr, { small: true })
     if (connection === 'open') {
       console.log('Conectado!')
+      anotar('conectado')
       falhas = 0
       conectado = true
       eu = jidNormalizedUser(sock.user.id)
@@ -106,6 +110,7 @@ async function conectar() {
     if (connection === 'close') {
       conectado = false
       const codigo = lastDisconnect?.error?.output?.statusCode
+      anotar(`caiu, código ${codigo}`)
       if (codigo === DisconnectReason.loggedOut) { console.log('A sessão do WhatsApp foi encerrada. Apague a pasta "sessao" e rode de novo.'); process.exit(1) }
       if (codigo === DisconnectReason.connectionReplaced) { console.log('Outra janela do bot usa esta sessão. Feche a outra e rode de novo.'); process.exit(1) }
       if (codigo === 405 && ++falhas >= 4) { console.log('Versão recusada (erro 405). Rode: npm i @whiskeysockets/baileys@latest'); process.exit(1) }
