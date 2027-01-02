@@ -21,7 +21,7 @@ App web que programa a reunião do meio de semana (folha S-140), as mecânicas, 
 | `index.html` | O app inteiro: HTML, CSS, JavaScript e o modelo Word em base64 (`TEMPLATE_B64`). Edite direto; não há etapa de build |
 | `sw.js`, `manifest.json`, `icon-*.png` | Instalação como app. O `sw.js` busca a página sempre da rede |
 | `firestore.rules` | Cópia das regras do banco. **Um push não as publica**: é preciso colar no Firebase, em Firestore, Regras |
-| `testes/testes.py` | 101 testes num navegador real, com banco simulado |
+| `testes/testes.py` | 110 testes num navegador real, com banco simulado |
 | `testes/regras.mjs` | Regras do banco no emulador oficial do Firestore (comando no topo do arquivo) |
 | `bot/` | Bot de confirmação por WhatsApp. Roda no PC do Luccas, não no site |
 | `testes/fotos.py` | Capturas de cada tela, em computador e celular, temas claro e escuro, em `/tmp/cronos` |
@@ -34,7 +34,7 @@ O `index.html` tem linhas enormes de base64. Procure com `grep -n` e corte a sa�
 
 ```
 pip install playwright && playwright install chromium
-python3 testes/testes.py     # termina com "101 ok 0 falhas"
+python3 testes/testes.py     # termina com "110 ok 0 falhas"
 python3 testes/fotos.py      # depois, abra as imagens e olhe
 ```
 
@@ -93,6 +93,7 @@ O Cronos põe a pessoa em `confirmacoes` com o texto pronto (`porNaFila`, `atual
 - **Painel de escolha:** `abrirPainel({t:'parte'|'mec'|'campo', …})`, `dadosDoPainel`, `escolher`, `proximaVaga`
 - **Mecânicas:** `funcoesMec`, `vagasMec`, `linhasMec(n)`; a segunda vaga da função vira `indicador2`
 - **Telas:** `switchView`, `heroDaTela`, `renderSchedule`, `renderMecanicas`, `renderPeople`, `renderFicha`, `renderEscala`, `renderCfg`
+- **Listas que rolam sozinhas (computador):** `ajustarAlto` mede o espaço livre (`--alto`) para a lista de Pessoas e o "Vezes no mês"; `mostrarNaLista` traz a pessoa aberta para a parte visível
 - **Apostila:** `parseJwHtml`, `applyApostila`
 - **Folha:** `montarFolhaSemana` preenche o modelo Word
 - **Avisos por WhatsApp:** `avisarPessoa`, `avisarMec`, `abrirZap`
