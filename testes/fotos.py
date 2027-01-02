@@ -58,6 +58,8 @@ with sync_playwright() as pw:
         p.evaluate("switchView('people')"); foto('pes'); p.evaluate("abrirFicha('p14')"); foto('ficha',True)
         p.evaluate("switchView('escala')"); foto('esc')
         for c in ('reuniao','mecanicas','datas','acesso','dados'): p.evaluate("c=>{switchView('settings');abrirCfg(c)}",c); p.wait_for_timeout(100); foto('cfg_'+c)
+        p.evaluate("""()=>{state.campoDias=[[3,'Manhã','08:15'],[3,'Tarde','17:45'],[4,'Manhã','08:15'],[5,'Tarde','17:45'],[6,'Manhã','08:30'],[0,'Manhã','08:30']].map(([dia,periodo,hora],i)=>({dia,periodo,hora,locais:{'2027-01':i===4?'Rural':'Centro'}}));state.campoLocais=[{nome:'Centro',dias:[]},{nome:'Rural',dias:[6],hora:'07:45'}];state.campoDatasPontuais=[{data:'2027-01-19',periodo:'Tarde',hora:'15:00',key:'2027-01-19-Tarde'}];state.campoDesignacoes={};sugerirCampo();const t=state.campoDesignacoes;t['2027-01-23-Manhã'].local='Centro';t['2027-01-21-Manhã'].dirigente=null;t['2027-01-15-Tarde'].dirigente=t['2027-01-14-Manhã'].dirigente}""")
+        p.evaluate("switchView('campo')"); foto('campo_topo'); p.evaluate("abrirPainel({t:'campo',key:'2027-01-21-Manhã',field:'dirigente'})"); foto('campo_painel'); p.evaluate("fecharListas();openCampoConfig()"); foto('campo_cfg'); p.evaluate("closeCampoConfig()")
         for v in ('campo','limpeza'): p.evaluate("v=>switchView(v)",v); foto(v)
         print(p.errs, p.evaluate("""()=>{const r=[];document.querySelectorAll('.view.active button').forEach(e=>{const b=e.getBoundingClientRect();if(b.height&&b.height<43)r.push(e.className+Math.round(b.height))});return r.slice(0,5)}"""))
     b.close()

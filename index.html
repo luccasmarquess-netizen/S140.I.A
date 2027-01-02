@@ -417,7 +417,6 @@ body.publicador nav.tabs,body.publicador .mes-bar,body.publicador #hero,body.pub
 body:not([data-view="schedule"]) #hero{display:none}
 h1,h2,h3{font-family:inherit!important}
 .toast{transform:translateX(-50%) translateY(260px)}
-#campo-container tr[style*="--line"]{background:var(--tint)!important}
 input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:none;padding:0}
 @media(min-width:901px){.toolbar input,.toolbar select{width:auto}.toolbar input{min-width:300px}#view-people td:first-child{white-space:nowrap}}
 /* celular */
@@ -441,10 +440,6 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:none;padding:
   .week-tabs button.active{border-color:var(--accent)}
   .week-tabs .sem-topo{display:block;margin-bottom:8px}.week-tabs small{display:block}
   .acoes-semana .btn{flex:1 1 auto}.acoes-semana .btn:first-child{flex-basis:100%}
-  #campo-container>div{border:0!important}
-  #campo-container table.t{min-width:0!important;display:block}#campo-container thead{display:none}#campo-container tbody{display:block}
-  #campo-container tr{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 8px;padding:12px 10px;border-bottom:1px solid var(--line);align-items:center}
-  #campo-container td{display:block;padding:0!important;border:0}#campo-container td:nth-child(n+4){grid-column:2/-1}
   .r-simple,.r-time-label,.r-ebc{grid-template-columns:52px minmax(0,1fr)}
   .r-fsm,.r-nvc{grid-template-columns:52px minmax(0,1fr) 46px}
   .r-simple>:nth-child(3),.r-ebc>:nth-child(3){grid-column:2}.r-fsm>:nth-child(4),.r-nvc>:nth-child(4){grid-column:2/-1}
@@ -458,7 +453,7 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:none;padding:
 }
 /* ═══ TELAS NOVAS ═══ */
 body:not([data-view="schedule"]) #hero{display:none}
-body[data-view="mecanicas"] #hero,body[data-view="people"] #hero,body[data-view="settings"] #hero,body[data-view="escala"] #hero{display:block}
+body[data-view="mecanicas"] #hero,body[data-view="campo"] #hero,body[data-view="people"] #hero,body[data-view="settings"] #hero,body[data-view="escala"] #hero{display:block}
 body[data-view="people"] .mes-bar,body[data-view="settings"] .mes-bar{display:none}
 body[data-view="people"] #hero,body[data-view="settings"] #hero{padding-top:20px}
 .hero-acoes:empty{display:none}
@@ -544,6 +539,17 @@ body[data-view="people"] #hero,body[data-view="settings"] #hero{padding-top:20px
   .mtopo,.etopo{position:sticky;top:0;z-index:2;background:var(--bg);padding-top:10px;padding-bottom:10px}
 }
 @media(min-width:1251px){#mec-lado{position:sticky;top:0;max-height:var(--alto,100vh);overflow-y:auto;overscroll-behavior:contain;padding-right:10px}}
+/* campo */
+.campo-nota{font-size:15px;color:var(--ink2);margin:0 0 16px}.campo-rola{overflow-x:auto;padding:3px}
+.cg{display:grid;grid-template-columns:repeat(var(--dias),minmax(132px,1fr));gap:0 10px}
+.ch{padding:0 9px 12px;min-width:0}.ch b{display:block;font-size:17px;font-weight:700}.ch>span{font-size:15px;color:var(--ink2)}.ch select{display:block;width:100%;min-height:44px;margin-top:8px;font-size:15px;font-weight:600}
+.cs{border-top:1px solid var(--line);padding:10px 0;min-width:calc(var(--dias)*142px - 10px)}.cs h3{margin:10px 9px 6px;font-size:15px;font-weight:600;color:var(--ink2)}
+.cc{min-width:0}.cc-d{display:block;padding:0 9px 2px;font-size:14px;color:var(--ink2)}.cc-d b{font-size:16px;color:var(--ink)}.cc-d i{font-style:normal}
+.cc-n button{width:100%;min-height:44px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--ink);font-size:16px;font-weight:600;text-align:left;padding:4px 9px;cursor:pointer;overflow-wrap:anywhere}.cc-n button:hover{background:var(--tint)}
+.cc-n .vaga{border:2px dashed var(--accent);color:var(--accent);font-weight:700}.cc-n .passou{color:var(--ink2);font-weight:500}
+.cc-n .conf{background:color-mix(in srgb,var(--err) 13%,var(--surface));color:var(--err)}.cc-n small{display:block;font-size:13px;font-weight:500;line-height:1.3}
+.cc select{width:100%;min-height:44px;border:0;background:transparent;color:var(--ink2);font-size:15px;padding:0 5px;cursor:pointer}.cc select.ex{color:var(--f-f);font-weight:700}.cc select.falta{color:var(--accent);font-weight:600}
+.cc p{margin:0;padding:10px 9px;color:var(--ink2);font-size:15px}.cc-dia,.campo-abre{display:none}
 /* escala */
 .escala-topo{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:20px}.escala-topo input{min-height:46px;width:260px;font-size:16px}
 #escala-container ul{margin:0;padding:0;list-style:none}#escala-container h3{margin:24px 0 8px;font-size:19px;font-weight:700}#escala-container h3 span{color:var(--ink2);font-weight:500;margin-left:6px}
@@ -556,6 +562,10 @@ body[data-view="people"] #hero,body[data-view="settings"] #hero{padding-top:20px
   #painel{width:auto;left:0;border:0;padding-bottom:env(safe-area-inset-bottom)}body.com-painel{overflow:hidden}
   #painel header{padding:12px 16px 16px}#painel h2{font-size:26px}.painel-topo{padding:14px 16px 0}.painel-atual{padding:10px 16px}#painel h3{padding:18px 16px 8px}
   #painel .pessoa{padding:9px 16px;grid-template-columns:minmax(0,1fr) 104px;gap:12px}#painel .pessoa em{margin-left:6px}.tira{gap:3px}.painel-datas{width:104px;margin-right:16px;font-size:12px}.painel-datas span:last-child{display:none}#painel .legenda,#painel .vazio-msg{padding-left:16px;padding-right:16px}
+  .campo-nota{display:none}.campo-rola{overflow:visible;padding:0}.campo-abre{display:block;width:100%;min-height:48px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font-size:16px;font-weight:600;text-align:left;padding:0 14px;margin-bottom:10px}
+  .ctopo{display:none}.ctopo.aberto{display:block}.ch{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:0 10px;align-items:center;padding:6px 0}.ch select{grid-column:2;grid-row:1/3;margin:0}
+  .cs{display:none;min-width:0;border:0;padding:0}.cs.on,.cs .cg{display:block}.cs h3{margin:16px 0 0}.cc{display:grid;grid-template-columns:minmax(0,1fr) 148px;gap:0 8px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}.cc.nada{display:none}
+  .cc-d{grid-column:1/-1;padding:0 0 4px}.cc-d i{display:none}.cc-dia{display:inline}.cc p{grid-column:1/-1;padding:4px 0}
   .mec-grade{display:block}.mec-grade aside{border:0;border-top:1px solid var(--line);padding:20px 0 0;margin-top:20px}
   .msem-tabs{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px;scrollbar-width:none}.msem-tabs button{flex:0 0 112px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);text-align:left;padding:9px 11px;font-size:16px}.msem-tabs .active{border-color:var(--accent);background:var(--tint)}.msem-tabs small{display:block;font-size:14px;color:var(--ink2)}
   .msem{display:none;border:0;padding:0}.msem.on{display:block}.msem h3{font-size:16px}
@@ -699,18 +709,6 @@ body[data-view="people"] #hero,body[data-view="settings"] #hero{padding-top:20px
 
 <!-- ══ CAMPO ══ -->
 <section class="view" id="view-campo">
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
-    <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:500;font-size:22px">Saídas de Campo</h2>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn ghost sm" onclick="printCampo()">Imprimir lista</button>
-      <button class="btn sm" onclick="sugerirCampo()">Sugerir dirigentes</button>
-    </div>
-  </div>
-
-  <div style="margin-bottom:16px">
-    <button class="btn ghost sm" onclick="openCampoConfig()">Configurar dias e locais</button>
-  </div>
-
   <div id="campo-container"></div>
 </section>
 
@@ -958,10 +956,12 @@ body[data-view="people"] #hero,body[data-view="settings"] #hero{padding-top:20px
     <details>
       <summary style="cursor:pointer;font-weight:600;color:var(--ink);font-size:14px;margin-bottom:6px">Campo</summary>
       <ul style="margin-left:16px;display:flex;flex-direction:column;gap:4px">
-        <li>Configure os <strong>dias recorrentes</strong> e <strong>locais</strong> em Configurar</li>
+        <li>Configure os <strong>dias recorrentes</strong> e <strong>locais</strong> em Ajustar</li>
         <li>Troque o mês no topo: a tabela mostra todos os dias daquele mês automaticamente</li>
-        <li>Use <strong>Sugerir dirigentes</strong> para distribuir automaticamente</li>
-        <li>Imprima a <strong>Lista de Campo</strong> no formato padrão com 🖨</li>
+        <li>Escolha o <strong>local fixo</strong> no topo de cada dia da semana. Ele vale para o mês aberto e os próximos. Para mudar só uma data, toque no local dela</li>
+        <li>Em <strong>Ajustar</strong>, cada dia mostra quem pode dirigir nele</li>
+        <li>Use <strong>Sugerir nomes</strong> para distribuir os dirigentes. Datas que já passaram não mudam</li>
+        <li>Use <strong>Imprimir</strong> para gerar a Lista de Campo</li>
       </ul>
     </details>
 
@@ -1114,10 +1114,7 @@ body[data-view="people"] #hero,body[data-view="settings"] #hero{padding-top:20px
       </div>
       <button class="btn" onclick="addDia()" style="align-self:end">+</button>
     </div>
-    <div style="margin-bottom:4px">
-      <label style="font-size:14px;color:var(--muted)">Dirigentes permitidos neste dia (vazio = todos os habilitados)</label>
-      <div id="dia-dirigentes-sel" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:2px;min-height:36px;background:var(--bg)"></div>
-      <div style="font-size:14px;color:var(--muted);margin-top:3px">Clique para abrir o seletor após configurar as pessoas</div>
+    <div>
 
   <div class="form-row" style="margin-top:16px">
     <label>Saídas pontuais <span style="font-size:14px;color:var(--muted);font-weight:400">(datas específicas, ex: visita do SC)</span></label>
@@ -1146,7 +1143,7 @@ body[data-view="people"] #hero,body[data-view="settings"] #hero{padding-top:20px
   </div>
 
   <div class="actions">
-    <button class="btn" onclick="closeCampoConfig();renderCampo()">Fechar</button>
+    <button class="btn" onclick="closeCampoConfig()">Fechar</button>
   </div>
 </div>
 </div>
@@ -2737,7 +2734,7 @@ function openCampoConfig(){
   renderPontuaisList();
   document.getElementById('campo-config-bg').classList.add('open');
 }
-function closeCampoConfig(){ document.getElementById('campo-config-bg').classList.remove('open'); }
+function closeCampoConfig(){ document.getElementById('campo-config-bg').classList.remove('open'); renderCampo(); }
 
 // ── Locais ──
 function renderLocaisList(){
@@ -2784,6 +2781,7 @@ function renderDiasList(){
   el.innerHTML = dias.map((d,i)=>`
     <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--tint);border:1px solid var(--line);border-radius:2px;margin-bottom:4px;font-size:15px">
       <span style="flex:1"><strong>${DIAS_SEMANA[d.dia]}</strong> — ${esc(d.periodo)} — ${esc(d.hora)}</span>
+      <button type="button" class="btn ghost sm" onclick="editDiaDirigentes(${i})">${quemDirige(d)}</button>
       <button class="icon-btn danger" onclick="removeDia(${i})">×</button>
     </div>`).join('');
 }
@@ -2824,10 +2822,14 @@ function addDia(){
   const periodo = document.getElementById('dia-periodo').value;
   const hora = document.getElementById('dia-hora').value.trim()||'08:15';
   if(!state.campoDias) state.campoDias=[];
+  if(state.campoDias.some(d=>d.dia===dia&&d.periodo===periodo)){ toast('Esse dia e período já estão na lista',true); return; }
   state.campoDias.push({dia, periodo, hora});
   state.campoDias.sort((a,b)=>a.dia-b.dia||(a.hora>b.hora?1:-1));
   save(); renderDiasList();
 }
+// Ids de quem saiu do cadastro não contam; sem ninguém marcado, vale para todos
+const podemDirigir=d=>(d?.dirigentes||[]).filter(id=>state.people.some(p=>p.id===id));
+function quemDirige(d){ const n=podemDirigir(d).length; return !n?'Todos podem dirigir':n===1?'1 pode dirigir':`${n} podem dirigir`; }
 function removeDia(i){ state.campoDias.splice(i,1); save(); renderDiasList(); }
 
 // ── Gera os dias do mês com base nos dias recorrentes + pontuais ──
@@ -2863,183 +2865,106 @@ function getCampoDays(month, year){
   return days;
 }
 
+// ── Local de cada saída ──
+// O local fixo fica no dia recorrente: campoDias[i].locais = {'2027-01':'Centro'}. Vale do mês marcado em diante,
+// então trocar hoje não muda os meses que já passaram. Em campoDesignacoes[key].local fica só a exceção.
+const colunaCampo=d=>(state.campoDias||[]).find(c=>!!d&&c.dia===d.dow&&c.periodo===d.periodo);
+function localFixo(c,mes=mesKey()){ const k=Object.keys(c?.locais||{}).filter(m=>m<=mes).sort().pop(); return k?c.locais[k]:''; }
+const localCampo=d=>state.campoDesignacoes?.[d.key]?.local||localFixo(colunaCampo(d),d.key.slice(0,7));
+const locaisDoDia=dow=>(state.campoLocais||[]).map(l=>typeof l==='string'?{nome:l}:l).filter(l=>!l.dias?.length||l.dias.includes(dow));
+const horaDoLocal=(nome,hora)=>(state.campoLocais||[]).find(l=>l.nome===nome)?.hora||hora;
+const horaCampo=d=>horaDoLocal(localCampo(d),d.hora);
+const diasDoMesCampo=()=>getCampoDays(+mesKey().slice(5),+mesKey().slice(0,4));
+function saidasDoMes(){ const nao=diasSemCampo(); return diasDoMesCampo().filter(d=>!nao.has(d.day)); }
+const saidaVale=key=>!key.startsWith(mesKey())||saidasDoMes().some(d=>d.key===key);
+
+function setLocalFixo(i,nome){
+  const c=state.campoDias[i], mes=mesKey(), antes=localFixo(c); if(!c||nome===antes) return;
+  c.locais=Object.fromEntries(Object.entries(c.locais||{}).filter(([m])=>m<mes)); c.locais[mes]=nome;
+  let outros=0;
+  for(const d of saidasDoMes()) if(colunaCampo(d)===c){
+    const x=state.campoDesignacoes?.[d.key]; if(!x?.local) continue;
+    if(x.local===antes||x.local===nome) x.local=''; else outros++;
+  }
+  save(); renderCampo();
+  if(outros) toast(outros===1?'1 data continua com o local próprio dela':`${outros} datas continuam com o local próprio delas`);
+}
+function setCampoLocal(key,nome){
+  const d=diasDoMesCampo().find(d=>d.key===key); if(!d) return;
+  const t=state.campoDesignacoes=state.campoDesignacoes||{};
+  t[key]={dirigente:null,...(t[key]||{}),local:nome===localFixo(colunaCampo(d))?'':nome};
+  save(); renderCampo();
+}
+
 // ── Render principal ──
+let _campoSem='', _campoTopo=false; // semana aberta e locais fixos abertos, no celular
+function verSemanaCampo(seg){
+  _campoSem=seg;
+  document.querySelectorAll('#campo-container [data-sem]').forEach(e=>{ const on=e.dataset.sem===seg; e.classList.toggle(e.tagName==='BUTTON'?'active':'on',on); if(e.tagName==='BUTTON'){ e.setAttribute('aria-pressed',on); if(on) e.parentElement.scrollLeft=e.offsetLeft-e.parentElement.offsetLeft-16; } });
+}
+function opcoesLocal(dow,atual,vazio,nota=''){
+  const l=locaisDoDia(dow).map(x=>x.nome); if(atual&&!l.includes(atual)) l.unshift(atual);
+  return (vazio?`<option value="">${vazio}</option>`:'')+l.map(n=>`<option value="${esc(n)}"${n===atual?' selected':''}>${esc(n)}${n===atual?nota:''}</option>`).join('');
+}
 function renderCampo(){
-  const container = document.getElementById('campo-container');
-  if(!container) return;
-  const month = +mesKey().slice(5);
-  const year  = +mesKey().slice(0,4);
-
-  if(!state.campoDias?.length){
-    container.innerHTML=`<div style="text-align:center;padding:48px 24px;max-width:480px;margin:0 auto">
-      <div style="font-size:40px;margin-bottom:12px">🏘</div>
-      <div style="font-family:'Schibsted Grotesk',sans-serif;font-size:20px;font-weight:500;color:var(--ink);margin-bottom:8px">Configure as saídas de campo</div>
-      <p style="font-size:15px;color:var(--muted);margin-bottom:24px;line-height:1.6">
-        Antes de lançar a programação de campo, configure os dias e horários recorrentes
-        e cadastre os locais de pregação da sua congregação.
-      </p>
-      <div style="text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px;margin-bottom:20px">
-        <div style="font-size:14px;font-weight:600;color:var(--muted);margin-bottom:10px">Passos para começar</div>
-        <div style="font-size:15px;color:var(--ink2);display:flex;flex-direction:column;gap:8px">
-          <div>① Clique em <strong>Configurar dias e locais</strong></div>
-          <div>② Adicione os locais: Poloni, Junqueira, Rural, etc.</div>
-          <div>③ Adicione os dias recorrentes: ex. Terça-Tarde-17:45, Sábado-Manhã-08:15</div>
-          <div>④ Troque o mês no topo, se precisar</div>
-          <div>⑤ A tabela aparecerá com todos os dias daquele mês</div>
-        </div>
-      </div>
-      <button class="btn" onclick="openCampoConfig()" style="padding:10px 24px">Configurar agora</button>
-    </div>`;
+  const c=document.getElementById('campo-container'); if(!c) return;
+  const foco=document.activeElement?.id, dias=diasDoMesCampo(), nao=diasSemCampo(), hoje=hojeISO();
+  renderHero();
+  if(!state.campoDias?.length&&!dias.length){
+    c.innerHTML=_areas?'<p class="vazio-msg">As saídas de campo ainda não foram configuradas. Peça a um administrador.</p>':`<p class="vazio-msg">Cadastre os locais e os dias em que o grupo sai. Ex.: sábado de manhã, às 8:30.</p><button type="button" class="btn" onclick="openCampoConfig()">Configurar agora</button>`;
     return;
   }
-
-  const days = getCampoDays(month, year);
-  if(!days.length){
-    container.innerHTML=`<div style="text-align:center;padding:40px;color:var(--muted)">
-      <div style="font-size:24px;margin-bottom:8px">📅</div>
-      <strong style="color:var(--ink2)">Nenhuma saída em ${['','Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'][month]} ${year}</strong><br>
-      <span style="font-size:14px">Os dias configurados não ocorrem neste mês, ou o mês está incorreto.</span>
-    </div>`;
-    return;
-  }
-
-
-
-  if(!state.campoDesignacoes) state.campoDesignacoes={};
-  const locais = state.campoLocais||[];
-
-  let h = `<div style="background:var(--surface);border:1px solid var(--line);overflow-x:auto">
-  <table class="t" style="min-width:600px">
-    <thead><tr>
-      <th style="width:50px">Dia</th>
-      <th style="width:120px">Período</th>
-      <th style="width:80px">Horário</th>
-      <th>Dirigente</th>
-      <th style="width:160px">Local</th>
-    </tr></thead>
-    <tbody>`;
-
-  // Monta set de dias do mês cancelados por eventos especiais
-  const diasCancelados = new Set();
-  state.weeks.forEach(wk=>{
-    (wk._cancelDiasCampo||[]).forEach(dia=>diasCancelados.add(dia));
-  });
-
-  for(const d of days){
-    // Dia cancelado por congresso/assembleia
-    if(diasCancelados.has(d.day)){
-      const dowName = DIAS_SEMANA[d.dow];
-      h += `<tr style="background:var(--tint)">
-        <td style="font-weight:600;text-align:center">${String(d.day).padStart(2,'0')}</td>
-        <td>${esc(dowName)} ${esc(d.periodo)}</td>
-        <td style="text-align:center">${esc(d.hora)}</td>
-        <td colspan="2" style="font-size:14px;color:var(--ink2);font-style:italic">Sem campo — evento especial</td>
-      </tr>`;
-      continue;
-    }
-
-    const des = state.campoDesignacoes[d.key]||{dirigente:null,local:''};
-        const localConfig = (state.campoLocais||[]).find(l=>(typeof l==='string'?l:l.nome)===des.local);
-        const horaEfetiva = (localConfig?.hora)||d.hora;
-    const person = des.dirigente ? state.people.find(p=>p.id===des.dirigente) : null;
-    const dowName = DIAS_SEMANA[d.dow];
-    const isWeekend = d.dow===0||d.dow===6;
-    const rowBg = isWeekend?'background:var(--line)':'';
-
-    h += `<tr style="${rowBg}">
-      <td style="font-weight:600;text-align:center">${String(d.day).padStart(2,'0')}</td>
-      <td>${esc(dowName)} ${esc(d.periodo)}</td>
-      <td style="text-align:center">${esc(horaEfetiva)}</td>
-      <td>${renderCampoPicker(d.key,'dirigente',des.dirigente)}</td>
-      <td>
-        <select onchange="setCampoLocal('${d.key}',this.value)"
-          style="width:100%;padding:5px 7px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:14px;border-radius:2px">
-          <option value="">—</option>
-          ${(state.campoLocais||[])
-            .map(l=>typeof l==='string'?{nome:l,dias:[]}:l)
-            .filter(l=>!l.dias?.length||l.dias.includes(d.dow))
-            .map(l=>`<option value="${esc(l.nome)}" ${des.local===l.nome?'selected':''}>${esc(l.nome)}</option>`).join('')}
-        </select>
-      </td>
-    </tr>`;
-  }
-
-  h += '</tbody></table></div>';
-  container.innerHTML = h;
-}
-
-function renderCampoPicker(key, field, currentId){
-  const id = `cp-${key}-${field}`;
-  const person = currentId ? state.people.find(p=>p.id===currentId) : null;
-  const label = person ? person.name : 'Escolher nome';
-  const cls = person ? '' : 'empty';
-  const badge = person ? `<span class="tag ${ROLES[person.role].cls}" style="margin-right:4px">${ROLES[person.role].short}</span>` : '';
-  return `<div class="picker" id="${id}">
-    <button type="button" class="picker-trigger ${cls}"
-      onclick="toggleCampoPicker('${id}','${key}','${field}')">
-      <span>${badge}${esc(label)}</span>
-    </button>
-      </div>`;
-}
-
-
-
-
-function setCampoLocal(key, val){
-  if(!state.campoDesignacoes) state.campoDesignacoes={};
-  if(!state.campoDesignacoes[key]) state.campoDesignacoes[key]={dirigente:null,local:''};
-  if(val==='__outro__') return;
-  state.campoDesignacoes[key].local = val;
-  save();
+  if(!dias.length){ c.innerHTML='<p class="vazio-msg">Os dias configurados não caem neste mês.</p>'; return; }
+  // Colunas na ordem da semana, de segunda a domingo
+  const cols=(state.campoDias||[]).map((x,i)=>({x,i})).sort((a,b)=>(a.x.dia+6)%7-(b.x.dia+6)%7||String(a.x.hora).localeCompare(String(b.x.hora)));
+  const segs=[...new Set(dias.map(d=>segundaDe(d.key.slice(0,10))))].sort();
+  if(!segs.includes(_campoSem)) _campoSem=segs.find(s=>maisDias(s,6)>=hoje)||segs[0];
+  const nomeDe=d=>state.people.find(p=>p.id===state.campoDesignacoes?.[d.key]?.dirigente);
+  const cel=d=>{
+    if(!d) return '<div class="cc nada"></div>';
+    const data=d.key.slice(0,10), passou=data<hoje, col=colunaCampo(d), fixo=localFixo(col), loc=localCampo(d), hora=horaCampo(d), p=nomeDe(d), av=p&&!passou?avisoCampo(p,data,hora,d.key):'', ex=!!fixo&&loc!==fixo;
+    const dia=`${DIAS_SEMANA[d.dow]} ${d.day}`, per=`${d.periodo.toLowerCase()}, ${hora}`, outra=d.pontual||hora!==horaDoLocal(fixo,col?.hora);
+    const topo=`<span class="cc-d"><b>${d.pontual?dia:`<span class="cc-dia">${DIAS_SEMANA[d.dow]} </span>${d.day}`}</b>${outra?`, ${esc(per)}`:`<span class="cc-dia">, ${esc(per)}</span>`}</span>`;
+    if(nao.has(d.day)) return `<div class="cc">${topo}<p>Sem campo</p></div>`;
+    return `<div class="cc">${topo}
+      <div class="cc-n picker" id="cp-${d.key}-dirigente"><button type="button" class="${p?(av?'conf':''):passou?'passou':'vaga'}" aria-label="Dirigente, ${esc(dia)}, ${esc(per)}: ${esc(p?p.name:'escolher')}" onclick="toggleCampoPicker('','${d.key}','dirigente')">${esc(p?p.name:passou?'Sem nome':'Escolher')}${av?`<small>${esc(av)}</small>`:''}</button></div>
+      <select id="cl-${d.key}" class="${ex?'ex':loc?'':'falta'}" aria-label="Local, ${esc(dia)}, ${esc(per)}" onchange="setCampoLocal('${d.key}',this.value)">${opcoesLocal(d.dow,loc,fixo?'':'Escolher local',ex?', só neste dia':'')}</select></div>`;
+  };
+  const curto=s=>{ const ds=dias.filter(d=>segundaDe(d.key.slice(0,10))===s), a=ds[0].day, b=ds[ds.length-1].day; return a===b?`Dia ${a}`:`${a} a ${b}`; };
+  const faltam=s=>saidasDoMes().filter(d=>segundaDe(d.key.slice(0,10))===s&&d.key.slice(0,10)>=hoje&&!nomeDe(d)).length;
+  c.style.setProperty('--dias',Math.max(1,cols.length));
+  c.innerHTML=`${_areas||!cols.length?'':'<p class="campo-nota">O local no topo vale para todas as datas daquele dia, neste mês e nos próximos. Para mudar só uma data, use o local dela.</p>'}
+    <div class="msem-tabs" role="group" aria-label="Semanas do mês">${segs.map(s=>{ const f=faltam(s); return `<button type="button" data-sem="${s}" onclick="verSemanaCampo('${s}')"><b>${curto(s)}</b><small class="${f?'falta':''}">${maisDias(s,6)<hoje?'Já passou':!f?'Completa':f===1?'Falta 1':`Faltam ${f}`}</small></button>`; }).join('')}</div>
+    ${_areas||!cols.length?'':`<button type="button" class="campo-abre" aria-expanded="${_campoTopo}" onclick="_campoTopo=!_campoTopo;renderCampo()">Local fixo de cada dia ${_campoTopo?'▴':'▾'}</button>`}
+    <div class="campo-rola"><div class="cg ctopo${_campoTopo?' aberto':''}">${cols.map(({x,i})=>{ const f=localFixo(x); return `<div class="ch"><b>${DIAS_SEMANA[x.dia]}</b><span>${esc(x.periodo.toLowerCase())}, ${esc(horaDoLocal(f,x.hora))}</span>${_areas?'':`<select id="cf-${i}" aria-label="Local fixo, ${DIAS_SEMANA[x.dia]}, ${esc(x.periodo.toLowerCase())}" onchange="setLocalFixo(${i},this.value)">${opcoesLocal(x.dia,f,'Sem local fixo')}</select>`}</div>`; }).join('')}</div>
+    ${segs.map(s=>{ const ds=dias.filter(d=>segundaDe(d.key.slice(0,10))===s), ex=ds.filter(d=>d.pontual); return `<section class="cs" data-sem="${s}" aria-label="Semana, dias ${curto(s)}"><div class="cg">${cols.map(({x})=>cel(ds.find(d=>!d.pontual&&colunaCampo(d)===x))).join('')}</div>${ex.length?`<h3>Só nesta semana</h3><div class="cg">${ex.map(cel).join('')}</div>`:''}</section>`; }).join('')}</div>`;
+  verSemanaCampo(_campoSem);
+  if(foco&&/^c[lf]-/.test(foco)) document.getElementById(foco)?.focus({preventScroll:true});
 }
 
 // ── Sugestão automática ──
+// Ordem: quem não dirige a menos de 7 dias, quem dirigiu menos no mês, menos em 3 meses, e há mais tempo.
 function sugerirCampo(){
-  const month=+mesKey().slice(5);
-  const year=+mesKey().slice(0,4);
-  const days=getCampoDays(month,year);
-  if(!days.length){toast('Configure os dias primeiro',true);return;}
-
-  // Para sugestão, usa pool geral; filtro por dia é aplicado por saída
-  const poolGeral=state.people.filter(p=>{
-    return !p.pausada&&(p.restrict||[]).includes('campo');
-  });
-  if(!poolGeral.length){toast('Nenhum dirigente de campo habilitado. Habilite em Pessoas → Dirigente de campo',true);return;}
-
-  if(!state.campoDesignacoes) state.campoDesignacoes={};
-
-  // Conta designações por pessoa neste mês + histórico
-  const count={};
-  for(const d of days){
-    const id=state.campoDesignacoes[d.key]?.dirigente;
-    if(id) count[id]=(count[id]||0)+1;
+  const hoje=hojeISO(), dias=saidasDoMes();
+  if(!dias.length){ toast('Nenhuma saída neste mês',true); return; }
+  const abertas=dias.filter(d=>d.key.slice(0,10)>=hoje&&!personName(state.campoDesignacoes?.[d.key]?.dirigente));
+  if(!abertas.length){ toast('Nenhuma saída a preencher daqui para a frente'); return; }
+  const gente=state.people.filter(p=>!p.pausada&&(p.restrict||[]).includes('campo'));
+  if(!gente.length){ toast('Ninguém está habilitado. Marque "Dirigir o campo" na ficha, em Pessoas',true); return; }
+  const t=state.campoDesignacoes=state.campoDesignacoes||{}, feitas={}, valem=new Set(dias.map(d=>d.key));
+  for(const [k,d] of Object.entries({..._passado.campo,...t})) if(d?.dirigente&&(!k.startsWith(mesKey())||valem.has(k))) (feitas[d.dirigente]=feitas[d.dirigente]||[]).push(k.slice(0,10));
+  const longe=(id,data)=>Math.min(999,...(feitas[id]||[]).map(x=>Math.abs(Math.round((new Date(x+'T12:00:00')-new Date(data+'T12:00:00'))/864e5))));
+  let total=0, vazias=0;
+  for(const d of abertas){
+    const data=d.key.slice(0,10), so=podemDirigir(colunaCampo(d)), ls=locaisDoDia(d.dow);
+    if(!localCampo(d)&&ls.length===1) t[d.key]={dirigente:null,...(t[d.key]||{}),local:ls[0].nome};
+    const l=gente.filter(p=>(!so.length||so.includes(p.id))&&!avisoCampo(p,data,horaCampo(d),d.key)).map(p=>{ const f=feitas[p.id]||[], dist=longe(p.id,data); return {p,dist,perto:dist<7?1:0,mes:f.filter(x=>x.startsWith(mesKey())).length,tot:f.length}; });
+    l.sort((a,b)=>a.perto-b.perto||a.mes-b.mes||a.tot-b.tot||b.dist-a.dist||a.p.name.localeCompare(b.p.name,'pt-BR'));
+    if(!l.length){ vazias++; continue; }
+    const id=l[0].p.id; t[d.key]={local:'',...(t[d.key]||{}),dirigente:id}; (feitas[id]=feitas[id]||[]).push(data); total++;
   }
-  // Adiciona peso do histórico
-  for(const p of state.people){
-    const hCount=countCampoHistory(p.id);
-    if(hCount>0) count[p.id]=(count[p.id]||0)+hCount;
-  }
-
-  // Localiza o local padrão (mais usado)
-  const localDefault=d=>{ const l=(state.campoLocais||[]).map(l=>typeof l==='string'?{nome:l}:l).find(l=>!l.dias?.length||l.dias.includes(d.dow)); return l?.nome||''; };
-  const cancelados=diasSemCampo();
-  let total=0;
-
-  for(const d of days){
-    const des=state.campoDesignacoes[d.key]||{};
-    if(des.dirigente || cancelados.has(d.day)) continue; // já preenchido ou sem campo
-    const permitidos=(state.campoDias||[]).find(x=>x.dia===d.dow&&x.periodo===d.periodo)?.dirigentes||[], data=d.key.slice(0,10);
-    // Escolhe quem fez menos
-    const sorted=poolGeral.filter(p=>(!permitidos.length||permitidos.includes(p.id))&&!avisoCampo(p,data,d.hora)).sort((a,b)=>(count[a.id]||0)-(count[b.id]||0));
-    const chosen=sorted[0]; if(!chosen) continue;
-    if(!state.campoDesignacoes[d.key]) state.campoDesignacoes[d.key]={dirigente:null,local:''};
-    state.campoDesignacoes[d.key].dirigente=chosen.id;
-    if(!state.campoDesignacoes[d.key].local) state.campoDesignacoes[d.key].local=localDefault(d);
-    count[chosen.id]=(count[chosen.id]||0)+1;
-    total++;
-  }
-  save();renderCampo();
-  toast(`${total} dirigente(s) sugerido(s)`);
+  save(); renderCampo();
+  toast(`${total===1?'1 nome sugerido':total+' nomes sugeridos'}${vazias?`. ${vazias} ${vazias===1?'saída ficou vazia':'saídas ficaram vazias'}: ninguém livre`:''}`);
 }
 
 // ── Impressão ──
@@ -3077,9 +3002,8 @@ function printCampo(){
     }
     const des=state.campoDesignacoes[d.key]||{};
     const pname=des.dirigente?personName(des.dirigente):'—';
-    const local=des.local||'—';
-    const localCfgP=(state.campoLocais||[]).find(l=>(typeof l==='string'?l:l.nome)===des.local);
-    const horaP=(localCfgP?.hora)||d.hora;
+    const local=localCampo(d)||'—';
+    const horaP=horaCampo(d);
     const isWeekend=d.dow===0||d.dow===6;
     rows+=`<tr class="${isWeekend?'weekend':''}">
       <td class="col-dia">${String(d.day).padStart(2,'0')}</td>
@@ -3146,9 +3070,6 @@ function printCampo(){
 }
 
 
-
-// Conta designações de campo no histórico para sugestão
-function countCampoHistory(personId){ return Object.entries(_passado.campo).filter(([k,d])=>k<mesKey()&&d?.dirigente===personId).length; }
 
 function editDiaDirigentes(diaIdx){
   const dia = state.campoDias[diaIdx];
@@ -4144,8 +4065,9 @@ function avisoMecanica(p,n,r,f){
   const o=funcaoMecanica(p.id,n,r,f); if(o) return `Já está em ${o} nesta reunião`;
   const x=r==='mds'?partesPesadas(p.id,n):[]; return x.length?`Já tem parte: ${x.join(', ')}`:'';
 }
-function avisoCampo(p,data,hora){
+function avisoCampo(p,data,hora,key=null){
   const a=p.pausada?'Em pausa':ausenteEm(p,data,data); if(a) return a;
+  if(key&&Object.entries(state.campoDesignacoes||{}).some(([k,d])=>k!==key&&k.startsWith(data)&&d?.dirigente===p.id&&saidaVale(k))) return 'Já dirige outra saída neste dia';
   const n=[0,1,2,3,4].find(i=>{ const d=diasDaReuniao(i); return d&&d[0]===d[1]&&d[0]===data; });
   if(n===undefined||semReuniao(state.weeks[n])) return '';
   const h=parseTime(hora), i=parseTime(state.startTime||'19:00');
@@ -5185,7 +5107,7 @@ const botoesFiltro=(atual,f,lista=FILTROS)=>`<div class="filtros" role="group" a
 let _painel=null, _painelBusca='', _painelFiltro='';
 const VERBO={ORACAO:'Orou',PRESIDENTE:'Presidiu',TESOURO_NOME:'Fez Tesouros',JOIAS_NOME:'Fez Joias',LEITURA_SP:'Leu',FSM:'Fez parte no ministério',NVC:'Fez parte em Vida Cristã',EBC_DIRIGENTE:'Dirigiu o estudo',EBC_LEITOR:'Leu no estudo'};
 function abrirPainel(x){
-  const novo=!_painel; _painel=x; _painelBusca=''; _painelFiltro='';
+  const novo=!_painel; if(x.t==='campo') verSemanaCampo(segundaDe(x.key.slice(0,10))); _painel=x; _painelBusca=''; _painelFiltro='';
   let e=document.getElementById('painel');
   if(!e){ e=document.createElement('aside'); e.id='painel'; e.setAttribute('role','dialog'); document.body.appendChild(e); }
   if(novo) _painelVolta=document.activeElement;
@@ -5222,12 +5144,12 @@ function dadosDoPainel(){
       r.itens.push({p,motivo:`${c===0?'Nenhuma vez':c===1?'1 vez':c+' vezes'} neste mês${u?`. Última na semana de ${diaMes(u)}`:''}`,aviso:avisoLinha(p,x.n,l,x.f),livre:true,ord:c,des:u||''});
     }
   } else {
-    const d=getCampoDays(+mesKey().slice(5),+mesKey().slice(0,4)).find(d=>d.key===x.key), data=x.key.slice(0,10), per=(state.campoDias||[]).find(c=>c.dia===d?.dow&&c.periodo===d?.periodo)?.dirigentes||[];
-    r.titulo='Dirigente de campo'; r.sub=[DIAS_SEMANA[new Date(data+'T12:00:00').getDay()],diaMes(data),d?.hora].filter(Boolean).join(', '); r.seg=segundaDe(data); r.atual=state.campoDesignacoes?.[x.key]?.[x.field];
+    const d=getCampoDays(+mesKey().slice(5),+mesKey().slice(0,4)).find(d=>d.key===x.key), data=x.key.slice(0,10), per=podemDirigir(colunaCampo(d));
+    r.titulo='Dirigente de campo'; r.sub=[DIAS_SEMANA[new Date(data+'T12:00:00').getDay()],diaMes(data),d&&horaCampo(d),d&&localCampo(d)].filter(Boolean).join(', '); r.seg=segundaDe(data); r.atual=state.campoDesignacoes?.[x.key]?.[x.field];
     const todas=Object.entries({..._passado.campo,...state.campoDesignacoes});
     for(const p of state.people.filter(p=>!p.pausada&&(p.restrict||[]).includes('campo')&&(!per.length||per.includes(p.id)))){
       const ds=todas.filter(([k,v])=>k!==x.key&&v?.dirigente===p.id).map(([k])=>k.slice(0,10)), c=ds.filter(s=>s.startsWith(mesKey())).length, u=ds.filter(s=>s<=data).sort().pop();
-      r.itens.push({p,motivo:`${c===0?'Nenhuma vez':c===1?'1 vez':c+' vezes'} neste mês${u?`. Última em ${diaMes(u)}`:''}`,aviso:avisoCampo(p,data,d?.hora||''),livre:true,ord:c,des:u||''});
+      r.itens.push({p,motivo:`${c===0?'Nenhuma vez':c===1?'1 vez':c+' vezes'} neste mês${u?`. Última em ${diaMes(u)}`:''}`,aviso:avisoCampo(p,data,d?horaCampo(d):'',x.key),livre:true,ord:c,des:u||''});
     }
   }
   r.itens.sort((a,b)=>a.ord-b.ord||(a.des>b.des?1:a.des<b.des?-1:0)||a.p.name.localeCompare(b.p.name,'pt-BR'));
@@ -5277,7 +5199,7 @@ function proximaVaga(x){
     const i=vs.findIndex(v=>v.tag===x.tag&&v.par===(x.par||null)); return [...vs.slice(i+1),...vs.slice(0,i)].find(v=>v.v)||null;
   }
   if(x.t==='mec'){ const v=vagasAbertas(x.n)[0]; return v?{t:'mec',...v}:null; }
-  const ds=getCampoDays(+mesKey().slice(5),+mesKey().slice(0,4)), nao=diasSemCampo(), i=ds.findIndex(d=>d.key===x.key), p=ds.slice(i+1).find(d=>!state.campoDesignacoes?.[d.key]?.dirigente&&!nao.has(d.day));
+  const ds=getCampoDays(+mesKey().slice(5),+mesKey().slice(0,4)), nao=diasSemCampo(), i=ds.findIndex(d=>d.key===x.key), p=ds.slice(i+1).find(d=>!personName(state.campoDesignacoes?.[d.key]?.dirigente)&&!nao.has(d.day)&&d.key.slice(0,10)>=hojeISO());
   return p?{t:'campo',key:p.key,field:x.field}:null;
 }
 function togglePicker(id,n,tag,par){ abrirPainel({t:'parte',n,tag,par:par||null}); }
@@ -5534,6 +5456,10 @@ function printMecanicas(){
 function heroDaTela(v){
   const mes=MES_NOME[+mesKey().slice(5)].toLowerCase(), b=(t,f,c='claro')=>`<button type="button" class="${c}" onclick="${f}">${t}</button>`;
   if(v==='mecanicas'){ const f=[0,1,2,3,4].reduce((s,n)=>s+vagasAbertas(n).length,0), tem=state.weeks.some(w=>w.DATA); return [!tem?'Mês vazio':f?(f===1?'Falta 1 nome':`Faltam ${f} nomes`):'Escala completa',`Mecânicas de ${mes}, meio e fim de semana`,b('Imprimir','printMecanicas()')+b('Sugerir nomes','sugerirMecanicas()','branco')]; }
+  if(v==='campo'){
+    const ds=saidasDoMes(), h=hojeISO(), ab=ds.filter(d=>d.key.slice(0,10)>=h), f=ab.filter(d=>!personName(state.campoDesignacoes?.[d.key]?.dirigente)).length, l=ab.filter(d=>!localCampo(d)).length;
+    return [!ds.length?'Mês sem saídas':!ab.length?'Mês encerrado':f?(f===1?'Falta 1 dirigente':`Faltam ${f} dirigentes`):'Campo completo',`Campo de ${mes}.${!ab.length?'':l?(l===1?' 1 saída sem local.':` ${l} saídas sem local.`):' Todas as saídas já têm local.'}`,(_areas?'':b('Ajustar','openCampoConfig()'))+b('Imprimir','printCampo()')+b('Sugerir nomes','sugerirCampo()','branco')];
+  }
   if(v==='people'){ const n=state.people.length, s=state.people.filter(p=>!p.pausada&&!habsDe(p).length).length, h=hojeISO(), a=state.people.filter(p=>(p.ausencias||[]).some(x=>x.de<=maisDias(h,30)&&x.ate>=h)).length, r=state.people.filter(nomeRepetido).length; return [n===1?'1 pessoa':`${n} pessoas`,[s?`${s} sem habilitação`:'',a?`${a===1?'1 ausente':a+' ausentes'} nos próximos 30 dias`:'',r?`${r} com nome repetido`:''].filter(Boolean).join(', ')||'Todas com habilitação e disponíveis',b('Importar lista',"document.getElementById('import-people-file').click()")+b('Adicionar pessoa','openPersonModal()','branco')]; }
   if(v==='settings'){
     if(_cfgSec==='acesso'&&_acessos){ const {adm,eq,ver}=_acessos, t=adm+eq+ver; return [t===1?'1 pessoa tem acesso':`${t} pessoas têm acesso`,[`${adm} ${adm===1?'administra':'administram'}`,eq?`${eq} por área`:'',ver?`${ver} só ${ver===1?'vê':'veem'} as próprias partes`:''].filter(Boolean).join(', '),'']; }
